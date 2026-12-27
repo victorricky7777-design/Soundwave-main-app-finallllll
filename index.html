@@ -26,7 +26,10 @@ button{margin-left:auto;background:none;border:0;color:#fff;font-size:24px}.keys
 var T=[["Kwepicha","Demo 1"],["Essentials","Demo 2"],["Collection","Demo 3"],["Best of","Demo 4"],["Throwbacks","Wave"],["Slow Jams","Wave"],["Dancehall","Wave"],["Kadongo","Wave"]];
 grid.innerHTML=["Throwbacks","Slow Jams","Dancehall","Kadongo","UG TOP 50","New Artists","Afrobeat","Slow Calm","🌊 Night Drive","🌊 Gym","🌊 Gospel","🌊 Roots"].map(function(q,i){return '<div class="q" onclick="play('+(i%8)+')"><div class="qi">🎵</div>'+q+'</div>'}).join("");
 sec.innerHTML=["Jump back in","Your top mixes","Made for you","Trending Uganda","New releases","Because you listened","Top artists","Charts","Fresh from Studio","Recently played","Wave picks","🎹 Instrumentals"].map(function(s,x){return "<h2>"+s+'</h2><div class="row">'+T.slice(0,4).map(function(t,i){return '<div class="big" onclick="play('+((x+i)%8)+')"><div class="cov">'+t[1]+'</div><b>'+t[0]+'</b></div>'}).join("")+"</div>"}).join("");
-function draw(f){res.innerHTML=T.map(function(s,i){return (s[0]+s[1]).toLowerCase().includes((f||"").toLowerCase())?'<div class="song" onclick="play('+i+')"><div class="mini">🎵</div><b>'+s[0]+" - "+s[1]+"</b></div>":""}).join("")}draw("");
+var R=JSON.parse(localStorage.getItem("waveRecent")||"[]");
+function saveRecent(i){R=[i].concat(R.filter(function(x){return x!=i})).slice(0,8);localStorage.setItem("waveRecent",JSON.stringify(R))}
+function row(s,i){return '<div class="song" onclick="saveRecent('+i+');play('+i+')"><div class="mini">🎵</div><b>'+s[0]+" - "+s[1]+"</b></div>"}
+function draw(f){f=(f||"").trim().toLowerCase();res.innerHTML=f?T.map(function(s,i){return (s[0]+s[1]).toLowerCase().includes(f)?row(s,i):""}).join(""):"<h3>Recently searched</h3>"+(R.length?R.map(function(i){return row(T[i],i)}).join(""):"<p>No recent searches yet</p>")}draw("");
 var cur=-1;function play(i){cur=i;ttl.textContent=T[i][0];art.textContent=T[i][1];au.src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-"+(i+1)+".mp3";au.play();pb.textContent="⏸"}
 pb.onclick=function(){if(cur<0)return play(0);au.paused?(au.play(),pb.textContent="⏸"):(au.pause(),pb.textContent="▶")};
 function go(id){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("show")});document.getElementById(id).classList.add("show")}
