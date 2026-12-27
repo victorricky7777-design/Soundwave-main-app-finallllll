@@ -115,3 +115,4 @@ Wave learns from likes/skips/saves. Admin controls Wave settings in dashboard.
 Faster and more features than Spotify. Tap song plays instantly, pages load instantly.
 Cloudflare CDN worldwide, preload next song, smart cache, lightweight app.
 All systems automatic and well functioning.
+Admin Price Control: fix/change artist fee, premium price, studio pro price, discounts/promos, free grants, currency rates. Changes apply instantly worldwide, price history saved.
