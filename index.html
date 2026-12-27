@@ -87,6 +87,17 @@ pp.innerHTML=`<h2>Profile</h2>
 <div class="song"><div class="mini">⚙️</div><b>Settings</b></div>`;
 document.body.insertBefore(pp,document.getElementById("orb"));
 av.onclick=function(){go("profile")};
+  var CFU=[[5,4,0,0,3,0,0,2],[5,0,4,3,0,5,0,0],[0,0,0,0,5,4,5,3],[4,5,3,0,0,0,2,5],[0,3,5,4,2,0,0,0],[3,0,0,5,0,4,3,0]];
+function cosine(a,b){var d=0,x=0,y=0;for(var i=0;i<a.length;i++){d+=a[i]*b[i];x+=a[i]*a[i];y+=b[i]*b[i]}return x&&y?d/Math.sqrt(x*y):0}
+function renderWave(){
+var me=T.map(function(s,i){return Math.max(0,WP[i]||0)});
+if(me.reduce(function(a,b){return a+b},0)==0)me[0]=3;
+var nb=CFU.map(function(u){return {u:u,sim:cosine(me,u)}}).sort(function(a,b){return b.sim-a.sim}).slice(0,3);
+var pred=T.map(function(s,i){var top=0,bot=0;nb.forEach(function(n){top+=n.sim*n.u[i];bot+=Math.abs(n.sim)});return bot?top/bot:0});
+var ranked=T.map(function(s,i){return i}).sort(function(a,b){return pred[b]-pred[a]});
+waveMix.innerHTML="<h2>🌊 Discover Wave</h2><p>Listeners like you also love these</p><div class='row'>"+ranked.slice(0,4).map(function(i){return "<div class='big' onclick='play("+i+")'><div class='cov'>🌊</div><b>"+T[i][0]+"</b><br><small>"+Math.round(pred[i]/5*100)+"% match</small></div>"}).join("")+"</div>";
+}
+renderWave();
 </script>
 <style>
 #swSearch{position:fixed;inset:0;background:#000;z-index:60;padding:18px 16px 110px;overflow:auto;display:none;color:#fff;font-family:Arial}
