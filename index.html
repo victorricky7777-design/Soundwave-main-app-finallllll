@@ -87,6 +87,10 @@ pp.innerHTML=`<h2>Profile</h2>
 <div class="song"><div class="mini">⚙️</div><b>Settings</b></div>`;
 document.body.insertBefore(pp,document.getElementById("orb"));
 av.onclick=function(){go("profile")};
+  var bb=document.createElement("button");bb.textContent="⬅️";
+bb.style.cssText="position:fixed;top:14px;left:14px;z-index:99;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.65);font-size:18px;display:block";
+bb.onclick=function(){var prev=hist.pop()||"home";curPage=prev;oldGo(prev);bb.style.display=prev=="home"?"none":"block"};
+document.body.appendChild(bb);
   var WP=JSON.parse(localStorage.getItem("wavePlays")||"{}"),lastPlay=-1,lastTime=0;
 var oldPlay=play;
 play=function(i){var now=Date.now();if(lastPlay>=0&&lastPlay!=i&&now-lastTime<30000)WP[lastPlay]=(WP[lastPlay]||0)-1;WP[i]=(WP[i]||0)+3;lastPlay=i;lastTime=now;localStorage.setItem("wavePlays",JSON.stringify(WP));oldPlay(i);renderWave()};
@@ -104,10 +108,6 @@ waveMix.innerHTML="<h2>🌊 Discover Wave</h2><p>Listeners like you also love th
 }
 renderWave();
   var hist=[],curPage="home",oldGo=go;
-var bb=document.createElement("button");bb.textContent="⬅️";
-bb.style.cssText="position:fixed;top:14px;left:14px;z-index:99;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.65);font-size:18px;display:block";
-bb.onclick=function(){var prev=hist.pop()||"home";curPage=prev;oldGo(prev);bb.style.display=prev=="home"?"none":"block"};
-document.body.appendChild(bb);
 go=function(id){if(id!=curPage)hist.push(curPage);curPage=id;oldGo(id);bb.style.display=id=="home"?"none":"block"};
 </script>
 <style>
