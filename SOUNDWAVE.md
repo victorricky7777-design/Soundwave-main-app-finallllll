@@ -100,3 +100,9 @@ Admin dashboard full: only founder knows link, board added inside by email with 
 
 System automatic, diligent, smart: payments, stats, charts, mixes, notifications update themselves.
 Playlist owner sees exactly who saved his playlist: list of usernames + profile pics + date saved, plus notification every new save. Only for public playlists.
+## WAVE AI
+Wave is SoundWave AI assistant inside app, chat + voice.
+Organizes home scroll per user/country/taste, builds mixes and playlists on request,
+recommends songs/artists, explains lyrics, helps artist write lyrics/titles/descriptions,
+in Studio generates beats/instrumentals and helps mix song.
+Wave learns from likes/skips/saves. Admin controls Wave settings in dashboard.
