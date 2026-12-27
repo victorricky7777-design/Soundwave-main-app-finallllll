@@ -36,6 +36,57 @@ function go(id){document.querySelectorAll(".page").forEach(function(p){p.classLi
 pic.onchange=function(e){if(e.target.files[0])av.innerHTML='<img src="'+URL.createObjectURL(e.target.files[0])+'">'};
 keys.innerHTML=[261,293,329,349,392,440,493].map(function(n){return '<div class="key" onclick="note('+n+')"></div>'}).join("");
 function note(f){var c=new AudioContext(),o=c.createOscillator();o.frequency.value=f;o.connect(c.destination);o.start();o.stop(c.currentTime+.8)}
+  var ap=document.createElement("div");ap.id="artist";ap.className="page";
+ap.innerHTML=`
+<div style="background:linear-gradient(#7358ff,#000);padding:22px;border-radius:16px">
+<div style="font-size:54px">👤</div><h1 style="margin:6px 0">Demo Artist 1</h1>
+<p>12,480 monthly listeners • Kampala, UG</p></div>
+<div class="top" style="margin:14px 0;overflow:auto">
+<span class="chip achip on" onclick="aTab('ahome',this)">Home</span>
+<span class="chip achip" onclick="aTab('amusic',this)">Music</span>
+<span class="chip achip" onclick="aTab('aaud',this)">Audience</span>
+<span class="chip achip" onclick="aTab('avid',this)">Video</span>
+<span class="chip achip" onclick="aTab('acamp',this)">Campaigns</span>
+<span class="chip achip" onclick="aTab('aprof',this)">Profile</span></div>
+
+<div id="ahome" class="atab"><h2>Live stats</h2>
+<div class="song"><b>🔴 342 listening now</b></div>
+<div class="song"><b>28 days: 48,210 streams</b><br><small>+1,240 followers • +860 playlist adds</small></div>
+<div class="song"><b>🏆 Milestone</b><br><small>Kwepicha passed 10,000 streams</small></div></div>
+
+<div id="amusic" class="atab" style="display:none"><h2>Your songs</h2><div id="asongs"></div>
+<div class="song" onclick="alert('Pitch upcoming song to Wave editors')"><b>🎯 Pitch upcoming release</b></div></div>
+
+<div id="aaud" class="atab" style="display:none"><h2>Audience</h2>
+<p>Super listeners</p><div style="background:#1ed760;height:12px;width:72%;border-radius:8px"></div>
+<p>Moderate listeners</p><div style="background:#7358ff;height:12px;width:48%;border-radius:8px"></div>
+<p>Top cities: Kampala • Nairobi • London</p><p>Age 18-24: 61% • Male 54% / Female 46%</p></div>
+
+<div id="avid" class="atab" style="display:none"><h2>Video & Visuals</h2>
+<div class="song" onclick="alert('Upload Canvas: 3-8 sec loop')"><b>🎬 Upload Canvas</b></div>
+<div class="song" onclick="alert('Upload Clip: up to 30 sec')"><b>📱 Upload Clip</b></div></div>
+
+<div id="acamp" class="atab" style="display:none"><h2>Campaigns</h2>
+<div class="song" onclick="alert('Marquee campaign coming soon')"><b>📣 Marquee / Showcase</b></div>
+<div class="song" onclick="alert('Discovery Mode ON')"><b>🔍 Discovery Mode</b></div></div>
+
+<div id="aprof" class="atab" style="display:none"><h2>Artist Profile</h2>
+<div class="song"><b>📌 Artist Pick: Kwepicha</b></div>
+<textarea id="abio" style="width:100%;height:90px;border-radius:10px;padding:10px" placeholder="Write artist bio..."></textarea>
+<button onclick="alert('Bio saved 🌊')" style="margin-top:10px;padding:12px 22px;border-radius:24px;border:0;background:#1ed760;font-weight:bold">Save profile</button></div>`;
+document.body.insertBefore(ap,document.getElementById("orb"));
+var ach=document.createElement("span");ach.className="chip";ach.textContent="Artist";ach.onclick=function(){go("artist")};document.querySelector("#home .top").appendChild(ach);
+function aTab(id,el){document.querySelectorAll(".atab").forEach(function(x){x.style.display="none"});document.getElementById(id).style.display="block";document.querySelectorAll(".achip").forEach(function(x){x.classList.remove("on")});el.classList.add("on")}
+asongs.innerHTML=T.slice(0,4).map(function(s,i){return '<div class="song" onclick="play('+i+')"><div class="mini">🎵</div><b>'+s[0]+'</b><br><small>'+(12400-i*2100)+' streams • '+(840-i*120)+' saves</small></div>'}).join("");
+  var pp=document.createElement("div");pp.id="profile";pp.className="page";
+pp.innerHTML=`<h2>Profile</h2>
+<div style="font-size:64px">👤</div><h3>Victor Ricky</h3><p>@ricky_millions77</p>
+<div class="song" onclick="go('artist')"><div class="mini">🎤</div><b>Soundwave for Artists</b><br><small>Demo Artist 1 • Claimed ✅</small></div>
+<div class="song" onclick="pic.click()"><div class="mini">📷</div><b>Change profile photo</b></div>
+<div class="song"><div class="mini">❤️</div><b>Liked Songs</b></div>
+<div class="song"><div class="mini">⚙️</div><b>Settings</b></div>`;
+document.body.insertBefore(pp,document.getElementById("orb"));
+av.onclick=function(){go("profile")};
 </script>
 <style>
 #swSearch{position:fixed;inset:0;background:#000;z-index:60;padding:18px 16px 110px;overflow:auto;display:none;color:#fff;font-family:Arial}
