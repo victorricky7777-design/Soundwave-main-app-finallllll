@@ -87,6 +87,11 @@ pp.innerHTML=`<h2>Profile</h2>
 <div class="song"><div class="mini">⚙️</div><b>Settings</b></div>`;
 document.body.insertBefore(pp,document.getElementById("orb"));
 av.onclick=function(){go("profile")};
+  var WP=JSON.parse(localStorage.getItem("wavePlays")||"{}"),lastPlay=-1,lastTime=0;
+var oldPlay=play;
+play=function(i){var now=Date.now();if(lastPlay>=0&&lastPlay!=i&&now-lastTime<30000)WP[lastPlay]=(WP[lastPlay]||0)-1;WP[i]=(WP[i]||0)+3;lastPlay=i;lastTime=now;localStorage.setItem("wavePlays",JSON.stringify(WP));oldPlay(i);renderWave()};
+function renderWave(){var ranked=T.map(function(s,i){return i}).sort(function(a,b){return (WP[b]||0)-(WP[a]||0)});waveMix.innerHTML="<h2>🌊 Discover Wave</h2><p>Built from your plays, repeats and skips</p><div class='row'>"+ranked.slice(0,4).map(function(i){return "<div class='big' onclick='play("+i+")'><div class='cov'>🌊</div><b>"+T[i][0]+"</b><br><small>Wave score "+(WP[i]||0)+"</small></div>"}).join("")+"</div>"}
+var wm=document.createElement("div");wm.id="waveMix";home.appendChild(wm);renderWave();
   var CFU=[[5,4,0,0,3,0,0,2],[5,0,4,3,0,5,0,0],[0,0,0,0,5,4,5,3],[4,5,3,0,0,0,2,5],[0,3,5,4,2,0,0,0],[3,0,0,5,0,4,3,0]];
 function cosine(a,b){var d=0,x=0,y=0;for(var i=0;i<a.length;i++){d+=a[i]*b[i];x+=a[i]*a[i];y+=b[i]*b[i]}return x&&y?d/Math.sqrt(x*y):0}
 function renderWave(){
@@ -98,6 +103,12 @@ var ranked=T.map(function(s,i){return i}).sort(function(a,b){return pred[b]-pred
 waveMix.innerHTML="<h2>🌊 Discover Wave</h2><p>Listeners like you also love these</p><div class='row'>"+ranked.slice(0,4).map(function(i){return "<div class='big' onclick='play("+i+")'><div class='cov'>🌊</div><b>"+T[i][0]+"</b><br><small>"+Math.round(pred[i]/5*100)+"% match</small></div>"}).join("")+"</div>";
 }
 renderWave();
+  var hist=[],curPage="home",oldGo=go;
+var bb=document.createElement("button");bb.textContent="⬅️";
+bb.style.cssText="position:fixed;top:14px;left:14px;z-index:99;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.65);font-size:18px;display:none";
+bb.onclick=function(){var prev=hist.pop()||"home";curPage=prev;oldGo(prev);bb.style.display=prev=="home"?"none":"block"};
+document.body.appendChild(bb);
+go=function(id){if(id!=curPage)hist.push(curPage);curPage=id;oldGo(id);bb.style.display=id=="home"?"none":"block"};
 </script>
 <style>
 #swSearch{position:fixed;inset:0;background:#000;z-index:60;padding:18px 16px 110px;overflow:auto;display:none;color:#fff;font-family:Arial}
