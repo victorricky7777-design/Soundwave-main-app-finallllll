@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SoundWave</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#050505;color:#fff;padding:18px 16px 150px}
+h1{color:#00e5ff;margin:0}.sub{color:#aaa}.wave{background:linear-gradient(135deg,#003,#006);padding:16px;border-radius:18px;margin:16px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#161616;padding:14px;border-radius:16px;cursor:pointer}
+.art{height:90px;border-radius:12px;background:linear-gradient(135deg,#00e5ff,#7c00ff);display:grid;place-items:center;font-size:36px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:14px}
+#player{position:fixed;bottom:52px;left:10px;right:10px;background:#00b8d9;color:#000;border-radius:16px;padding:12px;display:flex;justify-content:space-between;align-items:center}
+button{border:0;border-radius:50%;width:44px;height:44px;font-size:20px}
+</style></head><body>
+<h1>🌊 SoundWave</h1><p class="sub">World web • Instant music</p>
+<div class="wave"><b>Wave AI</b><p id="greet">Organizing your home for you...</p></div>
+<h2>🔥 Top For You</h2><div class="grid" id="songs"></div>
+<h2>🎹 Instrumentals</h2><div class="grid" id="beats"></div>
+<div id="player"><div><b id="title">Tap a song</b><br><small id="artist">Wave ready</small></div>
+<button id="play">▶</button></div>
+<nav><span>🏠 Home</span><span>🔍 Search</span><span>🌊 Wave</span><span>🎹 Studio</span><span>📚 Library</span></nav>
+<audio id="audio" preload="auto"></audio>
+<script>
+const country=new Intl.DisplayNames(['en'],{type:'region'}).of((navigator.language.split('-')[1]||'UG'));
+greet.textContent=`Home arranged for ${country} + your taste 🌍`;
+const tracks=[1,2,3,4].map(n=>({t:'SoundWave Hit '+n,a:'Demo Artist',u:`https://www.soundhelix.com/examples/mp3/SoundHelix-Song-${n}.mp3`}));
+function render(el,list,icon){el.innerHTML=list.map((s,i)=>`<div class="card" onclick="playSong(${i})"><div class="art">${icon}</div><b>${s.t}</b><br><small>${s.a}</small></div>`).join('')}
+render(songs,tracks,'🎵');render(beats,tracks,'🎹');
+let cur=null;
+function playSong(i){cur=tracks[i];title.textContent=cur.t;artist.textContent=cur.a;audio.src=cur.u;audio.play();play.textContent='⏸'}
+play.onclick=()=>{if(!cur)return playSong(0);audio.paused?(audio.play(),play.textContent='⏸'):(audio.pause(),play.textContent='▶')};
+</script></body></html>
