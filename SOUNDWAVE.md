@@ -111,3 +111,7 @@ Wave learns from likes/skips/saves. Admin controls Wave settings in dashboard.
 2. Studio: create instrumental + record + publish.
 3. Connection: main app, dashboard, studio connected as one system.
 4. Money: Flutterwave system proper, secure, automatic, every coin recorded.
+5. ## BETTER THAN SPOTIFY + INSTANT
+Faster and more features than Spotify. Tap song plays instantly, pages load instantly.
+Cloudflare CDN worldwide, preload next song, smart cache, lightweight app.
+All systems automatic and well functioning.
