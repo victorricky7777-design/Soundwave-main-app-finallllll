@@ -1,28 +1,36 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>SoundWave</title>
-<style>
-body{margin:0;background:#0a0a12;color:#fff;font-family:Arial;padding:16px 14px 160px}
-.top{display:flex;gap:10px;overflow:auto;align-items:center}.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,red,purple);display:grid;place-items:center;flex:none;overflow:hidden;cursor:pointer}
-.av img{width:100%;height:100%;object-fit:cover}.chip{background:#262633;padding:11px 20px;border-radius:25px;white-space:nowrap;cursor:pointer}.chip.on{background:red;box-shadow:0 0 18px #f006}
-.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}.q{background:#23232e;border-radius:6px;display:flex;gap:10px;align-items:center;overflow:hidden;font-size:14px;font-weight:bold;cursor:pointer}
-.qi{width:52px;height:52px;background:linear-gradient(135deg,red,purple);display:grid;place-items:center;flex:none}
-.row{display:flex;gap:14px;overflow:auto}.big{min-width:180px;cursor:pointer}.cov{height:180px;border-radius:8px;background:linear-gradient(135deg,#8a00ff,#220044);display:grid;place-items:center;font-size:24px;font-weight:900;text-align:center;padding:10px}
-small{color:#aaa}.page{display:none}.page.show{display:block}input{width:100%;padding:15px;border-radius:25px;border:0;background:#262633;color:#fff;box-sizing:border-box}
-.song{display:flex;gap:12px;background:#1b1b26;padding:10px;border-radius:10px;margin:8px 0;cursor:pointer}.mini{width:52px;height:52px;border-radius:6px;background:linear-gradient(135deg,red,purple);display:grid;place-items:center;flex:none}
-#player{position:fixed;bottom:66px;left:8px;right:8px;background:#23232e;border-radius:10px;padding:8px;display:flex;gap:10px;align-items:center;z-index:5}
-button{background:none;border:0;color:#fff;font-size:26px;margin-left:auto}
-nav{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;padding:12px 4px;font-size:12px;text-align:center;z-index:5}
-#orb{position:fixed;right:16px;bottom:150px;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#7df9ff,#0066ff,#001133);display:grid;place-items:center;font-size:30px;box-shadow:0 0 25px #00aaff;z-index:6;cursor:pointer}
-#waveBox{position:fixed;left:12px;right:12px;bottom:225px;background:#101828;border:1px solid #00aaff;border-radius:18px;padding:14px;display:none;z-index:6}
-.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.key{height:140px;background:#fff}
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+body{margin:0;background:#0a0a12;color:#fff;font-family:Arial;padding:14px 12px 150px}
+.top{display:flex;gap:8px;overflow:auto}.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,red,purple);display:grid;place-items:center;flex:none;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
+.chip{background:#262633;padding:11px 18px;border-radius:25px;white-space:nowrap}.on{background:red}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.q{background:#23232e;display:flex;gap:8px;align-items:center;border-radius:6px;font-size:13px;font-weight:bold;overflow:hidden}
+.qi{width:50px;height:50px;background:linear-gradient(135deg,red,purple);display:grid;place-items:center;flex:none}
+.row{display:flex;gap:12px;overflow:auto}.big{min-width:170px}.cov{height:170px;border-radius:8px;background:linear-gradient(135deg,#8a00ff,#220044);display:grid;place-items:center;font-weight:900;text-align:center}
+.page{display:none}.show{display:block}small{color:#aaa}input{width:100%;padding:14px;border-radius:25px;border:0;background:#262633;color:#fff;box-sizing:border-box}
+.song{display:flex;gap:10px;background:#1b1b26;padding:10px;border-radius:10px;margin:8px 0}.mini{width:50px;height:50px;background:linear-gradient(135deg,red,purple);border-radius:6px;display:grid;place-items:center;flex:none}
+#pl{position:fixed;bottom:64px;left:8px;right:8px;background:#23232e;border-radius:10px;padding:8px;display:flex;gap:10px;align-items:center;z-index:9}
+nav{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;padding:10px;font-size:12px;text-align:center;z-index:9}
+#orb{position:fixed;right:14px;bottom:145px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#7df9ff,#0066ff);display:grid;place-items:center;font-size:28px;box-shadow:0 0 25px #00aaff;z-index:9}
+button{margin-left:auto;background:none;border:0;color:#fff;font-size:24px}.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.key{height:130px;background:#fff}
 </style></head><body>
 <input type="file" id="pic" accept="image/*" hidden>
-<div id="home" class="page show">
-<div class="top"><div class="av" id="av" onclick="document.getElementById('pic').click()">👤</div><span class="chip on">All</span><span class="chip">Music</span><span class="chip">Artists</span><span class="chip" onclick="go('studio')">Studio</span></div>
-<div class="quick" id="quick"></div><div id="sections"></div></div>
+<div id="home" class="page show"><div class="top"><div class="av" id="av" onclick="pic.click()">👤</div><span class="chip on">All</span><span class="chip">Music</span><span class="chip">Artists</span><span class="chip" onclick="go('studio')">Studio</span></div>
+<div class="grid" id="grid"></div><div id="sec"></div></div>
 <div id="search" class="page"><h2>Search</h2><input placeholder="Ask Wave or search songs... 🎤" oninput="draw(this.value)"><div id="res"></div></div>
 <div id="lib" class="page"><h2>Your Library</h2><div class="top"><span class="chip on">Playlists</span><span class="chip">Albums</span><span class="chip">Artists</span><span class="chip">My Songs</span></div><div class="song"><div class="mini">❤️</div><b>Liked Songs</b></div></div>
-<div id="studio" class="page"><h2>Studio</h2><p><small>200+ instruments + Wave beat coming</small></p><div class="keys" id="keys"></div></div>
-<div id="create" class="page"><h2>Create</h2><div class="song" onclick="go('studio')"><div class="mini">🎹</div><b>New song in Studio</b></div><div class="song"><div class="mini">➕</div><b>New playlist</b></div></div>
-<div id="waveBox"><b>🌊 Wave</b><p id="waveTxt">Bro, I arranged home for you. Tell me mood, I build playlist.</p><input placeholder="Talk to Wave..." onkeydown="if(event.key=='Enter'){document.getElementById('waveTxt').textContent='Done Bro, playing your mix.';play(0)}"></div>
-<div id="orb" onclick="var w=document.getElementById('waveBox');w.style.display=w.style.display=='block'?'none':'block'">🌊</div>
-<div id="player"><div class="mini">🎵</div><div><b id="ttl">Kwepicha</b><br><small id="art
+<div id="studio" class="page"><h2>Studio</h2><div class="keys" id="keys"></div></div>
+<div id="create" class="page"><h2>Create</h2><div class="song" onclick="go('studio')"><div class="mini">🎹</div><b>New song</b></div><div class="song"><div class="mini">➕</div><b>New playlist</b></div></div>
+<div id="orb" onclick="alert('🌊 Wave: Bro, tell me mood, I build playlist')">🌊</div>
+<div id="pl"><div class="mini">🎵</div><div><b id="ttl">Kwepicha</b><br><small id="art">Demo Artist 1</small></div><button id="pb">▶</button></div>
+<nav><span onclick="go('home')">🏠<br>Home</span><span onclick="go('search')">🔍<br>Search</span><span onclick="go('lib')">💿<br>Library</span><span onclick="go('create')">➕<br>Create</span></nav>
+<audio id="au"></audio><script>
+var T=[["Kwepicha","Demo 1"],["Essentials","Demo 2"],["Collection","Demo 3"],["Best of","Demo 4"],["Throwbacks","Wave"],["Slow Jams","Wave"],["Dancehall","Wave"],["Kadongo","Wave"]];
+grid.innerHTML=["Throwbacks","Slow Jams","Dancehall","Kadongo","UG TOP 50","New Artists","Afrobeat","Slow Calm","🌊 Night Drive","🌊 Gym","🌊 Gospel","🌊 Roots"].map(function(q,i){return '<div class="q" onclick="play('+(i%8)+')"><div class="qi">🎵</div>'+q+'</div>'}).join("");
+sec.innerHTML=["Jump back in","Your top mixes","Made for you","Trending Uganda","New releases","Because you listened","Top artists","Charts","Fresh from Studio","Recently played","Wave picks","🎹 Instrumentals"].map(function(s,x){return "<h2>"+s+'</h2><div class="row">'+T.slice(0,4).map(function(t,i){return '<div class="big" onclick="play('+((x+i)%8)+')"><div class="cov">'+t[1]+'</div><b>'+t[0]+'</b></div>'}).join("")+"</div>"}).join("");
+function draw(f){res.innerHTML=T.map(function(s,i){return (s[0]+s[1]).toLowerCase().includes((f||"").toLowerCase())?'<div class="song" onclick="play('+i+')"><div class="mini">🎵</div><b>'+s[0]+" - "+s[1]+"</b></div>":""}).join("")}draw("");
+var cur=-1;function play(i){cur=i;ttl.textContent=T[i][0];art.textContent=T[i][1];au.src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-"+(i+1)+".mp3";au.play();pb.textContent="⏸"}
+pb.onclick=function(){if(cur<0)return play(0);au.paused?(au.play(),pb.textContent="⏸"):(au.pause(),pb.textContent="▶")};
+function go(id){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("show")});document.getElementById(id).classList.add("show")}
+pic.onchange=function(e){if(e.target.files[0])av.innerHTML='<img src="'+URL.createObjectURL(e.target.files[0])+'">'};
+keys.innerHTML=[261,293,329,349,392,440,493].map(function(n){return '<div class="key" onclick="note('+n+')"></div>'}).join("");
+function note(f){var c=new AudioContext(),o=c.createOscillator();o.frequency.value=f;o.connect(c.destination);o.start();o.stop(c.currentTime+.8)}
+</script></body></html>
