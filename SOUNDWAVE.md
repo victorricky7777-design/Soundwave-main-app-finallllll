@@ -66,3 +66,24 @@ Everyone can create, only artists publish.
 6 Payments + currency
 7 Studio
 8 Wave AI brain
+## ADMIN DASHBOARD FULL
+Only founder knows dashboard link. Board added inside by email, limited Board Panel in main app, cannot add members.
+Charts: activity, revenue, users, top songs/artists/playlists, country/currency/language stats.
+Artist applications (reason, approve/reject), pending songs + canvas (listen/watch, approve/reject+reason).
+Artist fee change at will, grant free artist, ban users, remove songs/playlists, handle reports.
+Broadcast notifications, Wave AI settings, Flutterwave settings.
+
+## FLUTTERWAVE AUTOMATIC
+Artist fee: Mobile Money + card. User pays -> Flutterwave webhook confirms automatically ->
+payment recorded in Supabase -> dashboard notified -> admin approves reason -> artist profile opens automatically.
+Failed/duplicate payments blocked automatically. Receipt sent. No manual checking screenshots.
+Price in USD, live converter shows UGX/KES/etc by country.
+
+## STUDIO BY CHATGPT
+ChatGPT designs React/Web Audio studio with our rules. No login/backend inside.
+Plug: onPublish(projectJSON, wavFile). We connect to My Songs + Pending + dashboard.
+Everyone creates, only artists publish. Later C++ engine in phone app.
+
+## AUTOMATIC, DILIGENT, SMART
+Wave arranges home/mixes/queue per user. Approvals, payments, notifications, stats,
+playlist save alerts, Wrapped, charts update themselves. Admin only decides, system does work.
