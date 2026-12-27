@@ -96,7 +96,8 @@ Studio by ChatGPT: 200+ inbuilt synth instruments, Wave generates beat, user edi
 
 Flutterwave automatic: pay Mobile Money/card, webhook confirms, Supabase records, dashboard notified, admin approves, artist opens automatically. Fee changeable, grant free artist, USD + live currency converter.
 
-Admin dashboard full: only founder knows link, board added inside by email with limited panel, charts activity/revenue/top songs/artists/country, artist + song/canvas approvals with reason, ban/remove/reports, broadcast notifications, Wave + Flutterwave settings.
+Admin dashboard full: only founder knows link, board added inside by email with limited panel, charts activity/revenue/top songs/artists/country, artist + song/canvas approvals with reason, ban/remove/reports, broadcast notifications, Wave + Flutterwave settings.Profile pic upload/change by user, shown everywhere.
+Wave generates unlimited dynamic home tiles beyond Top 8, personalized per user.
 
 System automatic, diligent, smart: payments, stats, charts, mixes, notifications update themselves.
 Playlist owner sees exactly who saved his playlist: list of usernames + profile pics + date saved, plus notification every new save. Only for public playlists.
