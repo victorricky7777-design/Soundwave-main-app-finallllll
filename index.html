@@ -33,4 +33,39 @@ function go(id){document.querySelectorAll(".page").forEach(function(p){p.classLi
 pic.onchange=function(e){if(e.target.files[0])av.innerHTML='<img src="'+URL.createObjectURL(e.target.files[0])+'">'};
 keys.innerHTML=[261,293,329,349,392,440,493].map(function(n){return '<div class="key" onclick="note('+n+')"></div>'}).join("");
 function note(f){var c=new AudioContext(),o=c.createOscillator();o.frequency.value=f;o.connect(c.destination);o.start();o.stop(c.currentTime+.8)}
+</script>
+<style>
+#swSearch{position:fixed;inset:0;background:#000;z-index:60;padding:18px 16px 110px;overflow:auto;display:none;color:#fff;font-family:Arial}
+#swSearch h2{font-size:28px;margin:8px 0 16px}
+#swInput{width:100%;box-sizing:border-box;padding:14px;border:0;border-radius:8px;background:#242424;color:#fff;font-size:16px;margin-bottom:20px}
+.swGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.swCard{height:105px;border-radius:10px;padding:14px;font-size:20px;font-weight:800;overflow:hidden;position:relative;cursor:pointer}
+.swCard span{position:absolute;right:-12px;bottom:-18px;font-size:72px;transform:rotate(25deg);opacity:.85}
+</style>
+
+<div id="swSearch">
+<h2>Search</h2>
+<input id="swInput" placeholder="What do you want to listen to?">
+<h3>Browse all</h3>
+<div class="swGrid" id="swGrid"></div>
+</div>
+
+<script>
+  const region=(navigator.language.split("-")[1]||"UG");
+const country=new Intl.DisplayNames(["en"],{type:"region"}).of(region);
+const genres=[
+["Afrobeats","#e13300","🌍"],["Amapiano","#7358ff","🎹"],
+["Hip Hop","#bc5900","🎤"],["R&B","#e8115b","💜"],
+["Dancehall","#148a08","🔥"],["Gospel","#777","🙏"],
+["Trending","#dc148c","📈"],["New Releases","#27856a","✨"],
+[country+" Hits","#f59b23","📍"],["Chill","#477d95","🌊"]
+];
+swGrid.innerHTML=genres.map(g=>`<div class="swCard" style="background:${g[1]}" onclick="swPick('${g[0]}')">${g[0]}<span>${g[2]}</span></div>`).join("");
+function swPick(x){swInput.value=x;swInput.focus()}
+document.querySelectorAll("button,div,a").forEach(e=>{
+ if(e.textContent.trim().includes("Search")&&e.textContent.length<20)
+  e.onclick=()=>swSearch.style.display="block";
+ if(e.textContent.trim().includes("Home")&&e.textContent.length<20)
+  e.addEventListener("click",()=>swSearch.style.display="none");
+});
 </script></body></html>
