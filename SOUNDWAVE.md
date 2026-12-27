@@ -106,3 +106,8 @@ Organizes home scroll per user/country/taste, builds mixes and playlists on requ
 recommends songs/artists, explains lyrics, helps artist write lyrics/titles/descriptions,
 in Studio generates beats/instrumentals and helps mix song.
 Wave learns from likes/skips/saves. Admin controls Wave settings in dashboard.
+## 4 PILLARS
+1. Wave AI: diligent unique manager of app in our absence, special design/personality.
+2. Studio: create instrumental + record + publish.
+3. Connection: main app, dashboard, studio connected as one system.
+4. Money: Flutterwave system proper, secure, automatic, every coin recorded.
