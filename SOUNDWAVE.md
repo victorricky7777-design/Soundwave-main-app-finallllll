@@ -87,3 +87,15 @@ Everyone creates, only artists publish. Later C++ engine in phone app.
 ## AUTOMATIC, DILIGENT, SMART
 Wave arranges home/mixes/queue per user. Approvals, payments, notifications, stats,
 playlist save alerts, Wrapped, charts update themselves. Admin only decides, system does work.
+## ADDITIONS
+Home personalized by Wave per user/country/language/history. World web: every country own charts, top mixes, language, currency. Japan sees Japan, Uganda sees Uganda, all over world.
+
+Instrumentals category: listen + Use in Studio. Only licensed/own music, no unlicensed uploads.
+
+Studio by ChatGPT: 200+ inbuilt synth instruments, Wave generates beat, user edits, records vocals over instrumental, exports to My Songs, artist publishes to Pending then Live. Plug: onPublish(projectJSON, wavFile).
+
+Flutterwave automatic: pay Mobile Money/card, webhook confirms, Supabase records, dashboard notified, admin approves, artist opens automatically. Fee changeable, grant free artist, USD + live currency converter.
+
+Admin dashboard full: only founder knows link, board added inside by email with limited panel, charts activity/revenue/top songs/artists/country, artist + song/canvas approvals with reason, ban/remove/reports, broadcast notifications, Wave + Flutterwave settings.
+
+System automatic, diligent, smart: payments, stats, charts, mixes, notifications update themselves.
