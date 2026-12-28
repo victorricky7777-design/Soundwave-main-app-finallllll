@@ -104,7 +104,7 @@ waveMix.innerHTML="<h2>🌊 Discover Wave</h2><p>Listeners like you also love th
 }
 renderWave();
   var curI=0,liked=JSON.parse(localStorage.getItem("waveLiked")||"[]"),plist=JSON.parse(localStorage.getItem("wavePlaylist")||"[]");
-var plus=document.createElement("button");plus.textContent=liked.includes(lastPlay)?"✓":"+";plus.style.cssText="width:38px;height:38px;border:2px solid red;border-radius:50%;color:red;background:none;font-size:22px;flex:none;margin-left:auto";
+var pb=pl.querySelector("button");var plus=document.createElement("button");plus.textContent=liked.includes(lastPlay)?"✓":"+";plus.style.cssText="width:38px;height:38px;border:2px solid red;border-radius:50%;color:red;background:none;font-size:22px;flex:none;margin-left:auto";
 pb.parentNode.insertBefore(plus,pb);
 plus.onclick=function(e){e.stopPropagation();var i=lastPlay>=0?lastPlay:0;if(!liked.includes(i))liked.push(i);if(!plist.includes(i))plist.push(i);localStorage.setItem("waveLiked",JSON.stringify(liked));localStorage.setItem("wavePlaylist",JSON.stringify(plist));plus.textContent="✓";alert("Added to Liked Songs + My Playlist ❤️")};
 pb.onclick=function(e){e.stopPropagation();au.paused?au.play():au.pause()};
