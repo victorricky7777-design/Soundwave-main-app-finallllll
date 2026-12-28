@@ -154,4 +154,17 @@ document.querySelectorAll("button,div,a").forEach(e=>{
  if(e.textContent.trim().includes("Home")&&e.textContent.length<20)
   e.addEventListener("click",()=>swSearch.style.display="none");
 });
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const supabaseClient = supabase.createClient(
+'https://vryxxljdxexnelzlvmqt.supabase.co',
+'sb_publishable_0-F-N8Xuemfa1wC1mWxydQ_DYa9uLDi'
+);
+supabaseClient.auth.getSession().then(({error})=>{
+ const d=document.createElement('div');
+ d.textContent=error?'Supabase error: '+error.message:'Supabase connected ✅';
+ d.style.cssText='text-align:center;padding:10px;color:#1db954;font-size:13px';
+ const f=document.querySelector('[id*="feedback" i],[class*="feedback" i]');
+ (f||document.body).appendChild(d);
+});
 </script></body></html>
