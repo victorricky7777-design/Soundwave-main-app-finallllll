@@ -182,4 +182,29 @@ async function save(u){await supabaseClient.from('profiles').upsert({id:u.id,dis
 $('swSignup').onclick=async()=>{const {data,error}=await supabaseClient.auth.signUp({email:loginEmail(),password:$('swPass').value});if(error)return $('swMsg').textContent=error.message;if(data.session)save(data.user);else $('swMsg').textContent='Check email to confirm, then sign in'};
 $('swLogin').onclick=async()=>{const {data,error}=await supabaseClient.auth.signInWithPassword({email:loginEmail(),password:$('swPass').value});if(error)return $('swMsg').textContent=error.message;save(data.user)};
 supabaseClient.auth.getSession().then(({data})=>{if(data.session)$('swAuth').style.display='none'});
+</script>
+<script>
+const eye=document.createElement('button');
+eye.textContent='👁 Show password';
+eye.style.cssText='padding:8px;border-radius:10px;border:1px solid #333;background:#181818;color:#fff;width:100%';
+document.getElementById('swPass').after(eye);
+eye.onclick=()=>{
+ const p=document.getElementById('swPass');
+ p.type=p.type=='password'?'text':'password';
+ eye.textContent=p.type=='password'?'👁 Show password':'🙈 Hide password';
+};
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+ if(event!=='PASSWORD_RECOVERY')return;
+ const $=id=>document.getElementById(id);
+ $('swAuth').style.display='flex';$('swForm').style.display='grid';
+ ['swEmail','swPhone','swUser','swSignup','tabEmail','tabPhone'].forEach(id=>$(id).style.display='none');
+ eye.style.display='block';
+ $('swMsg').textContent='Set your new password';
+ $('swLogin').textContent='Save new password';
+ $('swLogin').onclick=async()=>{
+  const {error}=await supabaseClient.auth.updateUser({password:$('swPass').value});
+  if(error)return $('swMsg').textContent=error.message;
+  $('swAuth').style.display='none';alert('Password saved ✅');
+ };
+});
 </script></body></html>
