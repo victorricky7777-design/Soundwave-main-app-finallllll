@@ -155,16 +155,31 @@ document.querySelectorAll("button,div,a").forEach(e=>{
   e.addEventListener("click",()=>swSearch.style.display="none");
 });
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div id="swAuth" style="position:fixed;inset:0;z-index:99999;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Arial">
+<div style="width:88%;max-width:380px;display:grid;gap:12px;text-align:center">
+<div id="swLogo" style="font-size:42px;font-weight:900;color:#1db954">♪ Soundwave</div>
+<div id="swForm" style="display:none;gap:10px">
+<h2 style="margin:5px">Sign in</h2>
+<div style="display:flex;gap:8px"><button id="tabEmail" style="flex:1">Email</button><button id="tabPhone" style="flex:1">Phone number</button></div>
+<input id="swEmail" type="email" placeholder="1. Email">
+<input id="swPhone" placeholder="1. Phone number" style="display:none">
+<input id="swUser" placeholder="2. Username">
+<input id="swPass" type="password" placeholder="3. Password">
+<button id="swLogin" style="background:#1db954;color:#000;font-weight:bold">Sign in</button>
+<button id="swSignup">Create account</button>
+<div id="swMsg" style="color:#1db954;font-size:13px"></div>
+</div></div></div>
 <script>
-const supabaseClient = supabase.createClient(
-'https://vryxxljdxexnelzlvmqt.supabase.co',
-'sb_publishable_0-F-N8Xuemfa1wC1mWxydQ_DYa9uLDi'
-);
-supabaseClient.auth.getSession().then(({error})=>{
- const d=document.createElement('div');
- d.textContent=error?'Supabase error: '+error.message:'Supabase connected ✅';
- d.style.cssText='text-align:center;padding:10px;color:#1db954;font-size:13px';
- const f=document.querySelector('[id*="feedback" i],[class*="feedback" i]');
- (f||document.body).appendChild(d);
-});
+const supabaseClient=supabase.createClient('https://vryxxljdxexnelzlvmqt.supabase.co','sb_publishable_0-F-N8Xuemfa1wC1mWxydQ_DYa9uLDi');
+let mode='email';
+const $=id=>document.getElementById(id);
+document.querySelectorAll('#swForm input,#swForm button').forEach(e=>e.style.cssText+='padding:13px;border-radius:12px;border:1px solid #333;background:#181818;color:#fff;width:100%');
+setTimeout(()=>{$('swForm').style.display='grid'},1800);
+$('tabEmail').onclick=()=>{mode='email';$('swEmail').style.display='block';$('swPhone').style.display='none'};
+$('tabPhone').onclick=()=>{mode='phone';$('swEmail').style.display='none';$('swPhone').style.display='block'};
+function loginEmail(){return mode=='email'?$('swEmail').value:$('swPhone').value.replace(/\D/g,'')+'@phone.soundwave.app'}
+async function save(u){await supabaseClient.from('profiles').upsert({id:u.id,display_name:$('swUser').value||'Soundwave User',username:$('swUser').value||null,role:'user',account_status:'active'},{onConflict:'id',ignoreDuplicates:true});$('swAuth').style.display='none'}
+$('swSignup').onclick=async()=>{const {data,error}=await supabaseClient.auth.signUp({email:loginEmail(),password:$('swPass').value});if(error)return $('swMsg').textContent=error.message;if(data.session)save(data.user);else $('swMsg').textContent='Check email to confirm, then sign in'};
+$('swLogin').onclick=async()=>{const {data,error}=await supabaseClient.auth.signInWithPassword({email:loginEmail(),password:$('swPass').value});if(error)return $('swMsg').textContent=error.message;save(data.user)};
+supabaseClient.auth.getSession().then(({data})=>{if(data.session)$('swAuth').style.display='none'});
 </script></body></html>
