@@ -90,7 +90,7 @@ av.onclick=function(){go("profile")};
   function play(i){ttl.textContent=T[i][0];art.textContent=T[i][1];au.src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-"+(i+1)+".mp3";au.play();pb.textContent="⏸"}
   pb.onclick=function(){au.paused?(au.play(),pb.textContent="⏸"):(au.pause(),pb.textContent="▶")}
   au.onplay=function(){if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:ttl.textContent,artist:art.textContent,album:'Soundwave',artwork:[{src:'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f30a.png',sizes:'72x72',type:'image/png'}]});navigator.mediaSession.setActionHandler('pause',function(){au.pause();pb.textContent='▶'});navigator.mediaSession.setActionHandler('play',function(){au.play();pb.textContent='⏸'})}}
-  var bar=document.createElement('div');bar.style.cssText='position:absolute;left:0;bottom:0;height:3px;background:#fff;width:0';pl.appendChild(bar);au.ontimeupdate=function(){if(au.duration)bar.style.width=(au.currentTime/au.duration*100)+'%'};
+  pl.style.overflow='visible';var bar=document.createElement('div');bar.style.cssText='position:absolute;left:0;bottom:0;height:4px;background:red;width:10%;z-index:99';pl.appendChild(bar);setInterval(function(){if(au.duration)bar.style.width=(au.currentTime/au.duration*100)+'%'},500);
   var WP=JSON.parse(localStorage.getItem("wavePlays")||"{}"),lastPlay=-1,lastTime=0;
 var oldPlay=play;
 play=function(i){var now=Date.now();if(lastPlay>=0&&lastPlay!=i&&now-lastTime<30000)WP[lastPlay]=(WP[lastPlay]||0)-1;WP[i]=(WP[i]||0)+3;lastPlay=i;lastTime=now;localStorage.setItem("wavePlays",JSON.stringify(WP));oldPlay(i);renderWave()};
