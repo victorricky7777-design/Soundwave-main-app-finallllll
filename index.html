@@ -103,6 +103,19 @@ var ranked=T.map(function(s,i){return i}).sort(function(a,b){return pred[b]-pred
 waveMix.innerHTML="<h2>🌊 Discover Wave</h2><p>Listeners like you also love these</p><div class='row'>"+ranked.slice(0,4).map(function(i){return "<div class='big' onclick='play("+i+")'><div class='cov'>🌊</div><b>"+T[i][0]+"</b><br><small>"+Math.round(pred[i]/5*100)+"% match</small></div>"}).join("")+"</div>";
 }
 renderWave();
+  var curI=0,liked=JSON.parse(localStorage.getItem("waveLiked")||"[]"),plist=JSON.parse(localStorage.getItem("wavePlaylist")||"[]");
+var plus=document.createElement("button");plus.textContent=liked.includes(lastPlay)?"✓":"+";plus.style.cssText="width:38px;height:38px;border:2px solid red;border-radius:50%;color:red;background:none;font-size:22px;flex:none;margin-left:auto";
+pb.parentNode.insertBefore(plus,pb);
+plus.onclick=function(e){e.stopPropagation();var i=lastPlay>=0?lastPlay:0;if(!liked.includes(i))liked.push(i);if(!plist.includes(i))plist.push(i);localStorage.setItem("waveLiked",JSON.stringify(liked));localStorage.setItem("wavePlaylist",JSON.stringify(plist));plus.textContent="✓";alert("Added to Liked Songs + My Playlist ❤️")};
+pb.onclick=function(e){e.stopPropagation();au.paused?au.play():au.pause()};
+au.onplay=function(){pb.textContent="⏸";plus.textContent=liked.includes(lastPlay)?"✓":"+"};
+au.onpause=function(){pb.textContent="▶"};
+var seek=document.createElement("div");seek.style.cssText="position:absolute;left:12px;right:12px;bottom:5px;height:14px;cursor:pointer";
+seek.innerHTML='<div style="height:3px;background:#555;border-radius:3px;margin-top:5px"><div id="seekFill" style="height:3px;width:0;background:red;border-radius:3px"></div></div>';
+pl.style.position="fixed";pl.style.paddingBottom="18px";pl.appendChild(seek);
+seek.onclick=function(e){e.stopPropagation();if(au.duration){var r=seek.getBoundingClientRect();au.currentTime=au.duration*(e.clientX-r.left)/r.width}};
+au.ontimeupdate=function(){if(au.duration)document.getElementById("seekFill").style.width=(au.currentTime/au.duration*100)+"%"};
+var likedBox=document.createElement("div");likedBox.innerHTML="<h3>❤️ Liked Songs</h3>"+(liked.length?liked.map(function(i){return '<div class="song" onclick="play('+i+')"><div class="mini">🎵</div><b>'+T[i][0]+" - "+T[i][1]+"</b></div>"}).join(""):"<p>Tap red ⊕ on player</p>");lib.appendChild(likedBox);
 </script>
 <style>
 #swSearch{position:fixed;inset:0;background:#000;z-index:60;padding:18px 16px 110px;overflow:auto;display:none;color:#fff;font-family:Arial}
