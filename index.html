@@ -233,3 +233,10 @@ document.querySelectorAll("#home .top .chip").forEach(function(c){
  if(c.textContent.includes("Artist")||c.textContent.includes("Wrapped")){c.textContent="🌊 Wrapped";c.onclick=function(){wI=0;wDiv.style.display="block";wShow()}}
 });
  </script>
+<script>
+var wb=document.createElement("button");
+wb.textContent="🌊 Wrapped";
+wb.style.cssText="position:fixed;right:16px;bottom:96px;z-index:99997;background:#1ed760;color:#000;border:0;padding:12px 18px;border-radius:24px;font-weight:bold";
+wb.onclick=function(){wI=0;wDiv.style.display="block";wShow()};
+document.body.appendChild(wb);
+</script>
