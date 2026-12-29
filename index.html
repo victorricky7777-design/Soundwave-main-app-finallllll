@@ -229,14 +229,6 @@ function wShow(){var s=slides[wI];wDiv.style.background=s[3];
 document.getElementById("wBars").innerHTML=slides.map(function(_,n){return '<div style="flex:1;height:4px;border-radius:4px;background:'+(n<=wI?"#fff":"rgba(255,255,255,.35)")+'"></div>'}).join("");
 document.getElementById("wBody").innerHTML='<div style="font-size:76px">'+s[0]+'</div><h1 style="font-size:38px;line-height:1.15">'+s[1]+'</h1><p style="font-size:20px;line-height:1.6">'+s[2]+'</p>'+(wI==slides.length-1?'<button onclick="event.stopPropagation();navigator.share?navigator.share({title:\'My Wave Wrapped\',text:\'My top song is '+T[wTop][0]+' 🌊\'}):alert(\'Screenshot this card 📸\')" style="padding:14px 28px;border-radius:28px;border:0;background:#fff;color:#000;font-weight:bold;font-size:16px">Share 📸</button>':"")}
 wDiv.onclick=function(){if(wI<slides.length-1){wI++;wShow()}else wDiv.style.display="none"};
-document.querySelectorAll("#home .top .chip").forEach(function(c){
- if(c.textContent.includes("Artist")||c.textContent.includes("Wrapped")){c.textContent="🌊 Wrapped";c.onclick=function(){wI=0;wDiv.style.display="block";wShow()}}
-});
+document.querySelectorAll("*").forEach(function(e){if(e.children.length==0&&e.textContent.trim()=="Artists"){var c=e.closest("button")||e;c.textContent="🌊 Wrapped";c.style.background="#1ed760";c.style.color="#000";c.onclick=function(ev){ev.stopPropagation();wI=0;wDiv.style.display="block";wShow()}}});
  </script>
-<script>
-var wb=document.createElement("button");
-wb.textContent="🌊 Wrapped";
-wb.style.cssText="position:fixed;right:16px;bottom:96px;z-index:99997;background:#1ed760;color:#000;border:0;padding:12px 18px;border-radius:24px;font-weight:bold";
-wb.onclick=function(){wI=0;wDiv.style.display="block";wShow()};
-document.body.appendChild(wb);
-</script>
+
