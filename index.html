@@ -207,27 +207,20 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
   $('swAuth').style.display='none';alert('Password saved ✅');
  };
 });
-</script></body></html>
-<script>
-// WAVE WRAPPED SLIDES
-var wRank=T.map(function(s,i){return i}).sort(function(a,b){return (WP[b]||0)-(WP[a]||0)});
-var wTop=wRank[0],wPlays=Object.values(WP).reduce(function(a,b){return a+Math.max(0,b)},0);
-var slides=[
-["🌊","Your Wave Wrapped","Victor Ricky, your 2026 in music","linear-gradient(160deg,#1ed760,#004d1a)"],
-["⏱️",(wPlays*3)+" minutes","That's how long you rode the Wave","linear-gradient(160deg,#7358ff,#1a004d)"],
-["🏆","Top song",T[wTop][0]+" - "+T[wTop][1],"linear-gradient(160deg,#e8115b,#4d001a)"],
-["🎤","Top artist",T[wTop][1],"linear-gradient(160deg,#f59b23,#4d2a00)"],
-["❤️",liked.length+" Liked Songs","Your heart picks this year","linear-gradient(160deg,#e13300,#330a00)"],
-["🔥","Your Top 5",wRank.slice(0,5).map(function(i,n){return (n+1)+". "+T[i][0]}).join("<br>"),"linear-gradient(160deg,#00aaff,#001a33)"]
-];
-var wDiv=document.createElement("div");
-wDiv.style.cssText="position:fixed;inset:0;z-index:99998;display:none;color:#fff;font-family:Arial;text-align:center;padding:70px 24px";
-wDiv.innerHTML='<div id="wBars" style="display:flex;gap:5px;position:absolute;top:16px;left:16px;right:16px"></div><span onclick="wDiv.style.display=\'none\'" style="position:absolute;top:34px;right:20px;font-size:26px">✕</span><div id="wBody" style="margin-top:18vh"></div><p style="position:absolute;bottom:34px;left:0;right:0;opacity:.8">Tap to continue ›</p>';
+  var wI=0,wDiv=document.createElement("div");
+wDiv.style.cssText="display:none;position:fixed;inset:0;background:#111;z-index:999;padding:24px;text-align:center;overflow:auto";
 document.body.appendChild(wDiv);
-var wI=0;
-function wShow(){var s=slides[wI];wDiv.style.background=s[3];
-document.getElementById("wBars").innerHTML=slides.map(function(_,n){return '<div style="flex:1;height:4px;border-radius:4px;background:'+(n<=wI?"#fff":"rgba(255,255,255,.35)")+'"></div>'}).join("");
-document.getElementById("wBody").innerHTML='<div style="font-size:76px">'+s[0]+'</div><h1 style="font-size:38px;line-height:1.15">'+s[1]+'</h1><p style="font-size:20px;line-height:1.6">'+s[2]+'</p>'+(wI==slides.length-1?'<button onclick="event.stopPropagation();navigator.share?navigator.share({title:\'My Wave Wrapped\',text:\'My top song is '+T[wTop][0]+' 🌊\'}):alert(\'Screenshot this card 📸\')" style="padding:14px 28px;border-radius:28px;border:0;background:#fff;color:#000;font-weight:bold;font-size:16px">Share 📸</button>':"")}
-wDiv.onclick=function(){if(wI<slides.length-1){wI++;wShow()}else wDiv.style.display="none"};
- </script>
+function wShow(){
+var ranked=T.map(function(s,i){return i}).sort(function(a,b){return (WP[b]||0)-(WP[a]||0)});
+var top=ranked[0],total=Object.values(WP).reduce(function(a,b){return a+Math.max(0,b)},0);
+var slides=[
+"🌊<h1>Your Wave Wrapped</h1><p>Tap Next →</p>",
+"🎧<h1>"+total+"</h1><p>Wave points from your plays</p>",
+"🏆<h1>"+T[top][0]+"</h1><p>Your #1 song • "+T[top][1]+"</p>",
+"🔥<h1>Top Songs</h1>"+ranked.slice(0,5).map(function(i,n){return "<p>"+(n+1)+". "+T[i][0]+" — "+T[i][1]+"</p>"}).join(""),
+"❤️<h1>"+liked.length+"</h1><p>Liked songs saved</p><p>That's your Wrapped 🌊</p>"
+];
+wDiv.innerHTML="<div style='font-size:28px;margin-top:18vh'>"+slides[wI]+"</div><br><button onclick='wI=Math.max(0,wI-1);wShow()'>← Back</button> <button onclick='if(wI<"+(slides.length-1)+"){wI++;wShow()}else{wDiv.style.display=\"none\"}'>"+(wI<slides.length-1?"Next →":"Close ✕")+"</button><p>"+(wI+1)+" / "+slides.length+"</p>";
+  }
+ </script></body></html>
 
