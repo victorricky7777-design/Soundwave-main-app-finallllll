@@ -207,7 +207,7 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
   $('swAuth').style.display='none';alert('Password saved ✅');
  };
 });
-  var wI=0,wDiv=document.createElement("div");
+  window.wI=0;window.wDiv=document.createElement("div");
 wDiv.style.cssText="display:none;position:fixed;inset:0;background:#111;z-index:999;padding:24px;text-align:center;overflow:auto";
 document.body.appendChild(wDiv);
 window.wShow=function(){
