@@ -210,7 +210,7 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
   var wI=0,wDiv=document.createElement("div");
 wDiv.style.cssText="display:none;position:fixed;inset:0;background:#111;z-index:999;padding:24px;text-align:center;overflow:auto";
 document.body.appendChild(wDiv);
-function wShow(){
+window.wShow=function(){
 try{
 var ranked=T.map(function(s,i){return i}).sort(function(a,b){return ((typeof WP!="undefined"?WP[b]:0)||0)-((typeof WP!="undefined"?WP[a]:0)||0)});
 var top=ranked[0];
