@@ -220,5 +220,13 @@ wDiv.innerHTML="<button style='float:right;font-size:22px' onclick='wDiv.style.d
 }catch(e){wDiv.innerHTML="<button onclick='wDiv.style.display=\"none\"'>✕ Close</button><p style='color:#fff'>Error: "+e.message+"</p>"}
             }
   }
+ </script><script>
+window.wI=0;window.wDiv=document.createElement("div");
+wDiv.style.cssText="display:none;position:fixed;inset:0;background:#111;color:#fff;z-index:9999;padding:24px;text-align:center";
+document.body.appendChild(wDiv);
+window.wShow=function(){
+var slides=["🌊<h1>Your Wave Wrapped</h1><p>Tap Next →</p>","🏆<h1>"+T[0][0]+"</h1><p>Your #1 song</p>","🔥<h1>Top Songs</h1>"+T.slice(0,5).map(function(s,n){return "<p>"+(n+1)+". "+s[0]+"</p>"}).join(""),"❤️<h1>Wrapped done</h1><p>🌊</p>"];
+wDiv.innerHTML="<button style='float:right;font-size:22px' onclick='wDiv.style.display=\"none\"'>✕</button><div style='margin-top:18vh;font-size:26px'>"+slides[wI]+"</div><br><button onclick='wI=Math.max(0,wI-1);wShow()'>← Back</button> <button onclick='if(wI<3){wI++;wShow()}else{wDiv.style.display=\"none\"}'>Next →</button><p>"+(wI+1)+" / 4</p>";
+};
  </script></body></html>
 
