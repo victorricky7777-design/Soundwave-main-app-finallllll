@@ -513,4 +513,59 @@ if(p&&p.mix)swPlayMix(songs,p.transition);
 else if(oldPlayQueue)oldPlayQueue(songs)};
 })();
 </script>
+  <script>
+(function(){
+function playlists(){return JSON.parse(localStorage.getItem("wavePlaylists")||"[]")}
+function savePlaylists(p){localStorage.setItem("wavePlaylists",JSON.stringify(p))}
+function likedKey(){return Object.keys(localStorage).find(function(k){return /like/i.test(k)})||"waveLiked"}
+function liked(){try{return JSON.parse(localStorage.getItem(likedKey())||"[]")}catch(e){return[]}}
+/* visible Mix button */
+var mixBtn=document.createElement("button");mixBtn.textContent="🎚️ Mix";
+mixBtn.style.cssText="position:fixed;right:16px;bottom:150px;z-index:9998;background:#e13300;color:#fff;border:none;padding:12px 20px;border-radius:24px;font-weight:bold";
+mixBtn.onclick=function(){if(window.swBlend)swBlend();else alert("Open + Playlist first")};
+document.body.appendChild(mixBtn);
+/* bottom sheet */
+var sheet=document.createElement("div");
+sheet.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:10001;background:#282828;color:#fff;border-radius:18px 18px 0 0;padding:20px 16px 40px;display:none;max-height:75vh;overflow:auto";
+document.body.appendChild(sheet);
+window.swCloseDots=function(){sheet.style.display="none"};
+window.swDotsAdd=function(i,n){
+if(i==-1){var v=liked();if(!v.includes(n))v.push(n);
+localStorage.setItem(likedKey(),JSON.stringify(v));
+if(window.renderLiked)renderLiked();alert("Added to Liked Songs ❤️")}
+else{var p=playlists();if(!p[i].songs.includes(n))p[i].songs.push(n);
+savePlaylists(p);alert("Added to "+p[i].name)}
+sheet.style.display="none"};
+function showSheet(n){
+var p=playlists();
+sheet.innerHTML="<p><b>"+T[n][0]+"</b><br><small>"+T[n][1]+"</small></p>"+
+'<div class="song" onclick="swDotsAdd(-1,'+n+')"><div class="mini">❤️</div><div><b>Add to Liked Songs</b></div></div>'+
+p.map(function(pl,i){return '<div class="song" onclick="swDotsAdd('+i+","+n+')"><div class="mini">'+(pl.emoji||"🎧")+"</div><div><b>Add to "+pl.name+"</b><br><small>"+pl.songs.length+" songs</small></div></div>"}).join("")+
+(p.length?"":"<p>No playlists yet. Tap + Playlist to make one first.</p>")+
+'<button onclick="swCloseDots()" style="width:100%;background:#333;border:none;color:#fff;padding:12px;border-radius:24px;margin-top:10px">Cancel</button>';
+sheet.style.display="block"}
+window.swToggleLike=function(n,btn){
+var v=liked();
+if(v.includes(n)){v=v.filter(function(x){return x!=n});btn.textContent="➕"}
+else{v.push(n);btn.textContent="✅"}
+localStorage.setItem(likedKey(),JSON.stringify(v));
+if(window.renderLiked)renderLiked()};
+/* add ➕ and ⋮ to every song row, everywhere */
+function scan(){
+document.querySelectorAll(".song").forEach(function(el){
+if(el.dataset.swDots)return;
+var n=T.findIndex(function(s){return el.textContent.includes(s[0])});
+if(n<0)return;el.dataset.swDots=1;
+var plus=document.createElement("button");
+plus.textContent=liked().includes(n)?"✅":"➕";
+plus.style.cssText="background:none;border:none;font-size:17px;margin-left:auto;padding:8px";
+plus.onclick=function(e){e.stopPropagation();swToggleLike(n,plus)};
+var dots=document.createElement("button");
+dots.textContent="⋮";
+dots.style.cssText="background:none;border:none;color:#fff;font-size:22px;padding:8px 12px";
+dots.onclick=function(e){e.stopPropagation();showSheet(n)};
+el.appendChild(plus);el.appendChild(dots)})}
+setInterval(scan,700);scan();
+})();
+  </script>
 </body></html>
