@@ -337,4 +337,20 @@ var baseApplyLang=applyLang;
 applyLang=function(l){baseApplyLang(l);document.documentElement.lang=langMap[l]||l;autoTranslateAll(l)};
 setInterval(function(){if(lang)autoTranslateAll(lang)},3000);
 </script>
+  <script>
+loadNotifs=async function(){
+if(!notifToggle.checked){notifList.innerHTML="<p>Notifications off in Settings</p>";notifBadge.textContent="";return}
+var cached=JSON.parse(localStorage.getItem("waveNotifs")||"[]");
+function show(list,offline){
+notifBadge.textContent=list.length||"";
+notifList.innerHTML=(offline?"<p>📡 You are offline. Showing saved notifications.</p>":"")+
+(list.length?list.map(function(n){return '<div class="song"><div class="mini">🔔</div><div><b>'+n.title+'</b><br><small>'+n.body+'<br>'+new Date(n.created_at).toLocaleString()+'</small></div></div>'}).join(""):"<p>No notifications yet</p>")+
+(offline?'<br><button onclick="loadNotifs()">Retry</button>':"")}
+try{
+var r=await supabaseClient.from('notifications').select('*').order('created_at',{ascending:false}).limit(30);
+if(r.error)throw r.error;
+localStorage.setItem("waveNotifs",JSON.stringify(r.data));show(r.data,false);
+}catch(e){show(cached,true)}}
+window.addEventListener("online",function(){loadNotifs()});
+  </script>
 </body></html>
