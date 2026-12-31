@@ -591,4 +591,14 @@ if(a&&!localStorage.getItem("waveUser"))a.style.display="flex";
 },2500);
 document.getElementById("splash").onclick=function(){this.style.display="none"};
   </script>
+  <script>
+document.querySelectorAll("button").forEach(function(b){
+var t=b.textContent.trim();
+if(t=="Skip for now"||t=="Sign in"||t=="Create account"){
+b.onclick=function(){
+localStorage.setItem("waveUser",JSON.stringify({name:"Victor Ricky 77"}));
+document.getElementById("swAuth").style.display="none";
+var s=document.getElementById("splash");if(s)s.style.display="none";
+}}});
+  </script>
 </body></html>
