@@ -582,4 +582,13 @@ queue=queue.concat(shuffle(T.map(function(s,i){return i})))}},5000);
 renderLibrary();
 })();
 </script>
+  <script>
+setTimeout(function(){
+var s=document.getElementById("splash");
+if(s)s.style.display="none";
+var a=document.getElementById("swAuth");
+if(a&&!localStorage.getItem("waveUser"))a.style.display="flex";
+},2500);
+document.getElementById("splash").onclick=function(){this.style.display="none"};
+  </script>
 </body></html>
