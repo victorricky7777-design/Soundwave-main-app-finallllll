@@ -299,20 +299,42 @@ if(icons[s]){seasonBanner.style.display='block';seasonBanner.textContent=icons[s
 if(s=='newyear'&&!localStorage.getItem('waveTheme'))document.body.dataset.theme='newyear';
 for(var i=0;i<30;i++){var c=document.createElement('div');c.className='confetti';c.textContent=['🎆','🎉','✨','🌊'][i%4];c.style.left=Math.random()*100+'vw';c.style.animationDelay=(Math.random()*1.5)+'s';document.body.appendChild(c);setTimeout(function(x){x.remove()},5000,c)}}}
 </script>
-  <script>
-var FULL={zh:{
-"Home":"首页","Search":"搜索","Your Library":"你的音乐库","Profile":"个人资料","Settings":"设置","Notifications":"通知","Artist Hub":"艺人中心","Skip":"跳过","Sign in":"登录","Sign up":"注册","Email":"邮箱","Phone":"电话","Password":"密码","Username":"用户名","Welcome to Soundwave":"欢迎来到 Soundwave","Jump back in":"继续收听","Your top mixes":"你的热门混音","Made for you":"为你推荐","Trending Uganda":"乌干达热门","New releases":"新发行","Top artists":"热门艺人","Charts":"排行榜","Wave picks":"Wave 精选","Throwbacks":"经典回顾","Slow Jams":"慢歌","Dancehall":"舞厅音乐","Kadongo":"卡东戈","New Artists":"新艺人","Afrobeat":"非洲节拍","Slow Calm":"舒缓平静","Night Drive":"夜间驾驶","Gym":"健身","Gospel":"福音音乐","Roots":"根源音乐","Recent":"最近播放","Liked Songs":"喜欢的歌曲","Discover Wave":"发现 Wave","All songs":"全部歌曲","Songs":"歌曲","Albums":"专辑","Playlists":"播放列表","Upload":"上传","Upload song":"上传歌曲","Song title":"歌曲名称","Artist name":"艺人名称","Streams":"播放量","Followers":"粉丝","Following":"关注中","Follow":"关注","Edit profile":"编辑资料","Display name":"显示名称","Language":"语言","Theme":"主题","Dark":"深色","Light":"浅色","New Year":"新年","Christmas":"圣诞节","Notifications on":"开启通知","Audio quality":"音质","Normal":"普通","Low":"低","High":"高","Data saver":"省流量模式","Autoplay":"自动播放","Log out":"退出登录","No notifications yet":"暂无通知","Notifications off in Settings":"通知已在设置中关闭","Tap +":"点击 +","match":"匹配","Your Wave Wrapped":"你的 Wave 年度回顾","Top Songs":"热门歌曲","Next":"下一步","Check email to confirm":"请查看邮箱确认","Maintenance mode":"维护模式","Happy New Year from Soundwave":"Soundwave 祝你新年快乐","Merry Christmas":"圣诞快乐","Happy Easter":"复活节快乐","Happy Independence Day":"独立日快乐","Happy Valentine":"情人节快乐","Search songs, artists":"搜索歌曲、艺人","What do you want to listen to?":"你想听什么？","Good morning":"早上好","Good afternoon":"下午好","Good evening":"晚上好"
-}};
-var translating=false;
-function translateFull(l){
-var dict=FULL[l];if(!dict||translating)return;translating=true;
-var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-nodes.forEach(function(n){var k=n.textContent.trim();if(dict[k])n.textContent=n.textContent.replace(k,dict[k])});
-document.querySelectorAll("[placeholder]").forEach(function(el){if(dict[el.placeholder])el.placeholder=dict[el.placeholder]});
-translating=false}
-var oldApplyLang=applyLang;
-applyLang=function(l){oldApplyLang(l);translateFull(l);document.documentElement.lang=(l=="zh"?"zh-CN":l)};
-new MutationObserver(function(){if(lang&&FULL[lang])translateFull(lang)}).observe(document.body,{childList:true,subtree:true});
-  </script>
+<script>
+var origText=new WeakMap(),transCache=JSON.parse(localStorage.getItem("waveTransCache")||"{}"),autoBusy=false;
+var langMap={zh:"zh-CN",lg:"lg",sw:"sw",fr:"fr",es:"es",ar:"ar",hi:"hi",pt:"pt",de:"de",en:"en"};
+function collectNodes(){
+var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
+while(walker.nextNode()){var n=walker.currentNode;
+if(!n.parentNode||n.parentNode.tagName=="SCRIPT"||n.parentNode.tagName=="STYLE")continue;
+if(n.parentElement.closest("#ttl,#art,.song b,.song small,.card b,.card small,.hcard b,.hcard small"))continue;
+if(!origText.has(n))origText.set(n,n.textContent);
+if(/[A-Za-z]{2,}/.test(origText.get(n)))nodes.push(n)}
+return nodes}
+async function translateChunk(texts,tl){
+var url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl="+tl+"&dt=t&q="+encodeURIComponent(texts.join("\n|||\n"));
+var r=await fetch(url),data=await r.json();
+return data[0].map(function(s){return s[0]}).join("").split("|||").map(function(s){return s.trim()})}
+async function autoTranslateAll(l){
+if(autoBusy)return;autoBusy=true;
+var nodes=collectNodes();
+if(l=="en"){nodes.forEach(function(n){n.textContent=origText.get(n)});
+document.querySelectorAll("[placeholder]").forEach(function(el){if(el.dataset.origPh)el.placeholder=el.dataset.origPh});
+autoBusy=false;return}
+var tl=langMap[l]||l;
+var uniq=[...new Set(nodes.map(function(n){return origText.get(n).trim()}))];
+var missing=uniq.filter(function(t){return !transCache[tl+"|"+t]});
+for(var i=0;i<missing.length;i+=15){
+try{var res=await translateChunk(missing.slice(i,i+15),tl);
+missing.slice(i,i+15).forEach(function(t,j){if(res[j])transCache[tl+"|"+t]=res[j]})}catch(e){}}
+localStorage.setItem("waveTransCache",JSON.stringify(transCache));
+nodes.forEach(function(n){var o=origText.get(n),k=o.trim();
+if(transCache[tl+"|"+k])n.textContent=o.replace(k,transCache[tl+"|"+k])});
+document.querySelectorAll("[placeholder]").forEach(function(el){
+if(!el.dataset.origPh)el.dataset.origPh=el.placeholder;
+if(transCache[tl+"|"+el.dataset.origPh])el.placeholder=transCache[tl+"|"+el.dataset.origPh]});
+autoBusy=false}
+var baseApplyLang=applyLang;
+applyLang=function(l){baseApplyLang(l);document.documentElement.lang=langMap[l]||l;autoTranslateAll(l)};
+setInterval(function(){if(lang)autoTranslateAll(lang)},3000);
+</script>
 </body></html>
