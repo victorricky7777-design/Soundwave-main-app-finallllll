@@ -353,4 +353,17 @@ localStorage.setItem("waveNotifs",JSON.stringify(r.data));show(r.data,false);
 }catch(e){show(cached,true)}}
 window.addEventListener("online",function(){loadNotifs()});
   </script>
-</body></html>
+<script>
+(function(){
+var input=document.getElementById("swInput");
+if(!input)return;
+var page=input.closest("section,div.page,div")||input.parentElement;
+var btn=document.createElement("button");
+btn.textContent="← Back";
+btn.style.cssText="background:none;border:none;color:#fff;font-size:18px;padding:10px 0;cursor:pointer";
+btn.onclick=function(){
+var home=document.querySelector('[onclick*="home"],[onclick*="Home"]');
+if(home)home.click();else window.scrollTo(0,0)};
+page.insertBefore(btn,page.firstChild);
+})();
+</script></body></html>
