@@ -372,4 +372,34 @@ window.scrollTo(0,0)};
 page.insertBefore(btn,page.firstChild);
 })();
 </script>
+<script>
+(function(){
+var input=document.getElementById("swInput");if(!input)return;
+var box=document.createElement("div");box.id="swResults";
+input.parentElement.insertBefore(box,input.nextSibling);
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function recent(){return JSON.parse(localStorage.getItem("waveSearches")||"[]")}
+function saveRecent(q){var r=recent().filter(function(x){return x!=q});r.unshift(q);
+localStorage.setItem("waveSearches",JSON.stringify(r.slice(0,8)))}
+function render(){
+var q=norm(input.value.trim());
+var grid=document.getElementById("swGrid");
+if(!q){box.innerHTML=recent().length?"<h3>Recent searches</h3>"+recent().map(function(r){
+return '<button style="margin:4px;padding:8px 14px;border-radius:20px;border:none;background:#333;color:#fff" onclick="swInput.value=\''+r.replace(/'/g,"")+'\';swInput.dispatchEvent(new Event(\'input\'))">'+r+"</button>"}).join(""):"";
+if(grid)grid.style.display="";return}
+if(grid)grid.style.display="none";
+var words=q.split(/\s+/);
+var hits=T.map(function(s,i){var title=norm(s[0]),artist=norm(s[1]),all=title+" "+artist;
+if(!words.every(function(w){return all.indexOf(w)>=0}))return null;
+var score=(title.indexOf(q)==0?3:title.indexOf(q)>=0?2:artist.indexOf(q)>=0?1:0);
+return {i:i,score:score}}).filter(Boolean).sort(function(a,b){return b.score-a.score});
+box.innerHTML=hits.length?"<h3>"+hits.length+" result"+(hits.length>1?"s":"")+"</h3>"+hits.map(function(h){
+return '<div class="song" onclick="saveSearchAndPlay('+h.i+')"><div class="mini">🎵</div><div><b>'+T[h.i][0]+"</b><br><small>"+T[h.i][1]+"</small></div></div>"}).join("")
+:"<p>No results for \""+input.value+"\". Try artist name or genre.</p>"}
+window.saveSearchAndPlay=function(i){saveRecent(input.value.trim());play(i)};
+input.addEventListener("input",render);
+input.addEventListener("keydown",function(e){if(e.key=="Enter")saveRecent(input.value.trim())});
+render();
+})();
+  </script>
 </body></html>
