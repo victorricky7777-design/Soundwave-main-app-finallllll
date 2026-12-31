@@ -14,34 +14,44 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Arial;padding:1
 .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,red,purple);display:grid;place-items:center;flex:none;overflow:hidden;cursor:pointer}
 .av img,.bigpic img{width:100%;height:100%;object-fit:cover}
 .bigpic{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,red,purple);display:grid;place-items:center;font-size:52px;overflow:hidden;cursor:pointer}
-.chip{background:var(--card2);padding:11px 18px;border-radius:25px;white-space:nowrap;flex:none;cursor:pointer}
+.chip{background:var(--card2);color:var(--text);padding:11px 18px;border-radius:25px;white-space:nowrap;flex:none;cursor:pointer;border:0;font-size:15px}
 .on{background:var(--accent);color:#000;font-weight:bold}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
-.q{background:var(--card);display:flex;gap:8px;align-items:center;border-radius:6px;font-size:13px;font-weight:bold;overflow:hidden}
+.q{background:var(--card);display:flex;gap:8px;align-items:center;border-radius:6px;font-size:13px;font-weight:bold;overflow:hidden;cursor:pointer}
 .qi{width:50px;height:50px;background:linear-gradient(135deg,red,purple);display:grid;place-items:center;flex:none}
-.row{display:flex;gap:12px;overflow:auto}.big{min-width:170px}
+.row{display:flex;gap:12px;overflow:auto}.big{min-width:170px;cursor:pointer}
 .cov{height:170px;border-radius:8px;background:linear-gradient(135deg,#8a00ff,#220044);display:grid;place-items:center;font-weight:900;color:#fff}
 .page{display:none}.show{display:block}small{color:#999}
 input,textarea,select{width:100%;padding:14px;border-radius:12px;border:0;background:var(--card2);color:var(--text);box-sizing:border-box;margin:6px 0}
 .song{display:flex;gap:10px;background:var(--card);padding:10px;border-radius:10px;margin:8px 0;align-items:center;cursor:pointer}
 .mini{width:50px;height:50px;background:linear-gradient(135deg,red,purple);border-radius:6px;display:grid;place-items:center;flex:none}
-#pl{position:fixed;bottom:64px;left:8px;right:8px;background:var(--card2);border-radius:10px;padding:8px 8px 18px;display:flex;gap:10px;align-items:center;z-index:9}
+#pl{position:fixed;bottom:64px;left:8px;right:8px;background:var(--card2);border-radius:10px;padding:8px 8px 18px;display:flex;gap:10px;align-items:center;z-index:9;cursor:pointer}
 nav{position:fixed;bottom:0;left:0;right:0;background:#000;color:#fff;display:flex;justify-content:space-around;padding:10px;font-size:12px;text-align:center;z-index:9}
+nav span{cursor:pointer}
 #orb{position:fixed;right:14px;bottom:145px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#7df9ff,#0066ff);display:grid;place-items:center;font-size:28px;z-index:9}
 button{background:none;border:0;color:inherit;font-size:20px;cursor:pointer}
 .keys{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.key{height:130px;background:#fff;border:1px solid #ccc}
-#swSearch{position:fixed;inset:0;background:var(--bg);z-index:60;padding:18px 16px 110px;overflow:auto;display:none}
+#swSearch{position:fixed;inset:0;background:var(--bg);color:var(--text);z-index:60;padding:18px 16px 110px;overflow:auto;display:none}
 .swGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.swCard{height:105px;border-radius:10px;padding:14px;font-size:20px;font-weight:800;overflow:hidden;position:relative;color:#fff}
+.swCard{height:105px;border-radius:10px;padding:14px;font-size:20px;font-weight:800;overflow:hidden;position:relative;color:#fff;cursor:pointer}
 .swCard span{position:absolute;right:-12px;bottom:-18px;font-size:72px;transform:rotate(25deg);opacity:.85}
 .overlay{position:fixed;inset:0;background:#000;color:#fff;z-index:500;display:flex;align-items:center;justify-content:center;padding:20px}
 .box{display:grid;gap:10px;width:88%;max-width:380px;text-align:center}
 .box button{padding:14px;border-radius:12px;border:1px solid #333;background:#181818;color:#fff;font-size:16px;width:100%}
-#wDiv{display:none;position:fixed;inset:0;background:linear-gradient(160deg,#1ed760,#7358ff,#000);z-index:9999;padding:24px;text-align:center;color:#fff}
+#wDiv{display:none;position:fixed;inset:0;background:linear-gradient(160deg,#1ed760,#7358ff,#000);z-index:9999;padding:24px;text-align:center;color:#fff;overflow:auto}
 #wDiv button{padding:12px 22px;border-radius:24px;background:#000;color:#fff;font-size:16px;margin:6px}
 #seasonBanner{display:none;background:linear-gradient(90deg,#ffd700,#ff0055,#7358ff);color:#fff;font-weight:bold;text-align:center;padding:12px;border-radius:12px;margin:10px 0}
 .confetti{position:fixed;top:-40px;font-size:28px;z-index:9998;animation:fall 3s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.libGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.libGrid .cov{height:auto;aspect-ratio:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:#282828;color:#fff;border-radius:18px 18px 0 0;padding:20px 16px 40px;z-index:900;display:none;max-height:82vh;overflow:auto}
+.full{position:fixed;inset:0;background:var(--bg);color:var(--text);z-index:800;display:none;overflow:auto;padding:18px 16px 120px}
+.green{background:#1db954;color:#000;border:none;padding:12px 24px;border-radius:26px;font-weight:bold;font-size:15px}
+.bigcover{width:100%;aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:90px;color:#fff;object-fit:cover;background:linear-gradient(135deg,#8a00ff,#e8115b,#f59b23);background-size:200% 200%;animation:canvasMove 6s ease infinite}
+@keyframes canvasMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.exploreCard{min-width:150px;height:110px;border-radius:12px;padding:14px;color:#fff;font-weight:bold;cursor:pointer}
+.dot{width:34px;height:34px;border-radius:50%;display:inline-block;margin:6px;cursor:pointer;border:2px solid #fff}
 </style></head><body>
 
 <div id="splash" style="position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9997;transition:opacity .6s"><img src="icon-512.png" style="width:220px;height:220px;object-fit:contain"></div>
@@ -67,21 +77,29 @@ button{background:none;border:0;color:inherit;font-size:20px;cursor:pointer}
 </div></div>
 
 <div id="home" class="page show">
-<div class="top">
-<div class="av" id="av">👤</div>
+<div class="top"><div class="av" id="av">👤</div>
 <span class="chip on" data-t="all" onclick="go('home')">All</span>
 <span class="chip" data-t="music" onclick="go('musicPage')">Music</span>
 <span class="chip" data-t="studio" onclick="go('studio')">Studio</span>
-<span class="chip" style="background:#1ed760;color:#000;font-weight:bold" onclick="openWrapped()">🌊 Wrapped</span>
-</div>
+<span class="chip" style="background:#1ed760;color:#000;font-weight:bold" onclick="openWrapped()">🌊 Wrapped</span></div>
 <div id="seasonBanner"></div>
-<div class="grid" id="grid"></div><div id="sec"></div><div id="waveMix"></div>
-</div>
+<div class="grid" id="grid"></div><div id="sec"></div><div id="waveMix"></div></div>
 
 <div id="musicPage" class="page"><h2 data-t="music">Music</h2><div id="allSongs"></div></div>
-<div id="lib" class="page"><h2 data-t="library">Your Library</h2><div id="likedBox"></div></div>
+
+<div id="lib" class="page"><h2><span data-t="library">Your Library</span>
+<button style="float:right" onclick="go('create')">➕</button></h2>
+<div class="top" id="libChips"></div>
+<div style="margin:14px 0"><span onclick="toggleSort()" style="cursor:pointer">↕ <b id="sortLabel">Recents</b></span>
+<span style="float:right" onclick="libView=libView=='grid'?'list':'grid';renderLibrary()">▦</span></div>
+<div class="libGrid" id="libGrid"></div></div>
+
 <div id="studio" class="page"><h2 data-t="studio">Studio</h2><div class="keys" id="keys"></div></div>
+
 <div id="create" class="page"><h2 data-t="create">Create</h2>
+<div class="song" onclick="aiPlaylist()"><div class="mini">🤖</div><div><b>AI Playlist</b><br><small>Describe a vibe</small></div></div>
+<div class="song" onclick="mixCreator()"><div class="mini">🎚️</div><div><b>Mix Playlist</b><br><small>DJ transitions, non-stop</small></div></div>
+<div class="song" onclick="newPlaylist()"><div class="mini">🎧</div><div><b>Playlist</b><br><small>Pick songs yourself</small></div></div>
 <div class="song" onclick="go('studio')"><div class="mini">🎹</div><b data-t="newSong">New song</b></div>
 <div class="song" onclick="go('artist')"><div class="mini">🎤</div><b>Soundwave for Artists</b></div></div>
 
@@ -97,8 +115,7 @@ button{background:none;border:0;color:inherit;font-size:20px;cursor:pointer}
 <span class="chip achip" onclick="aTab('acamp',this)" data-t="campaigns">Campaigns</span>
 <span class="chip achip" onclick="aTab('aprof',this)" data-t="profile">Profile</span></div>
 <div id="ahome" class="atab"><h2>Live stats</h2>
-<div class="song"><b>🔴 342 listening now</b></div>
-<div class="song"><b>28 days: 48,210 streams</b></div>
+<div class="song"><b>🔴 342 listening now</b></div><div class="song"><b>28 days: 48,210 streams</b></div>
 <div class="song" onclick="alert('Pitch upcoming song to Wave editors')"><b>🎯 Pitch upcoming release</b></div></div>
 <div id="amusic" class="atab" style="display:none"><h2 data-t="music">Music</h2><div id="asongs"></div></div>
 <div id="aaud" class="atab" style="display:none"><h2 data-t="audience">Audience</h2>
@@ -114,8 +131,7 @@ button{background:none;border:0;color:inherit;font-size:20px;cursor:pointer}
 <div id="aprof" class="atab" style="display:none"><h2>Artist Profile</h2>
 <div class="song"><b>📌 Artist Pick: Kwepicha</b></div>
 <textarea id="abio" placeholder="Write artist bio..."></textarea>
-<button onclick="alert('Bio saved 🌊')" style="padding:12px 22px;border-radius:24px;background:#1ed760;color:#000;font-weight:bold" data-t="save">Save</button></div>
-</div>
+<button onclick="localStorage.setItem('waveBio',abio.value);alert('Bio saved 🌊')" style="padding:12px 22px;border-radius:24px;background:#1ed760;color:#000;font-weight:bold" data-t="save">Save</button></div></div>
 
 <div id="profile" class="page"><h2 data-t="profile">Profile</h2>
 <div class="bigpic" id="profilePic">👤</div><p><small data-t="tapPic">Tap pic to change</small></p>
@@ -137,8 +153,7 @@ button{background:none;border:0;color:inherit;font-size:20px;cursor:pointer}
 <label class="song"><b>Autoplay next song</b><input type="checkbox" id="autoplayToggle" style="width:auto;margin-left:auto"></label>
 <div class="song" onclick="pic.click()"><div class="mini">📷</div><b data-t="changePic">Change profile photo</b></div>
 <div class="song" onclick="artistPicInput.click()"><div class="mini">🎤</div><b data-t="changeArtistPic">Change artist photo</b></div>
-<div class="song" onclick="go('aboutPage')"><div class="mini">🌊</div><b>About Soundwave</b></div>
-</div>
+<div class="song" onclick="go('aboutPage')"><div class="mini">🌊</div><b>About Soundwave</b></div></div>
 
 <div id="notifPage" class="page"><h2>🔔 Notifications</h2><div id="notifList"><p>Loading...</p></div></div>
 
@@ -149,18 +164,20 @@ button{background:none;border:0;color:inherit;font-size:20px;cursor:pointer}
 <div class="song" onclick="location.href='mailto:victorricky7777@gmail.com'"><div class="mini">✉️</div><b>victorricky7777@gmail.com</b></div>
 <div class="song" onclick="window.open('https://instagram.com/ricky_millions77')"><div class="mini">📸</div><b>@ricky_millions77</b></div>
 <div class="song" onclick="alert('Privacy Policy: We store your account, likes and plays to build your Wave. We do not sell your data.')"><div class="mini">🔒</div><b>Privacy Policy</b></div>
-<div class="song" onclick="alert('Terms: Respect artists. No piracy. No abuse. Accounts breaking rules can be removed.')"><div class="mini">📜</div><b>Terms of Use</b></div>
+<div class="song" onclick="alert('Terms: Respect artists. No piracy. No abuse.')"><div class="mini">📜</div><b>Terms of Use</b></div>
 <div class="song" onclick="navigator.share?navigator.share({title:'Soundwave',text:'🌊 Try Soundwave',url:location.href}):alert(location.href)"><div class="mini">↗️</div><b>Share Soundwave</b></div>
-<p><small>Credits: Soundwave Team • Demo audio: SoundHelix</small></p>
-</div>
+<p><small>Credits: Soundwave Team • Demo audio: SoundHelix</small></p></div>
 
-<div id="swSearch"><h2 data-t="search">Search</h2>
-<input id="swInput" placeholder="What do you want to listen to?" oninput="draw(this.value)">
-<div id="res"></div><h3 data-t="browse">Browse all</h3><div class="swGrid" id="swGrid"></div></div>
+<div id="swSearch"><button onclick="swSearch.style.display='none'">← Back</button>
+<h2 data-t="search">Search</h2>
+<input id="swInput" placeholder="What do you want to listen to?">
+<div id="swResults"></div>
+<h3 data-t="browse">Browse all</h3><div class="swGrid" id="swGrid"></div></div>
 
 <div id="wDiv"></div><div id="orb" onclick="alert('🌊 Wave')">🌊</div>
+<div class="sheet" id="sheet"></div><div class="full" id="overlay"></div>
 
-<div id="pl"><div class="mini">🎵</div>
+<div id="pl" onclick="openPlayer()"><div class="mini">🎵</div>
 <div><b id="ttl">Kwepicha</b><br><small id="art">Demo 1</small></div>
 <button id="plusBtn" style="margin-left:auto;width:38px;height:38px;border:2px solid red;border-radius:50%;color:red">+</button>
 <button id="pb">▶</button>
@@ -168,15 +185,15 @@ button{background:none;border:0;color:inherit;font-size:20px;cursor:pointer}
 <div style="height:3px;background:#555;margin-top:5px"><div id="seekFill" style="height:3px;width:0;background:red"></div></div></div></div>
 
 <nav>
-<span onclick="go('home');swSearch.style.display='none'">🏠<br><span data-t="home">Home</span></span>
+<span onclick="go('home')">🏠<br><span data-t="home">Home</span></span>
 <span onclick="swSearch.style.display='block'">🔍<br><span data-t="search">Search</span></span>
-<span onclick="go('lib');swSearch.style.display='none'">💿<br><span data-t="library">Library</span></span>
-<span onclick="go('create');swSearch.style.display='none'">➕<br><span data-t="create">Create</span></span>
-<span onclick="go('settingsPage');swSearch.style.display='none'">⚙️<br><span data-t="settings">Settings</span></span>
-</nav>
+<span onclick="go('lib')">💿<br><span data-t="library">Library</span></span>
+<span onclick="go('create')">➕<br><span data-t="create">Create</span></span>
+<span onclick="go('settingsPage')">⚙️<br><span data-t="settings">Settings</span></span></nav>
 <audio id="au"></audio>
 
 <script>
+var supabaseClient=supabase.createClient('https://vryxxljdxexnelzlvmqt.supabase.co','sb_publishable_0-F-N8Xuemfa1wC1mWxydQ_DYa9uLDi');
 var LANGS=[["en","English"],["sw","Kiswahili"],["lg","Luganda"],["es","Español"],["fr","Français"],["de","Deutsch"],["zh","中文"],["it","Italiano"]];
 var I={
 en:{all:"All",music:"Music",studio:"Studio",home:"Home",search:"Search",library:"Library",create:"Create",settings:"Settings",language:"Language",theme:"Theme",profile:"Profile",liked:"Liked Songs",signin:"Sign in",phone:"Phone",createAccount:"Create account",skip:"Skip for now",browse:"Browse all",audience:"Audience",campaigns:"Campaigns",save:"Save",newSong:"New song",tapPic:"Tap pic to change",changePic:"Change profile photo",changeArtistPic:"Change artist photo",discover:"Listeners like you also love these",recent:"Recently searched"},
@@ -186,79 +203,234 @@ es:{all:"Todo",music:"Música",studio:"Estudio",home:"Inicio",search:"Buscar",li
 fr:{all:"Tout",music:"Musique",studio:"Studio",home:"Accueil",search:"Rechercher",library:"Bibliothèque",create:"Créer",settings:"Paramètres",language:"Langue",theme:"Thème",profile:"Profil",liked:"Titres aimés",signin:"Se connecter",phone:"Téléphone",createAccount:"Créer un compte",skip:"Passer pour le moment",browse:"Tout parcourir",audience:"Audience",campaigns:"Campagnes",save:"Enregistrer",newSong:"Nouvelle chanson",tapPic:"Touche la photo pour changer",changePic:"Changer la photo de profil",changeArtistPic:"Changer la photo de l'artiste",discover:"Les auditeurs comme toi aiment aussi",recent:"Recherches récentes"},
 de:{all:"Alle",music:"Musik",studio:"Studio",home:"Start",search:"Suchen",library:"Bibliothek",create:"Erstellen",settings:"Einstellungen",language:"Sprache",theme:"Design",profile:"Profil",liked:"Lieblingssongs",signin:"Anmelden",phone:"Telefon",createAccount:"Konto erstellen",skip:"Vorerst überspringen",browse:"Alles durchsuchen",audience:"Publikum",campaigns:"Kampagnen",save:"Speichern",newSong:"Neuer Song",tapPic:"Tippe auf das Bild zum Ändern",changePic:"Profilfoto ändern",changeArtistPic:"Künstlerfoto ändern",discover:"Hörer wie du lieben auch diese",recent:"Zuletzt gesucht"},
 zh:{all:"全部",music:"音乐",studio:"工作室",home:"首页",search:"搜索",library:"音乐库",create:"创建",settings:"设置",language:"语言",theme:"主题",profile:"个人资料",liked:"喜欢的歌曲",signin:"登录",phone:"电话",createAccount:"创建账户",skip:"暂时跳过",browse:"浏览全部",audience:"听众",campaigns:"推广",save:"保存",newSong:"新歌曲",tapPic:"点击图片更换",changePic:"更换头像",changeArtistPic:"更换艺人照片",discover:"像你这样的听众也喜欢这些",recent:"最近搜索"},
-it:{all:"Tutto",music:"Musica",studio:"Studio",home:"Home",search:"Cerca",library:"Libreria",create:"Crea",settings:"Impostazioni",language:"Lingua",theme:"Tema",profile:"Profilo",liked:"Brani preferiti",signin:"Accedi",phone:"Telefono",createAccount:"Crea account",skip:"Salta per ora",browse:"Sfoglia tutto",audience:"Pubblico",campaigns:"Campagne",save:"Salva",newSong:"Nuova canzone",tapPic:"Tocca la foto per cambiarla",changePic:"Cambia foto profilo",changeArtistPic:"Cambia foto artista",discover:"Agli ascoltatori come te piacciono anche",recent:"Cercate di recente"}
-};
+it:{all:"Tutto",music:"Musica",studio:"Studio",home:"Home",search:"Cerca",library:"Libreria",create:"Crea",settings:"Impostazioni",language:"Lingua",theme:"Tema",profile:"Profilo",liked:"Brani preferiti",signin:"Accedi",phone:"Telefono",createAccount:"Crea account",skip:"Salta per ora",browse:"Sfoglia tutto",audience:"Pubblico",campaigns:"Campagne",save:"Salva",newSong:"Nuova canzone",tapPic:"Tocca la foto per cambiarla",changePic:"Cambia foto profilo",changeArtistPic:"Cambia foto artista",discover:"Agli ascoltatori come te piacciono anche",recent:"Cercate di recente"}};
 var lang=localStorage.getItem("waveLang")||"";
 function t(k){return (I[lang]&&I[lang][k])||I.en[k]||k}
 function applyLang(code){lang=code;localStorage.setItem("waveLang",code);
 document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t(e.dataset.t)});
-langSelect.value=code;renderWave();renderLiked();draw(swInput.value||"")}
+langSelect.value=code;renderWave();renderLibrary();drawSearch();autoTranslateAll(code)}
 langList.innerHTML=LANGS.map(function(l){return '<button onclick="pickLang(\''+l[0]+'\')">'+l[1]+'</button>'}).join("");
 langSelect.innerHTML=LANGS.map(function(l){return '<option value="'+l[0]+'">'+l[1]+'</option>'}).join("");
 langSelect.onchange=function(){applyLang(this.value)};
 function pickLang(c){applyLang(c);langPick.style.display="none";swAuth.style.display="flex";checkSession()}
-themeSelect.value=localStorage.getItem("waveTheme")||"dark";
-document.body.dataset.theme=themeSelect.value;
+themeSelect.value=localStorage.getItem("waveTheme")||"dark";document.body.dataset.theme=themeSelect.value;
 themeSelect.onchange=function(){document.body.dataset.theme=this.value;localStorage.setItem("waveTheme",this.value)};
-var T=[["Kwepicha","Demo 1"],["Essentials","Demo 2"],["Collection","Demo 3"],["Best of","Demo 4"],["Throwbacks","Wave"],["Slow Jams","Wave"],["Dancehall","Wave"],["Kadongo","Wave"]];
+abio.value=localStorage.getItem("waveBio")||"";
+var T=[
+["Kwepicha","Demo 1","Demo 1","Wave Writers","Kwepicha, kwepicha\nTukole party tonight\nKampala lights are shining\nWe dance until morning"],
+["Essentials","Demo 2","Demo 2","Wave Writers","These are the essentials\nLove, music and you"],
+["Collection","Demo 3","Demo 3","Wave Writers","My collection of memories\nEvery song is you"],
+["Best of","Demo 4","Demo 4","Wave Writers","Best of my life\nIs when you smile"],
+["Throwbacks","Wave","Wave","Wave Writers","Throwback to the old days\n90s on the radio"],
+["Slow Jams","Wave","Wave","Wave Writers","Slow jam, hold me close\nNight is ours"],
+["Dancehall","Wave","Wave","Wave Writers","Dancehall queen\nMove to the rhythm"],
+["Kadongo","Wave","Wave","Wave Writers","Kadongo kamu\nGuitar tells the story"]];
 var WP=JSON.parse(localStorage.getItem("wavePlays")||"{}");
 var liked=JSON.parse(localStorage.getItem("waveLiked")||"[]");
 var R=JSON.parse(localStorage.getItem("waveRecent")||"[]");
-var lastPlay=-1,lastTime=0;
+var playlists=JSON.parse(localStorage.getItem("wavePlaylists")||"[]");
+var following=JSON.parse(localStorage.getItem("waveFollowing")||"[]");
+var lastPlay=-1,lastTime=0,queue=[],qpos=0,mixMode=false,mixStyle="crossfade",fading=false;
+var libTab="Playlists",libSort="Recents",libView="grid",shareColor="#e8115b",sleepTimer=null;
+function savePlaylists(){localStorage.setItem("wavePlaylists",JSON.stringify(playlists))}
+function esc(s){return String(s||"").replace(/</g,"&lt;")}
+function listeners(a){var n=0;for(var i=0;i<a.length;i++)n+=a.charCodeAt(i)*137;return (n%90000+12480).toLocaleString()}
+function bio(a){return localStorage.getItem("waveBio")||(a+" is a Ugandan artist on Soundwave, Kampala UG. Ugandan artists first, discover your Wave. New music, live sessions and stories from the Pearl of Africa, made for listeners everywhere who love real sound.")}
 grid.innerHTML=["Throwbacks","Slow Jams","Dancehall","Kadongo","UG TOP 50","New Artists","Afrobeat","Slow Calm","🌊 Night Drive","🌊 Gym","🌊 Gospel","🌊 Roots"].map(function(q,i){return '<div class="q" onclick="play('+(i%8)+')"><div class="qi">🎵</div>'+q+'</div>'}).join("");
 sec.innerHTML=["Jump back in","Your top mixes","Made for you","Trending Uganda","New releases","Top artists","Charts","Wave picks"].map(function(s,x){return "<h2>"+s+'</h2><div class="row">'+T.slice(0,4).map(function(tt,i){return '<div class="big" onclick="play('+((x+i)%8)+')"><div class="cov">'+tt[1]+'</div><b>'+tt[0]+'</b></div>'}).join("")+"</div>"}).join("");
 asongs.innerHTML=T.slice(0,4).map(function(s,i){return '<div class="song" onclick="play('+i+')"><div class="mini">🎵</div><b>'+s[0]+'</b><small>'+(12400-i*2100)+' streams</small></div>'}).join("");
 keys.innerHTML=[261,293,329,349,392,440,493].map(function(n){return '<div class="key" onclick="note('+n+')"></div>'}).join("");
-function go(id){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("show")});document.getElementById(id).classList.add("show");window.scrollTo(0,0)}
+function go(id){swSearch.style.display="none";document.querySelectorAll(".page").forEach(function(p){p.classList.remove("show")});document.getElementById(id).classList.add("show");window.scrollTo(0,0);if(id=="lib")renderLibrary()}
 function aTab(id,el){document.querySelectorAll(".atab").forEach(function(x){x.style.display="none"});document.getElementById(id).style.display="block";document.querySelectorAll(".achip").forEach(function(x){x.classList.remove("on")});el.classList.add("on")}
 function note(f){var c=new AudioContext(),o=c.createOscillator();o.frequency.value=f;o.connect(c.destination);o.start();o.stop(c.currentTime+.8)}
-av.onclick=function(){go("profile")};profilePic.onclick=function(){pic.click()};
-artistPic.onclick=function(){artistPicInput.click()};
+av.onclick=function(){go("profile")};profilePic.onclick=function(){pic.click()};artistPic.onclick=function(){artistPicInput.click()};
 function savePic(input,key,els){input.onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){localStorage.setItem(key,r.result);els.forEach(function(el){el.innerHTML='<img src="'+r.result+'">'})};r.readAsDataURL(f)}}
-savePic(pic,"waveProfilePic",[av,profilePic]);
-savePic(artistPicInput,"waveArtistPic",[artistPic]);
-if(localStorage.getItem("waveProfilePic")){av.innerHTML=profilePic.innerHTML='<img src="'+localStorage.getItem("waveProfilePic")+'">'}
+savePic(pic,"waveProfilePic",[av,profilePic]);savePic(artistPicInput,"waveArtistPic",[artistPic]);
+if(localStorage.getItem("waveProfilePic"))av.innerHTML=profilePic.innerHTML='<img src="'+localStorage.getItem("waveProfilePic")+'">';
 if(localStorage.getItem("waveArtistPic"))artistPic.innerHTML='<img src="'+localStorage.getItem("waveArtistPic")+'">';
-function row(s,i){return '<div class="song" onclick="saveRecent('+i+');play('+i+')"><div class="mini">🎵</div><b>'+s[0]+" - "+s[1]+"</b></div>"}
-allSongs.innerHTML=T.map(row).join("");
+function row(s,i){return '<div class="song" onclick="saveRecent('+i+');play('+i+')"><div class="mini">🎵</div><div style="flex:1"><b>'+s[0]+"</b><br><small>"+s[1]+'</small></div><button onclick="event.stopPropagation();toggleLike('+i+')">'+(liked.includes(i)?"✅":"➕")+'</button><button onclick="event.stopPropagation();dots('+i+')">⋮</button></div>'}
+function toggleLike(i){liked=liked.includes(i)?liked.filter(function(x){return x!=i}):liked.concat(i);localStorage.setItem("waveLiked",JSON.stringify(liked));refreshRows()}
+function refreshRows(){allSongs.innerHTML=T.map(row).join("");drawSearch();renderLibrary();plusBtn.textContent=liked.includes(lastPlay)?"✓":"+"}
 function saveRecent(i){R=[i].concat(R.filter(function(x){return x!=i})).slice(0,8);localStorage.setItem("waveRecent",JSON.stringify(R))}
-function draw(f){f=(f||"").trim().toLowerCase();res.innerHTML=f?T.map(function(s,i){return (s[0]+s[1]).toLowerCase().includes(f)?row(s,i):""}).join(""):"<h3>"+t("recent")+"</h3>"+(R.length?R.map(function(i){return row(T[i],i)}).join(""):"<p>-</p>")}
+  var genres=[["Afrobeats","#e13300","🌍"],["Amapiano","#7358ff","🎹"],["Hip Hop","#bc5900","🎤"],["R&B","#e8115b","💜"],["Dancehall","#148a08","🔥"],["Gospel","#777","🙏"],["Trending","#dc148c","📈"],["New Releases","#27856a","✨"],["UG Hits","#f59b23","📍"],["Chill","#477d95","🌊"]];
+swGrid.innerHTML=genres.map(function(g){return '<div class="swCard" style="background:'+g[1]+'" onclick="swInput.value=\''+g[0]+'\';drawSearch()">'+g[0]+'<span>'+g[2]+'</span></div>'}).join("");
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function drawSearch(){var q=norm(swInput.value.trim());
+var searches=JSON.parse(localStorage.getItem("waveSearches")||"[]");
+if(!q){swGrid.style.display="";swResults.innerHTML=(searches.length?"<h3>Recent searches</h3>"+searches.map(function(r){return '<button class="chip" style="margin:4px" onclick="swInput.value=\''+r.replace(/'/g,"")+'\';drawSearch()">'+esc(r)+"</button>"}).join(""):"")+"<h3>"+t("recent")+"</h3>"+(R.length?R.map(function(i){return row(T[i],i)}).join(""):"<p>-</p>");return}
+swGrid.style.display="none";var words=q.split(/\s+/);
+var hits=T.map(function(s,i){var all=norm(s[0]+" "+s[1]);if(!words.every(function(w){return all.indexOf(w)>=0}))return null;
+return{i:i,score:norm(s[0]).indexOf(q)==0?3:norm(s[0]).indexOf(q)>=0?2:1}}).filter(Boolean).sort(function(a,b){return b.score-a.score});
+swResults.innerHTML=hits.length?"<h3>"+hits.length+" results</h3>"+hits.map(function(h){return row(T[h.i],h.i)}).join(""):'<p>No results for "'+esc(swInput.value)+'".</p>'}
+swInput.addEventListener("input",drawSearch);
+swInput.addEventListener("keydown",function(e){if(e.key=="Enter"&&swInput.value.trim()){
+var r=JSON.parse(localStorage.getItem("waveSearches")||"[]").filter(function(x){return x!=swInput.value.trim()});
+r.unshift(swInput.value.trim());localStorage.setItem("waveSearches",JSON.stringify(r.slice(0,8)))}});
 var CFU=[[5,4,0,0,3,0,0,2],[5,0,4,3,0,5,0,0],[0,0,0,0,5,4,5,3],[4,5,3,0,0,0,2,5],[0,3,5,4,2,0,0,0],[3,0,0,5,0,4,3,0]];
 function cosine(a,b){var d=0,x=0,y=0;for(var i=0;i<a.length;i++){d+=a[i]*b[i];x+=a[i]*a[i];y+=b[i]*b[i]}return x&&y?d/Math.sqrt(x*y):0}
-function renderWave(){
-var me=T.map(function(s,i){return WP[i]||0});
+function renderWave(){var me=T.map(function(s,i){return WP[i]||0});
 if(me.reduce(function(a,b){return a+b},0)==0)me[0]=3;
 var nb=CFU.map(function(u){return{u:u,sim:cosine(me,u)}}).sort(function(a,b){return b.sim-a.sim}).slice(0,3);
 var pred=T.map(function(s,i){var top=0,bot=0;nb.forEach(function(n){top+=n.sim*n.u[i];bot+=Math.abs(n.sim)});return bot?top/bot:0});
 var ranked=T.map(function(s,i){return i}).sort(function(a,b){return pred[b]-pred[a]});
 waveMix.innerHTML="<h2>🌊 Discover Wave</h2><p>"+t("discover")+"</p><div class='row'>"+ranked.slice(0,4).map(function(i){return "<div class='big' onclick='play("+i+")'><div class='cov'>🌊</div><b>"+T[i][0]+"</b><br><small>"+Math.round(pred[i]/5*100)+"% match</small></div>"}).join("")+"</div>"}
-function renderLiked(){likedBox.innerHTML="<h3>❤️ "+t("liked")+"</h3>"+(liked.length?liked.map(function(i){return row(T[i],i)}).join(""):"<p>Tap +</p>")}
-  function play(i){var now=Date.now();
+function toggleSort(){libSort=libSort=="Recents"?"A-Z":"Recents";sortLabel.textContent=libSort;renderLibrary()}
+function renderLibrary(){
+libChips.innerHTML=["Playlists","Artists","Albums"].map(function(x){
+return '<span class="chip '+(libTab==x?"on":"")+'" onclick="libTab=\''+x+'\';renderLibrary()">'+x+"</span>"}).join("");
+libGrid.style.gridTemplateColumns=libView=="grid"?"repeat(3,1fr)":"1fr";
+if(libTab=="Artists"){
+var artists=[...new Set(T.map(function(s){return s[1]}))];
+libGrid.innerHTML=artists.map(function(a){return '<div onclick="artistSongs(\''+a+'\')"><div class="cov" style="border-radius:50%">🎤</div><b>'+a+'</b><br><small>Artist</small></div>'}).join("");return}
+if(libTab=="Albums"){
+libGrid.innerHTML=T.map(function(s,i){return '<div onclick="play('+i+')"><div class="cov">💿</div><b>'+s[0]+'</b><br><small>Album • '+s[1]+'</small></div>'}).join("");return}
+var pls=playlists.map(function(p,i){return{p:p,i:i}});
+if(libSort=="A-Z")pls.sort(function(a,b){return a.p.name.localeCompare(b.p.name)});
+libGrid.innerHTML='<div onclick="openLiked()"><div class="cov" style="background:linear-gradient(135deg,#450af5,#c4efd9)">🤍</div><b>'+t("liked")+'</b><br><small>Playlist • '+liked.length+' songs</small></div>'+
+pls.map(function(x){var p=x.p,i=x.i;return '<div onclick="openPlaylist('+i+')">'+
+(p.cover?'<img src="'+p.cover+'" class="cov" style="width:100%;object-fit:cover">':'<div class="cov" style="background:'+(p.color||"#333")+'">'+(p.emoji||"🎧")+'</div>')+
+'<b>'+esc(p.name)+'</b><br><small>Playlist • '+p.songs.length+' songs'+(p.mix?" • Mix":"")+'</small></div>'}).join("")}
+function artistSongs(a){showList("🎤 "+a,listeners(a)+" monthly listeners",T.map(function(s,i){return i}).filter(function(i){return T[i][1]==a}),null)}
+function closeOverlay(){overlay.style.display="none";renderLibrary()}
+function openLiked(){showList("❤️ "+t("liked"),"",liked,null)}
+function showList(title,desc,songs,pl){overlay.style.display="block";
+overlay.innerHTML='<button onclick="closeOverlay()">← Back</button><h2>'+esc(title)+'</h2><p><small>'+esc(desc)+'</small></p>'+
+(songs.length?'<button class="green" onclick="playQueue(['+songs+'])">▶ Play</button> <button class="chip" onclick="playQueue(shuffle(['+songs+']))">🔀 Shuffle</button>':"<p>No songs yet</p>")+
+songs.map(function(i,n){return '<div class="song" onclick="play('+i+')"><div class="mini">🎵</div><div style="flex:1"><b>'+T[i][0]+'</b><br><small>'+T[i][1]+'</small></div>'+
+(pl!=null?'<button onclick="event.stopPropagation();moveSong('+pl+','+n+',-1)">↑</button><button onclick="event.stopPropagation();moveSong('+pl+','+n+',1)">↓</button><button onclick="event.stopPropagation();removeSong('+pl+','+n+')">✕</button>':"")+
+'<button onclick="event.stopPropagation();dots('+i+')">⋮</button></div>'}).join("")+
+(pl!=null?"<h3>Add songs</h3>"+T.map(function(s,n){return '<div class="song"><div class="mini">🎵</div><div style="flex:1"><b>'+s[0]+'</b><br><small>'+s[1]+'</small></div><button onclick="addSong('+pl+','+n+')">'+(playlists[pl].songs.includes(n)?"✅":"➕")+"</button></div>"}).join(""):"")}
+function shuffle(a){return a.sort(function(){return Math.random()-.5})}
+function openPlaylist(i){var p=playlists[i];mixMode=!!p.mix;mixStyle=p.transition||"crossfade";
+showList((p.emoji||"🎧")+" "+p.name,p.desc||"",p.songs,i);
+overlay.insertAdjacentHTML("afterbegin",
+(p.cover?'<img src="'+p.cover+'" class="bigcover">':'<div class="bigcover" style="background:'+(p.color||"#333")+'">'+(p.emoji||"🎧")+"</div>")+
+'<br><label class="chip">🖼 Cover<input type="file" accept="image/*" hidden onchange="setCover('+i+',this)"></label> '+
+'<button class="chip" onclick="editDesc('+i+')">✏️ Description</button> '+
+'<button class="chip '+(p.mix?"on":"")+'" onclick="toggleMixPl('+i+')">🎚️ Mix '+(p.mix?"ON":"OFF")+'</button> '+
+'<button class="chip" onclick="deletePlaylist('+i+')">🗑 Delete</button>')}
+function setCover(i,input){var r=new FileReader();r.onload=function(){playlists[i].cover=r.result;savePlaylists();openPlaylist(i)};r.readAsDataURL(input.files[0])}
+function editDesc(i){playlists[i].desc=prompt("Description",playlists[i].desc||"")||"";savePlaylists();openPlaylist(i)}
+function toggleMixPl(i){playlists[i].mix=!playlists[i].mix;savePlaylists();openPlaylist(i)}
+function deletePlaylist(i){if(confirm("Delete playlist?")){playlists.splice(i,1);savePlaylists();closeOverlay()}}
+function addSong(i,n){if(!playlists[i].songs.includes(n))playlists[i].songs.push(n);savePlaylists();if(overlay.style.display=="block")openPlaylist(i)}
+function removeSong(i,n){playlists[i].songs.splice(n,1);savePlaylists();openPlaylist(i)}
+function moveSong(i,n,d){var s=playlists[i].songs,j=n+d;if(j<0||j>=s.length)return;var x=s[n];s[n]=s[j];s[j]=x;savePlaylists();openPlaylist(i)}
+function newPlaylist(){var name=prompt("Playlist name");if(!name)return;
+playlists.unshift({name:name,emoji:prompt("Cover emoji","🎧")||"🎧",color:"#1db954",cover:"",desc:"",songs:[]});
+savePlaylists();go("lib");openPlaylist(0)}
+function aiPlaylist(){var vibe=prompt("Explain your playlist, e.g. chill night drive");if(!vibe)return;
+var words=vibe.toLowerCase().split(/\s+/);
+var hits=T.map(function(s,i){return i}).filter(function(i){return words.some(function(w){return (T[i][0]+" "+T[i][1]).toLowerCase().includes(w)})});
+if(hits.length<3)hits=shuffle(T.map(function(s,i){return i}));
+playlists.unshift({name:"AI: "+vibe,emoji:"🤖",color:"#7358ff",cover:"",desc:vibe,songs:hits.slice(0,12)});
+savePlaylists();go("lib");openPlaylist(0)}
+var mixSel=[],mixTrans="crossfade";
+function mixCreator(){mixSel=[];mixTrans="crossfade";overlay.style.display="block";drawMix()}
+function drawMix(){overlay.innerHTML='<button onclick="closeOverlay()">← Back</button><h2>🎚️ Mix Playlist</h2><h3>Transition style</h3>'+
+[["crossfade","🔀 Crossfade"],["smooth","🌊 Smooth fade"],["dj","🎧 DJ drop"],["cut","✂️ Hard cut"]].map(function(x){
+return '<div class="song" onclick="mixTrans=\''+x[0]+'\';drawMix()" style="outline:'+(mixTrans==x[0]?"2px solid #1db954":"none")+'"><b>'+x[1]+"</b></div>"}).join("")+
+"<h3>Songs ("+mixSel.length+" selected)</h3>"+
+T.map(function(s,n){var on=mixSel.includes(n);
+return '<div class="song" onclick="toggleMixSel('+n+')"><div class="mini">'+(on?"✅":"🎵")+'</div><div style="flex:1"><b>'+s[0]+'</b><br><small>'+s[1]+"</small></div>"+(on?"<b>#"+(mixSel.indexOf(n)+1)+"</b>":"")+"</div>"}).join("")+
+'<button class="green" style="width:100%" onclick="saveMix()">Create Mix ('+mixSel.length+" songs)</button>"}
+function toggleMixSel(n){mixSel=mixSel.includes(n)?mixSel.filter(function(x){return x!=n}):mixSel.concat(n);drawMix()}
+function saveMix(){if(mixSel.length<2)return alert("Pick at least 2 songs");
+playlists.unshift({name:prompt("Mix name","My Mix")||"My Mix",emoji:"🎚️",color:"#e13300",cover:"",desc:"",songs:mixSel.slice(),mix:true,transition:mixTrans});
+savePlaylists();go("lib");openPlaylist(0)}
+  function sheet(html){document.getElementById("sheet").innerHTML=html+'<button class="chip" style="width:100%;margin-top:12px" onclick="closeSheet()">Cancel</button>';document.getElementById("sheet").style.display="block"}
+function closeSheet(){document.getElementById("sheet").style.display="none"}
+function dots(i){sheet("<p><b>"+T[i][0]+"</b><br><small>"+T[i][1]+"</small></p>"+
+'<div class="song" onclick="addQueue('+i+')"><div class="mini">⏭️</div><b>Add to queue</b></div>'+
+'<div class="song" onclick="toggleLike('+i+');closeSheet()"><div class="mini">❤️</div><b>'+t("liked")+"</b></div>"+
+playlists.map(function(p,n){return '<div class="song" onclick="addSong('+n+','+i+');closeSheet()"><div class="mini">'+(p.emoji||"🎧")+"</div><b>Add to "+esc(p.name)+"</b></div>"}).join("")+
+'<div class="song" onclick="shareSong('+i+')"><div class="mini">↗️</div><b>Share</b></div>')}
+function addQueue(i){queue.splice(qpos+1,0,i);closeSheet();alert("Added to queue ⏭️")}
+function shareSong(i){var text=encodeURIComponent(T[i][0]+" by "+T[i][1]+" on Soundwave "+location.href);
+sheet('<div style="background:'+shareColor+';border-radius:14px;padding:24px;text-align:center;color:#fff"><div style="font-size:70px">🎵</div><h3>'+T[i][0]+"</h3><p>"+T[i][1]+"</p><small>🌊 Soundwave</small></div>"+
+'<div style="text-align:center">'+["#e8115b","#7358ff","#1db954","#e13300","#27856a","#000"].map(function(c){
+return '<span class="dot" style="background:'+c+'" onclick="shareColor=\''+c+'\';shareSong('+i+')"></span>'}).join("")+"</div>"+
+'<div class="row" style="text-align:center">'+
+'<div class="big" style="min-width:80px" onclick="nativeShare('+i+')">📸<br><small>Stories</small></div>'+
+'<a href="https://wa.me/?text='+text+'" target="_blank" style="color:#fff;text-decoration:none"><div class="big" style="min-width:80px">💬<br><small>Status</small></div></a>'+
+'<a href="https://wa.me/?text='+text+'" target="_blank" style="color:#fff;text-decoration:none"><div class="big" style="min-width:80px">👥<br><small>Groups</small></div></a>'+
+'<div class="big" style="min-width:80px" onclick="navigator.clipboard.writeText(location.href);alert(\'Link copied\')">🔗<br><small>Copy link</small></div>'+
+'<div class="big" style="min-width:80px" onclick="nativeShare('+i+')">↗️<br><small>More</small></div></div>')}
+function nativeShare(i){if(navigator.share)navigator.share({title:T[i][0],text:T[i][0]+" by "+T[i][1]+" on Soundwave",url:location.href});else alert(location.href)}
+function showQueue(){sheet("<h3>Now playing</h3>"+
+(queue[qpos]!=null?row(T[queue[qpos]],queue[qpos]):"")+"<h3>Next up</h3>"+
+queue.map(function(i,n){if(n<=qpos)return"";
+return '<div class="song" onclick="qpos='+n+';play('+i+',true);closeSheet()"><div class="mini">🎵</div><div style="flex:1"><b>'+T[i][0]+"</b><br><small>"+T[i][1]+"</small></div>≡</div>"}).join("")+
+'<div style="display:flex;gap:10px;margin-top:14px">'+
+'<button class="chip" style="flex:1" onclick="queue=shuffle(queue);qpos=0;play(queue[0],true);showQueue()">🔀 Shuffle</button>'+
+'<button class="chip" style="flex:1" onclick="sleep()">⏲ Timer</button></div>')}
+function sleep(){var m=prompt("Stop music after how many minutes? 0 = off","15");if(m===null)return;
+clearTimeout(sleepTimer);if(+m>0){sleepTimer=setTimeout(function(){au.pause();alert("⏲ Timer done")},+m*60000);alert("⏲ Stopping in "+m+" minutes")}closeSheet()}
+function playQueue(list){queue=list.slice();qpos=0;play(queue[0],true)}
+function play(i,fromQueue){var now=Date.now();
+if(!fromQueue){queue=[i].concat(T.map(function(s,n){return n}).filter(function(n){return n!=i}));qpos=0}
 if(lastPlay>=0&&lastPlay!=i&&now-lastTime<30000)WP[lastPlay]=(WP[lastPlay]||0)-1;
-WP[i]=(WP[i]||0)+3;lastPlay=i;lastTime=now;localStorage.setItem("wavePlays",JSON.stringify(WP));
+WP[i]=(WP[i]||0)+3;lastPlay=i;lastTime=now;localStorage.setItem("wavePlays",JSON.stringify(WP)});
 ttl.textContent=T[i][0];art.textContent=T[i][1];
-au.src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-"+(i+1)+".mp3";au.play();renderWave();autoWrapped()}
+au.src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-"+(i+1)+".mp3";au.volume=1;au.play();
+renderWave();autoWrapped();if(overlay.style.display=="block"&&document.getElementById("pseek"))openPlayer()}
+function nextSong(){qpos=(qpos+1)%queue.length;play(queue[qpos],true)}
+function prevSong(){qpos=(qpos-1+queue.length)%queue.length;play(queue[qpos],true)}
 pb.onclick=function(e){e.stopPropagation();au.paused?au.play():au.pause()};
 au.onplay=function(){pb.textContent="⏸";plusBtn.textContent=liked.includes(lastPlay)?"✓":"+"};
 au.onpause=function(){pb.textContent="▶"};
-au.ontimeupdate=function(){if(au.duration)seekFill.style.width=(au.currentTime/au.duration*100)+"%"};
+au.ontimeupdate=function(){if(au.duration)seekFill.style.width=(au.currentTime/au.duration*100)+"%";
+var bar=document.getElementById("pseek");if(bar){bar.value=au.currentTime;bar.max=au.duration||0;
+document.getElementById("ptimes").textContent=fmt(au.currentTime)+" / "+fmt(au.duration)}
+if(mixMode&&!fading&&au.duration){var left=au.duration-au.currentTime;
+var dur=mixStyle=="crossfade"?6:mixStyle=="smooth"?4:mixStyle=="dj"?1.5:0;
+if(left<=dur&&left>0){fading=true;fadeOut()}}};
+function fadeOut(){var iv=setInterval(function(){au.volume=Math.max(0,au.volume-.05);
+if(au.volume<=0){clearInterval(iv);nextSong();fading=false;
+if(mixStyle=="smooth"){au.volume=0;var iv2=setInterval(function(){au.volume=Math.min(1,au.volume+.05);if(au.volume>=1)clearInterval(iv2)},100)}}},100)}
 seek.onclick=function(e){e.stopPropagation();if(au.duration){var r=seek.getBoundingClientRect();au.currentTime=au.duration*(e.clientX-r.left)/r.width}};
-plusBtn.onclick=function(e){e.stopPropagation();var i=lastPlay>=0?lastPlay:0;if(!liked.includes(i))liked.push(i);localStorage.setItem("waveLiked",JSON.stringify(liked));plusBtn.textContent="✓";renderLiked()};
-var genres=[["Afrobeats","#e13300","🌍"],["Amapiano","#7358ff","🎹"],["Hip Hop","#bc5900","🎤"],["R&B","#e8115b","💜"],["Dancehall","#148a08","🔥"],["Gospel","#777","🙏"],["Trending","#dc148c","📈"],["New Releases","#27856a","✨"],["UG Hits","#f59b23","📍"],["Chill","#477d95","🌊"]];
-swGrid.innerHTML=genres.map(function(g){return '<div class="swCard" style="background:'+g[1]+'" onclick="swInput.value=\''+g[0]+'\';draw(\'\')">'+g[0]+'<span>'+g[2]+'</span></div>'}).join("");
-var wI=0;
+plusBtn.onclick=function(e){e.stopPropagation();toggleLike(lastPlay>=0?lastPlay:0);if(document.getElementById("pseek"))openPlayer()};
+function fmt(x){if(!x||isNaN(x))return"0:00";return Math.floor(x/60)+":"+String(Math.floor(x%60)).padStart(2,"0")}
+function follow(a){following=following.includes(a)?following.filter(function(x){return x!=a}):following.concat(a);
+localStorage.setItem("waveFollowing",JSON.stringify(following));openPlayer()}
+var bioOpen=false,creditsOpen=false,lyricsOpen=false;
+function openPlayer(){if(lastPlay<0)lastPlay=0;var s=T[lastPlay];overlay.style.display="block";
+var pic=localStorage.getItem("waveArtistPic");
+overlay.innerHTML='<button onclick="closeOverlay()">⌄</button> Recommended for you <button style="float:right" onclick="dots('+lastPlay+')">⋮</button>'+
+'<div class="bigcover">🎵</div>'+
+'<h2>'+s[0]+' <button style="float:right" onclick="toggleLike('+lastPlay+');openPlayer()">'+(liked.includes(lastPlay)?"✅":"⊕")+"</button></h2><p>"+s[1]+"</p>"+
+'<input type="range" id="pseek" value="0" style="padding:0" onchange="au.currentTime=this.value"><p id="ptimes">0:00 / 0:00</p>'+
+'<div style="text-align:center"><button onclick="playQueue(shuffle(queue.slice()))">🔀</button> '+
+'<button onclick="prevSong()">⏮️</button> '+
+'<button style="font-size:44px" onclick="au.paused?au.play():au.pause();setTimeout(openPlayer,100)">'+(au.paused?"▶️":"⏸️")+'</button> '+
+'<button onclick="nextSong()">⏭️</button> <button onclick="showQueue()">☰</button></div>'+
+'<p><button onclick="shareSong('+lastPlay+')">↗️ Share</button> <button style="float:right" onclick="showQueue()">☰ Queue</button></p>'+
+'<div style="background:#a00;color:#fff;border-radius:14px;padding:18px;cursor:pointer" onclick="lyricsOpen=!lyricsOpen;openPlayer()"><b>Lyrics preview</b><pre style="white-space:pre-wrap;font-family:Arial">'+(lyricsOpen?s[4]:s[4].split("\n").slice(0,2).join("\n")+"\n...tap for full lyrics")+"</pre></div>"+
+"<h3>About the artist</h3>"+
+(pic?'<img src="'+pic+'" style="width:100%;height:260px;object-fit:cover;border-radius:14px">':'<div class="bigcover" style="height:260px;aspect-ratio:auto">🎤</div>')+
+"<p><b>"+s[1]+"</b> ✔️<br><small>"+listeners(s[1])+" monthly listeners</small></p>"+
+'<button class="chip" onclick="follow(\''+s[1]+'\')">'+(following.includes(s[1])?"Following":"Follow")+"</button>"+
+"<p>"+(bioOpen?bio(s[1]):bio(s[1]).slice(0,90)+"...")+' <b style="cursor:pointer" onclick="bioOpen=!bioOpen;openPlayer()">'+(bioOpen?"see less":"see more")+"</b></p>"+
+'<div class="song" style="display:block"><h3>Credits</h3>'+
+"<p><b>"+s[1]+"</b><br><small>Main Artist</small></p>"+
+"<p><b>"+s[2]+"</b><br><small>Composer</small></p>"+
+(creditsOpen?"<p><b>"+s[3]+"</b><br><small>Lyricist</small></p><p><b>Soundwave</b><br><small>Producer • Label</small></p>":"")+
+'<button class="chip" onclick="creditsOpen=!creditsOpen;openPlayer()">'+(creditsOpen?"Show less":"Show all")+"</button></div>"+
+"<h3>Explore</h3><div class='row'>"+
+'<div class="exploreCard" style="background:#7358ff" onclick="artistSongs(\''+s[1]+'\')">Songs by<br>'+s[1]+"</div>"+
+'<div class="exploreCard" style="background:#e13300" onclick="showList(\'Similar to '+s[1]+'\',\'\',shuffle(['+T.map(function(x,i){return i}).join(",")+']),null)">Similar to<br>'+s[1]+"</div>"+
+'<div class="exploreCard" style="background:#27856a" onclick="showList(\'Similar to this song\',\'\',shuffle(['+T.map(function(x,i){return i}).filter(function(i){return i!=lastPlay}).join(",")+']),null)">Similar to<br>this song</div></div>'}
+  var wI=0;
 function openWrapped(){wI=0;wDiv.style.display="block";wShow()}
-function wShow(){
-var ranked=T.map(function(s,i){return i}).sort(function(a,b){return (WP[b]||0)-(WP[a]||0)});
+function wShow(){var ranked=T.map(function(s,i){return i}).sort(function(a,b){return (WP[b]||0)-(WP[a]||0)});
 var top=ranked[0],total=Object.values(WP).reduce(function(a,b){return a+Math.max(0,b)},0);
 var slides=["🌊<h1>Your Wave Wrapped</h1><p>"+total+" Wave points</p>","🏆<h1>"+T[top][0]+"</h1><p>#1 • "+T[top][1]+"</p>","🔥<h1>Top Songs</h1>"+ranked.slice(0,5).map(function(i,n){return "<p>"+(n+1)+". "+T[i][0]+" - "+T[i][1]+"</p>"}).join(""),"❤️<h1>"+liked.length+"</h1><p>"+t("liked")+"</p>"];
 wDiv.innerHTML="<button style='float:right' onclick='wDiv.style.display=\"none\"'>✕</button><div style='font-size:26px;margin-top:18vh'>"+slides[wI]+"</div><br><button onclick='wI=Math.max(0,wI-1);wShow()'>←</button><button onclick='if(wI<3){wI++;wShow()}else{wDiv.style.display=\"none\"}'>Next →</button><p>"+(wI+1)+" / 4</p>"}
-function autoWrapped(){
-var total=Object.values(WP).reduce(function(a,b){return a+Math.max(0,b)},0);
+function autoWrapped(){var total=Object.values(WP).reduce(function(a,b){return a+Math.max(0,b)},0);
 var milestone=Math.floor(total/30),seen=+localStorage.getItem("waveWrappedMilestone")||0;
 var december=new Date().getMonth()==11;
 if((milestone>seen&&milestone>0)||(december&&localStorage.getItem("waveWrappedYear")!=String(new Date().getFullYear()))){
-  localStorage.setItem("waveWrappedMilestone",milestone);localStorage.setItem("waveWrappedYear",new Date().getFullYear());setTimeout(openWrapped,1200)}}
+localStorage.setItem("waveWrappedMilestone",milestone);localStorage.setItem("waveWrappedYear",new Date().getFullYear());setTimeout(openWrapped,1200)}}
 notifToggle.checked=localStorage.getItem("waveNotif")!="off";
 notifToggle.onchange=function(){localStorage.setItem("waveNotif",this.checked?"on":"off")};
 qualitySelect.value=localStorage.getItem("waveQuality")||"normal";
@@ -267,21 +439,19 @@ dataSaver.checked=localStorage.getItem("waveDataSaver")=="on";
 dataSaver.onchange=function(){localStorage.setItem("waveDataSaver",this.checked?"on":"off");if(this.checked){qualitySelect.value="low";localStorage.setItem("waveQuality","low")}};
 autoplayToggle.checked=localStorage.getItem("waveAutoplay")!="off";
 autoplayToggle.onchange=function(){localStorage.setItem("waveAutoplay",this.checked?"on":"off")};
-au.onended=function(){if(autoplayToggle.checked)play(((lastPlay<0?0:lastPlay)+1)%T.length)};
+au.onended=function(){if(!fading&&autoplayToggle.checked)nextSong()};
 async function loadNotifs(){
 if(!notifToggle.checked){notifList.innerHTML="<p>Notifications off in Settings</p>";notifBadge.textContent="";return}
-var r=await supabaseClient.from('notifications').select('*').order('created_at',{ascending:false}).limit(30);
-if(r.error){notifList.innerHTML="<p>"+r.error.message+"</p>";return}
-notifBadge.textContent=r.data.length||"";
-notifList.innerHTML=r.data.length?r.data.map(function(n){return '<div class="song"><div class="mini">🔔</div><div><b>'+n.title+'</b><br><small>'+n.body+'<br>'+new Date(n.created_at).toLocaleString()+'</small></div></div>'}).join(""):"<p>No notifications yet</p>"}
-function enterApp(){swAuth.style.display="none";loadSeason();loadNotifs();autoWrapped()}
-setTimeout(function(){splash.style.opacity="0";setTimeout(function(){splash.remove();
-if(!lang)langPick.style.display="flex";else{applyLang(lang);swAuth.style.display="flex";checkSession()}},600)},1800);
-renderWave();renderLiked();draw("");
-</script>
-<script>
-var supabaseClient=supabase.createClient('https://vryxxljdxexnelzlvmqt.supabase.co','sb_publishable_0-F-N8Xuemfa1wC1mWxydQ_DYa9uLDi');
-var mode='email';
+var cached=JSON.parse(localStorage.getItem("waveNotifs")||"[]");
+function show(list,offline){notifBadge.textContent=list.length||"";
+notifList.innerHTML=(offline?"<p>📡 You are offline. Showing saved notifications.</p>":"")+
+(list.length?list.map(function(n){return '<div class="song"><div class="mini">🔔</div><div><b>'+n.title+'</b><br><small>'+n.body+'<br>'+new Date(n.created_at).toLocaleString()+'</small></div></div>'}).join(""):"<p>No notifications yet</p>")+
+(offline?'<br><button onclick="loadNotifs()">Retry</button>':"")}
+try{var r=await supabaseClient.from('notifications').select('*').order('created_at',{ascending:false}).limit(30);
+if(r.error)throw r.error;localStorage.setItem("waveNotifs",JSON.stringify(r.data));show(r.data,false);
+}catch(e){show(cached,true)}}
+window.addEventListener("online",function(){loadNotifs()});
+  var mode='email';
 tabEmail.onclick=function(){mode='email';swEmail.style.display='block';swPhone.style.display='none'};
 tabPhone.onclick=function(){mode='phone';swEmail.style.display='none';swPhone.style.display='block'};
 eye.onclick=function(){swPass.type=swPass.type=='password'?'text':'password'};
@@ -291,235 +461,125 @@ swSignup.onclick=async function(){var r=await supabaseClient.auth.signUp({email:
 swLogin.onclick=async function(){var r=await supabaseClient.auth.signInWithPassword({email:loginEmail(),password:swPass.value});if(r.error)return swMsg.textContent=r.error.message;save(r.data.user)};
 function checkSession(){supabaseClient.auth.getSession().then(function(r){if(r.data.session)enterApp()})}
 async function loadSeason(){
-var r=await supabaseClient.from('app_settings').select('*').eq('id',1).single();
-if(!r.data)return;
+var r=await supabaseClient.from('app_settings').select('*').eq('id',1).single();if(!r.data)return;
 var s=r.data.season,icons={newyear:'🎆 Happy New Year from Soundwave 🎇',christmas:'🎄 Merry Christmas 🎅',easter:'🐣 Happy Easter',independence:'🇺🇬 Happy Independence Day',valentine:'❤️ Happy Valentine'};
 if(r.data.maintenance){seasonBanner.style.display='block';seasonBanner.textContent='🛠 Maintenance mode';return}
 if(icons[s]){seasonBanner.style.display='block';seasonBanner.textContent=icons[s];
 if(s=='newyear'&&!localStorage.getItem('waveTheme'))document.body.dataset.theme='newyear';
 for(var i=0;i<30;i++){var c=document.createElement('div');c.className='confetti';c.textContent=['🎆','🎉','✨','🌊'][i%4];c.style.left=Math.random()*100+'vw';c.style.animationDelay=(Math.random()*1.5)+'s';document.body.appendChild(c);setTimeout(function(x){x.remove()},5000,c)}}}
-</script>
-<script>
-var origText=new WeakMap(),transCache=JSON.parse(localStorage.getItem("waveTransCache")||"{}"),autoBusy=false;
-var langMap={zh:"zh-CN",lg:"lg",sw:"sw",fr:"fr",es:"es",ar:"ar",hi:"hi",pt:"pt",de:"de",en:"en"};
-function collectNodes(){
-var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
+function enterApp(){swAuth.style.display="none";loadSeason();loadNotifs();autoWrapped()}
+  var origText=new WeakMap(),transCache=JSON.parse(localStorage.getItem("waveTransCache")||"{}"),autoBusy=false;
+var langMap={zh:"zh-CN",lg:"lg",sw:"sw",fr:"fr",es:"es",de:"de",en:"en",it:"it"};
+function collectNodes(){var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[];
 while(walker.nextNode()){var n=walker.currentNode;
 if(!n.parentNode||n.parentNode.tagName=="SCRIPT"||n.parentNode.tagName=="STYLE")continue;
-if(n.parentElement.closest("#ttl,#art,.song b,.song small,.card b,.card small,.hcard b,.hcard small"))continue;
+if(n.parentElement.closest("#ttl,#art"))continue;
 if(!origText.has(n))origText.set(n,n.textContent);
-if(/[A-Za-z]{2,}/.test(origText.get(n)))nodes.push(n)}
-return nodes}
+if(/[A-Za-z]{2,}/.test(origText.get(n)))nodes.push(n)}return nodes}
 async function translateChunk(texts,tl){
 var url="https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl="+tl+"&dt=t&q="+encodeURIComponent(texts.join("\n|||\n"));
 var r=await fetch(url),data=await r.json();
 return data[0].map(function(s){return s[0]}).join("").split("|||").map(function(s){return s.trim()})}
-async function autoTranslateAll(l){
-if(autoBusy)return;autoBusy=true;
+async function autoTranslateAll(l){if(autoBusy||!l)return;autoBusy=true;
 var nodes=collectNodes();
-if(l=="en"){nodes.forEach(function(n){n.textContent=origText.get(n)});
-document.querySelectorAll("[placeholder]").forEach(function(el){if(el.dataset.origPh)el.placeholder=el.dataset.origPh});
-autoBusy=false;return}
+if(l=="en"){nodes.forEach(function(n){n.textContent=origText.get(n)});autoBusy=false;return}
 var tl=langMap[l]||l;
 var uniq=[...new Set(nodes.map(function(n){return origText.get(n).trim()}))];
-var missing=uniq.filter(function(t){return !transCache[tl+"|"+t]});
+var missing=uniq.filter(function(x){return !transCache[tl+"|"+x]});
 for(var i=0;i<missing.length;i+=15){
 try{var res=await translateChunk(missing.slice(i,i+15),tl);
-missing.slice(i,i+15).forEach(function(t,j){if(res[j])transCache[tl+"|"+t]=res[j]})}catch(e){}}
+missing.slice(i,i+15).forEach(function(x,j){if(res[j])transCache[tl+"|"+x]=res[j]})}catch(e){}}
 localStorage.setItem("waveTransCache",JSON.stringify(transCache));
 nodes.forEach(function(n){var o=origText.get(n),k=o.trim();
-if(transCache[tl+"|"+k])n.textContent=o.replace(k,transCache[tl+"|"+k])});
-document.querySelectorAll("[placeholder]").forEach(function(el){
-if(!el.dataset.origPh)el.dataset.origPh=el.placeholder;
-if(transCache[tl+"|"+el.dataset.origPh])el.placeholder=transCache[tl+"|"+el.dataset.origPh]});
-autoBusy=false}
-var baseApplyLang=applyLang;
-applyLang=function(l){baseApplyLang(l);document.documentElement.lang=langMap[l]||l;autoTranslateAll(l)};
-setInterval(function(){if(lang)autoTranslateAll(lang)},3000);
-</script>
-  <script>
-loadNotifs=async function(){
-if(!notifToggle.checked){notifList.innerHTML="<p>Notifications off in Settings</p>";notifBadge.textContent="";return}
-var cached=JSON.parse(localStorage.getItem("waveNotifs")||"[]");
-function show(list,offline){
-notifBadge.textContent=list.length||"";
-notifList.innerHTML=(offline?"<p>📡 You are offline. Showing saved notifications.</p>":"")+
-(list.length?list.map(function(n){return '<div class="song"><div class="mini">🔔</div><div><b>'+n.title+'</b><br><small>'+n.body+'<br>'+new Date(n.created_at).toLocaleString()+'</small></div></div>'}).join(""):"<p>No notifications yet</p>")+
-(offline?'<br><button onclick="loadNotifs()">Retry</button>':"")}
-try{
-var r=await supabaseClient.from('notifications').select('*').order('created_at',{ascending:false}).limit(30);
-if(r.error)throw r.error;
-localStorage.setItem("waveNotifs",JSON.stringify(r.data));show(r.data,false);
-}catch(e){show(cached,true)}}
-window.addEventListener("online",function(){loadNotifs()});
-  </script>
-<script>
-(function(){
-var input=document.getElementById("swInput");
-if(!input)return;
-var page=input.closest(".page,section,[id^='page'],[id^='p-']")||input.parentElement;
-var btn=document.createElement("button");
-btn.textContent="← Back";
-btn.style.cssText="background:none;border:none;color:#fff;font-size:18px;padding:10px 0;cursor:pointer";
-btn.onclick=function(){
-var cands=[...document.querySelectorAll("button,a,div,span")].filter(function(e){
-return /home/i.test(e.textContent)&&e.textContent.trim().length<20&&e!==btn});
-if(cands.length){cands[cands.length-1].click();return}
-var homePage=document.querySelector("[id*='home' i],[id*='Home']");
-if(page)page.style.display="none";
-if(homePage)homePage.style.display="block";
-window.scrollTo(0,0)};
-page.insertBefore(btn,page.firstChild);
-})();
+if(transCache[tl+"|"+k])n.textContent=o.replace(k,transCache[tl+"|"+k])});autoBusy=false}
+setInterval(function(){if(lang)autoTranslateAll(lang)},4000);
+setTimeout(function(){splash.style.opacity="0";setTimeout(function(){splash.remove();
+if(!lang)langPick.style.display="flex";else{applyLang(lang);swAuth.style.display="flex";checkSession()}},600)},1800);
+refreshRows();renderWave();
 </script>
 <script>
-(function(){
-var input=document.getElementById("swInput");if(!input)return;
-var box=document.createElement("div");box.id="swResults";
-input.parentElement.insertBefore(box,input.nextSibling);
-function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
-function recent(){return JSON.parse(localStorage.getItem("waveSearches")||"[]")}
-function saveRecent(q){var r=recent().filter(function(x){return x!=q});r.unshift(q);
-localStorage.setItem("waveSearches",JSON.stringify(r.slice(0,8)))}
-function render(){
-var q=norm(input.value.trim());
-var grid=document.getElementById("swGrid");
-if(!q){box.innerHTML=recent().length?"<h3>Recent searches</h3>"+recent().map(function(r){
-return '<button style="margin:4px;padding:8px 14px;border-radius:20px;border:none;background:#333;color:#fff" onclick="swInput.value=\''+r.replace(/'/g,"")+'\';swInput.dispatchEvent(new Event(\'input\'))">'+r+"</button>"}).join(""):"";
-if(grid)grid.style.display="";return}
-if(grid)grid.style.display="none";
-var words=q.split(/\s+/);
-var hits=T.map(function(s,i){var title=norm(s[0]),artist=norm(s[1]),all=title+" "+artist;
-if(!words.every(function(w){return all.indexOf(w)>=0}))return null;
-var score=(title.indexOf(q)==0?3:title.indexOf(q)>=0?2:artist.indexOf(q)>=0?1:0);
-return {i:i,score:score}}).filter(Boolean).sort(function(a,b){return b.score-a.score});
-box.innerHTML=hits.length?"<h3>"+hits.length+" result"+(hits.length>1?"s":"")+"</h3>"+hits.map(function(h){
-return '<div class="song" onclick="saveSearchAndPlay('+h.i+')"><div class="mini">🎵</div><div><b>'+T[h.i][0]+"</b><br><small>"+T[h.i][1]+"</small></div></div>"}).join("")
-:"<p>No results for \""+input.value+"\". Try artist name or genre.</p>"}
-window.saveSearchAndPlay=function(i){saveRecent(input.value.trim());play(i)};
-input.addEventListener("input",render);
-input.addEventListener("keydown",function(e){if(e.key=="Enter")saveRecent(input.value.trim())});
-render();
-})();
+var premium=JSON.parse(localStorage.getItem("wavePremium")||"null");
+function isPremium(){return premium&&premium.until>Date.now()}
+function isArtistPro(){return premium&&premium.plan=="artist"&&premium.until>Date.now()}
+var _go=go;
+go=function(id){
+if(id=="artist"&&!isArtistPro())return paywall("artist");
+_go(id)};
+var _mix=mixCreator,_ai=aiPlaylist;
+mixCreator=function(){isPremium()?_mix():paywall("premium")};
+aiPlaylist=function(){isPremium()?_ai():paywall("premium")};
+function paywall(plan){
+var price=plan=="artist"?"UGX 15,000/month":"UGX 5,000/month";
+sheet('<div style="text-align:center"><div style="font-size:54px">👑</div>'+
+"<h2>"+(plan=="artist"?"Wave Artist Pro":"Wave Premium")+"</h2><h3>"+price+"</h3>"+
+"<p>✅ No ads<br>✅ Mix Playlist DJ transitions<br>✅ AI Playlists<br>"+
+(plan=="artist"?"✅ Artist profile, stats, audience, campaigns<br>":"")+
+"✅ Offline notifications<br>✅ Exclusive Wrapped</p>"+
+'<button class="green" style="width:100%" onclick="payMoMo(\''+plan+'\')">📱 Pay with MTN / Airtel MoMo</button><br><br>'+
+'<button class="chip" onclick="redeemCode(\''+plan+'\')">🎟 I have a code</button></div>')}
+function payMoMo(plan){
+var phone=prompt("Enter MoMo number paying: 07XX XXX XXX");if(!phone)return;
+alert("📱 Payment request sent to "+phone+"\nApprove on your phone, then tap I have paid.");
+if(confirm("Have you approved payment?"))unlock(plan)}
+function redeemCode(plan){
+var code=prompt("Enter unlock code");
+if(code=="WAVE2026")unlock(plan);else alert("Wrong code")}
+function unlock(plan){
+premium={plan:plan,until:Date.now()+30*24*60*60*1000};
+localStorage.setItem("wavePremium",JSON.stringify(premium));
+closeSheet();alert("👑 Welcome to Wave "+(plan=="artist"?"Artist Pro":"Premium")+"!");
+if(plan=="artist")_go("artist")}
   </script>
   <script>
-(function(){
-var playlists=JSON.parse(localStorage.getItem("wavePlaylists")||"[]");
-var wrap=document.createElement("div");wrap.style.padding="16px 16px 100px";
-var heads=[...document.querySelectorAll("h1,h2,h3")];
-var lib=heads.find(function(h){return /library/i.test(h.textContent)});
-var page=lib?(lib.closest(".page,section,[id^='page'],[id^='p-']")||lib.parentElement):document.body;
-page.appendChild(wrap);
-function save(){localStorage.setItem("wavePlaylists",JSON.stringify(playlists))}
-function esc(s){return s.replace(/</g,"&lt;")}
-window.swCreatePlaylist=function(){
-var name=prompt("Playlist name");if(!name)return;
-playlists.unshift({name:name,songs:[]});save();render();swOpenPlaylist(0)};
-window.swDeletePlaylist=function(i){if(confirm("Delete playlist?")){playlists.splice(i,1);save();render()}};
-window.swOpenPlaylist=function(i){
-var p=playlists[i];if(!p)return render();
-wrap.innerHTML='<button onclick="swRenderPlaylists()" style="background:none;border:none;color:#fff;font-size:18px">← Back</button>'+
-"<h2>🎧 "+esc(p.name)+"</h2><p>"+p.songs.length+" songs</p>"+
-(p.songs.length?'<button onclick="play('+p.songs[0]+')" style="background:#1db954;border:none;padding:10px 22px;border-radius:24px;font-weight:bold">▶ Play all</button>':"")+
-p.songs.map(function(s,n){return '<div class="song" onclick="play('+s+')"><div class="mini">🎵</div><div style="flex:1"><b>'+T[s][0]+"</b><br><small>"+T[s][1]+'</small></div><button onclick="event.stopPropagation();swRemoveFromPlaylist('+i+","+n+')" style="background:none;border:none;color:#fff">✕</button></div>'}).join("")+
-"<h3>Add songs</h3>"+T.map(function(s,n){
-return '<div class="song"><div class="mini">🎵</div><div style="flex:1"><b>'+s[0]+"</b><br><small>"+s[1]+'</small></div><button onclick="swAddToPlaylist('+i+","+n+')" style="background:#1db954;border:none;border-radius:50%;width:34px;height:34px;font-size:18px">'+(p.songs.includes(n)?"✓":"+")+"</button></div>"}).join("")};
-window.swAddToPlaylist=function(i,n){if(!playlists[i].songs.includes(n))playlists[i].songs.push(n);save();swOpenPlaylist(i)};
-window.swRemoveFromPlaylist=function(i,n){playlists[i].songs.splice(n,1);save();swOpenPlaylist(i)};
-function render(){
-wrap.innerHTML="<h2>Your playlists</h2>"+
-'<button onclick="swCreatePlaylist()" style="background:#1db954;border:none;padding:12px 22px;border-radius:24px;font-weight:bold">+ Create playlist</button>'+
-(playlists.length?playlists.map(function(p,i){
-return '<div class="song" onclick="swOpenPlaylist('+i+')"><div class="mini">🎧</div><div style="flex:1"><b>'+esc(p.name)+"</b><br><small>"+p.songs.length+' songs</small></div><button onclick="event.stopPropagation();swDeletePlaylist('+i+')" style="background:none;border:none;color:#fff">🗑</button></div>'}).join("")
-:"<p>No playlists yet. Create your first one.</p>")}
-window.swRenderPlaylists=render;render();
-})();
+orb.onclick=function(){
+sheet("<h2>🌊 Wave AI</h2><p>Ask me: <i>make chill playlist, play my top song, who am I, premium</i></p>"+
+'<input id="aiQ" placeholder="Talk to Wave AI...">'+
+'<button class="green" style="width:100%" onclick="askAI()">Ask Wave AI</button>'+
+'<div id="aiA" style="margin-top:14px"></div>')};
+function topSong(){var r=T.map(function(s,i){return i}).sort(function(a,b){return (WP[b]||0)-(WP[a]||0)});return r[0]}
+function askAI(){
+var q=aiQ.value.toLowerCase(),a="";
+if(q.includes("playlist")||q.includes("mix")||q.includes("chill")||q.includes("party")){
+if(!isPremium())return paywall("premium");
+var songs=shuffle(T.map(function(s,i){return i})).slice(0,6);
+playlists.unshift({name:"🌊 Wave AI: "+aiQ.value,emoji:"🤖",color:"#7358ff",cover:"",desc:"Made by Wave AI",songs:songs});
+savePlaylists();a="Done ✅ I made your playlist. Opening it...";
+setTimeout(function(){closeSheet();go("lib");openPlaylist(0)},900)}
+else if(q.includes("top")||q.includes("favourite")||q.includes("favorite")){
+var i=topSong();a="Your #1 is <b>"+T[i][0]+"</b> by "+T[i][1]+". Playing it ▶";play(i)}
+else if(q.includes("premium")||q.includes("pay")){return paywall("premium")}
+else if(q.includes("artist")){return paywall("artist")}
+else if(q.includes("who am i")||q.includes("my wave")){
+a="You love <b>"+T[topSong()][0]+"</b>, liked "+liked.length+" songs, made "+playlists.length+" playlists. "+(isPremium()?"👑 Premium member":"Free plan, Premium unlocks Mix + AI")}
+else{a="I can make playlists, play your top song, explain Premium. Try: <i>make party playlist</i>"}
+aiA.innerHTML="🌊 "+a}
   </script>
   <script>
-(function(){
-var playlists=JSON.parse(localStorage.getItem("wavePlaylists")||"[]");
-function save(){localStorage.setItem("wavePlaylists",JSON.stringify(playlists))}
-var selected=[],transition="crossfade";
-/* rename Blend row to Mix whenever it appears */
-new MutationObserver(function(){
-document.querySelectorAll(".song").forEach(function(el){
-if(el.textContent.includes("Blend")&&el.textContent.includes("Mix with a friend")){
-el.innerHTML='<div class="mini">🎚️</div><div><b>Mix Playlist</b><br><small>DJ transitions, non-stop</small></div>'}});
-}).observe(document.body,{childList:true,subtree:true});
-/* Mix creator */
-window.swBlend=function(){
-selected=[];transition="crossfade";
-var box=[...document.querySelectorAll("div")].find(function(d){return d.style.zIndex=="9999"});
-if(!box)return;box.style.display="block";
-function draw(){
-box.innerHTML='<button onclick="swRenderPlaylists()" style="background:none;border:none;color:#fff;font-size:18px">← Back</button>'+
-"<h2>🎚️ Mix Playlist</h2><p>Pick songs, choose how they transition.</p>"+
-"<h3>Transition style</h3>"+
-[["crossfade","🔀 Crossfade","Next song fades in over this one, 6s"],
-["smooth","🌊 Smooth fade","Fade out, then fade in"],
-["dj","🎧 DJ drop","Quick fade + next song hits hard"],
-["cut","✂️ Hard cut","Instant switch, no fade"]].map(function(t){
-return '<div class="song" onclick="swSetTransition(\''+t[0]+'\')" style="outline:'+(transition==t[0]?"2px solid #1db954":"none")+'"><div class="mini">'+t[1].split(" ")[0]+'</div><div style="flex:1"><b>'+t[1].slice(2)+"</b><br><small>"+t[2]+"</small></div>"+(transition==t[0]?"✓":"")+"</div>"}).join("")+
-"<h3>Songs ("+selected.length+" selected)</h3>"+
-T.map(function(s,n){var on=selected.includes(n);
-return '<div class="song" onclick="swToggleMixSong('+n+')"><div class="mini">'+(on?"✅":"🎵")+'</div><div style="flex:1"><b>'+s[0]+"</b><br><small>"+s[1]+"</small></div>"+(on?"<b>#"+(selected.indexOf(n)+1)+"</b>":"")+"</div>"}).join("")+
-'<button onclick="swSaveMix()" style="position:sticky;bottom:20px;width:100%;background:#1db954;border:none;padding:16px;border-radius:28px;font-weight:bold;font-size:16px">Create Mix ('+selected.length+" songs)</button>"}
-window.swSetTransition=function(t){transition=t;draw()};
-window.swToggleMixSong=function(n){
-selected=selected.includes(n)?selected.filter(function(x){return x!=n}):selected.concat(n);draw()};
-window.swSaveMix=function(){
-if(selected.length<2)return alert("Pick at least 2 songs");
-var name=prompt("Mix name","My Mix");if(!name)return;
-playlists=JSON.parse(localStorage.getItem("wavePlaylists")||"[]");
-playlists.unshift({name:name,emoji:"🎚️",color:"#e13300",cover:"",songs:selected.slice(),mix:true,transition:transition});
-save();location.reload()};
-draw()};
-/* transition engine */
-var queue=[],pos=0,style="crossfade",busy=false;
-function fade(audio,from,to,ms,done){
-var start=Date.now();audio.volume=from;
-var iv=setInterval(function(){var p=(Date.now()-start)/ms;
-if(p>=1){audio.volume=to;clearInterval(iv);if(done)done()}
-else audio.volume=from+(to-from)*p},50)}
-window.swPlayMix=function(songs,trans){
-queue=songs.slice();pos=0;style=trans||"crossfade";busy=false;
-play(queue[0]);var a=document.querySelector("audio");if(a)a.volume=1;
-if(a&&!a.dataset.swMix){a.dataset.swMix=1;
-a.addEventListener("timeupdate",function(){
-if(!queue.length||busy||!a.duration)return;
-var left=a.duration-a.currentTime;
-var dur=style=="crossfade"?6:style=="smooth"?4:style=="dj"?1.5:0;
-if(left<=dur&&left>0){busy=true;nextSong(a)}});
-a.addEventListener("ended",function(){if(queue.length&&!busy)nextSong(a)})}};
-function nextSong(a){
-pos=(pos+1)%queue.length;var nxt=queue[pos];
-if(style=="cut"){play(nxt);a.volume=1;busy=false;return}
-if(style=="dj"){fade(a,1,0,700,function(){play(nxt);a.volume=1;busy=false});return}
-if(style=="smooth"){fade(a,1,0,2000,function(){play(nxt);a.volume=0;fade(a,0,1,2000,function(){busy=false})});return}
-/* crossfade: true overlap if song file is in T, else volume blend */
-var src=T[nxt]&&T[nxt][2];
-if(src&&typeof src=="string"){
-var b=new Audio(src);b.volume=0;b.play();
-fade(a,1,0,6000);fade(b,0,1,6000,function(){
-play(nxt);var cur=document.querySelector("audio");
-cur.currentTime=b.currentTime;cur.volume=1;b.pause();busy=false})}
-else{fade(a,1,0,3000,function(){play(nxt);a.volume=0;fade(a,0,1,3000,function(){busy=false})})}}
-/* make Play all on a Mix use transitions */
-var oldPlayQueue=window.swPlayQueue;
-window.swPlayQueue=function(songs){
-var p=JSON.parse(localStorage.getItem("wavePlaylists")||"[]")
-.find(function(x){return JSON.stringify(x.songs)==JSON.stringify(songs)});
-if(p&&p.mix)swPlayMix(songs,p.transition);
-else if(oldPlayQueue)oldPlayQueue(songs)};
-})();
-</script>
-<script>
+(function automate(){
+var h=new Date().getHours();
+var mood=h<12?"🌅 Morning Wave":h<17?"☀️ Afternoon Wave":h<21?"🌇 Evening Wave":"🌙 Night Drive";
+var today=new Date().toDateString();
+if(localStorage.getItem("waveDaily")!=today){
+localStorage.setItem("waveDaily",today);
+playlists=playlists.filter(function(p){return !p.daily});
+playlists.unshift({name:mood,emoji:"🌊",color:"#27856a",cover:"",desc:"Auto-made for you today",daily:true,
+songs:shuffle(T.map(function(s,i){return i})).slice(0,6)});
+savePlaylists()}
+var b=document.createElement("div");
+b.className="song";b.innerHTML='<div class="mini">🌊</div><div><b>'+mood+'</b><br><small>Wave AI made this for you today • Tap to play</small></div>';
+b.onclick=function(){var p=playlists.find(function(x){return x.daily});if(p)playQueue(p.songs)};
+grid.parentNode.insertBefore(b,grid);
+if(!isPremium()&&localStorage.getItem("waveUpsell")!=today){
+localStorage.setItem("waveUpsell",today);
+setTimeout(function(){if(swAuth.style.display=="none")paywall("premium")},8000)}
+var streak=+localStorage.getItem("waveStreak")||0;
+if(localStorage.getItem("waveStreakDay")!=today){
+streak++;localStorage.setItem("waveStreak",streak);localStorage.setItem("waveStreakDay",today);
+if(streak>1)setTimeout(function(){alert("🔥 "+streak+" day Wave streak!")},3000)}
 setInterval(function(){
-document.querySelectorAll("button").forEach(function(b){
-if(b.textContent.includes("Mix")&&b.style.position=="fixed")b.remove();
-if(b.textContent.includes("Playlist")&&b.style.position=="fixed"){
-var pw=document.querySelector('input[type="password"]');
-b.style.display=(pw&&pw.offsetParent!==null)?"none":""}});
-},300);
+if(!au.paused&&queue.length&&qpos>=queue.length-1){
+queue=queue.concat(shuffle(T.map(function(s,i){return i})))}},5000);
+renderLibrary();
+})();
 </script>
 </body></html>
