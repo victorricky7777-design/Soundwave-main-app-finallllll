@@ -516,11 +516,10 @@ else if(oldPlayQueue)oldPlayQueue(songs)};
 <script>
 setInterval(function(){
 document.querySelectorAll("button").forEach(function(b){
-if(b.textContent.trim()=="🎚️ Mix")b.remove();
-if(b.textContent.trim()=="+ Playlist"){
+if(b.textContent.includes("Mix")&&b.style.position=="fixed")b.remove();
+if(b.textContent.includes("Playlist")&&b.style.position=="fixed"){
 var pw=document.querySelector('input[type="password"]');
-var onSignIn=pw&&pw.offsetParent!==null;
-b.style.display=onSignIn?"none":""}});
-},500);
+b.style.display=(pw&&pw.offsetParent!==null)?"none":""}});
+},300);
 </script>
 </body></html>
