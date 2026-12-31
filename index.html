@@ -402,4 +402,37 @@ input.addEventListener("keydown",function(e){if(e.key=="Enter")saveRecent(input.
 render();
 })();
   </script>
+  <script>
+(function(){
+var playlists=JSON.parse(localStorage.getItem("wavePlaylists")||"[]");
+var wrap=document.createElement("div");wrap.style.padding="16px 16px 100px";
+var heads=[...document.querySelectorAll("h1,h2,h3")];
+var lib=heads.find(function(h){return /library/i.test(h.textContent)});
+var page=lib?(lib.closest(".page,section,[id^='page'],[id^='p-']")||lib.parentElement):document.body;
+page.appendChild(wrap);
+function save(){localStorage.setItem("wavePlaylists",JSON.stringify(playlists))}
+function esc(s){return s.replace(/</g,"&lt;")}
+window.swCreatePlaylist=function(){
+var name=prompt("Playlist name");if(!name)return;
+playlists.unshift({name:name,songs:[]});save();render();swOpenPlaylist(0)};
+window.swDeletePlaylist=function(i){if(confirm("Delete playlist?")){playlists.splice(i,1);save();render()}};
+window.swOpenPlaylist=function(i){
+var p=playlists[i];if(!p)return render();
+wrap.innerHTML='<button onclick="swRenderPlaylists()" style="background:none;border:none;color:#fff;font-size:18px">← Back</button>'+
+"<h2>🎧 "+esc(p.name)+"</h2><p>"+p.songs.length+" songs</p>"+
+(p.songs.length?'<button onclick="play('+p.songs[0]+')" style="background:#1db954;border:none;padding:10px 22px;border-radius:24px;font-weight:bold">▶ Play all</button>':"")+
+p.songs.map(function(s,n){return '<div class="song" onclick="play('+s+')"><div class="mini">🎵</div><div style="flex:1"><b>'+T[s][0]+"</b><br><small>"+T[s][1]+'</small></div><button onclick="event.stopPropagation();swRemoveFromPlaylist('+i+","+n+')" style="background:none;border:none;color:#fff">✕</button></div>'}).join("")+
+"<h3>Add songs</h3>"+T.map(function(s,n){
+return '<div class="song"><div class="mini">🎵</div><div style="flex:1"><b>'+s[0]+"</b><br><small>"+s[1]+'</small></div><button onclick="swAddToPlaylist('+i+","+n+')" style="background:#1db954;border:none;border-radius:50%;width:34px;height:34px;font-size:18px">'+(p.songs.includes(n)?"✓":"+")+"</button></div>"}).join("")};
+window.swAddToPlaylist=function(i,n){if(!playlists[i].songs.includes(n))playlists[i].songs.push(n);save();swOpenPlaylist(i)};
+window.swRemoveFromPlaylist=function(i,n){playlists[i].songs.splice(n,1);save();swOpenPlaylist(i)};
+function render(){
+wrap.innerHTML="<h2>Your playlists</h2>"+
+'<button onclick="swCreatePlaylist()" style="background:#1db954;border:none;padding:12px 22px;border-radius:24px;font-weight:bold">+ Create playlist</button>'+
+(playlists.length?playlists.map(function(p,i){
+return '<div class="song" onclick="swOpenPlaylist('+i+')"><div class="mini">🎧</div><div style="flex:1"><b>'+esc(p.name)+"</b><br><small>"+p.songs.length+' songs</small></div><button onclick="event.stopPropagation();swDeletePlaylist('+i+')" style="background:none;border:none;color:#fff">🗑</button></div>'}).join("")
+:"<p>No playlists yet. Create your first one.</p>")}
+window.swRenderPlaylists=render;render();
+})();
+  </script>
 </body></html>
