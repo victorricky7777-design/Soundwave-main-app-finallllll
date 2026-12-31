@@ -1,232 +1,302 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style> 
-body{margin:0;background:#0a0a12;color:#fff;font-family:Arial;padding:14px 12px 150px}
-.top{display:flex;gap:8px;overflow:auto}.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,red,purple);display:grid;place-items:center;flex:none;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
-.chip{background:#262633;padding:11px 18px;border-radius:25px;white-space:nowrap}.on{background:red}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.q{background:#23232e;display:flex;gap:8px;align-items:center;border-radius:6px;font-size:13px;font-weight:bold;overflow:hidden}
+<!DOCTYPE html>
+<html><head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-512.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#0a0a12;--card:#1b1b26;--card2:#262633;--text:#fff;--accent:#1ed760}
+body[data-theme=light]{--bg:#f4f4f8;--card:#fff;--card2:#e6e6ef;--text:#111}
+body[data-theme=green]{--bg:#04150a;--card:#0b2a16;--card2:#123d20}
+body[data-theme=purple]{--bg:#150826;--card:#24103f;--card2:#34195c;--accent:#b388ff}
+body[data-theme=newyear]{--bg:#090817;--card:#1c1a3a;--card2:#2a2760;--accent:#ffd700}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial;padding:14px 12px 150px}
+.top{display:flex;gap:8px;overflow:auto;align-items:center}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,red,purple);display:grid;place-items:center;flex:none;overflow:hidden;cursor:pointer}
+.av img,.bigpic img{width:100%;height:100%;object-fit:cover}
+.bigpic{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,red,purple);display:grid;place-items:center;font-size:52px;overflow:hidden;cursor:pointer}
+.chip{background:var(--card2);padding:11px 18px;border-radius:25px;white-space:nowrap;flex:none;cursor:pointer}
+.on{background:var(--accent);color:#000;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.q{background:var(--card);display:flex;gap:8px;align-items:center;border-radius:6px;font-size:13px;font-weight:bold;overflow:hidden}
 .qi{width:50px;height:50px;background:linear-gradient(135deg,red,purple);display:grid;place-items:center;flex:none}
-.row{display:flex;gap:12px;overflow:auto}.big{min-width:170px}.cov{height:170px;border-radius:8px;background:linear-gradient(135deg,#8a00ff,#220044);display:grid;place-items:center;font-weight:900;text-align:center}
-.page{display:none}.show{display:block}small{color:#aaa}input{width:100%;padding:14px;border-radius:25px;border:0;background:#262633;color:#fff;box-sizing:border-box}
-.song{display:flex;gap:10px;background:#1b1b26;padding:10px;border-radius:10px;margin:8px 0}.mini{width:50px;height:50px;background:linear-gradient(135deg,red,purple);border-radius:6px;display:grid;place-items:center;flex:none}
-#pl{position:fixed;bottom:64px;left:8px;right:8px;background:#23232e;border-radius:10px;padding:8px;display:flex;gap:10px;align-items:center;z-index:9}
-nav{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;justify-content:space-around;padding:10px;font-size:12px;text-align:center;z-index:9}
-#orb{position:fixed;right:14px;bottom:145px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#7df9ff,#0066ff);display:grid;place-items:center;font-size:28px;box-shadow:0 0 25px #00aaff;z-index:9}
-button{margin-left:auto;background:none;border:0;color:#fff;font-size:24px}.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.key{height:130px;background:#fff}
-*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea{-webkit-user-select:text;user-select:text}</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-512.png"></head><body>
-<div id="splash" style="position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .6s"><img src="icon-512.png" style="width:220px;height:220px;object-fit:contain"></div><script>setTimeout(()=>{let s=document.getElementById('splash');s.style.opacity='0';setTimeout(()=>s.remove(),600)},1800)</script><input type="file" id="pic" accept="image/*" hidden>
-<div id="home" class="page show"><div class="top" style="display:flex;gap:8px;overflow-x:auto;align-items:center"><div class="av" id="av" onclick="pic.click()" style="flex:0 0 auto">👤</div><span class="chip on" style="flex:0 0 auto;white-space:nowrap">All</span><span class="chip" style="flex:0 0 auto;white-space:nowrap">Music</span><span class="chip" style="flex:0 0 auto;white-space:nowrap">Artists</span><span class="chip" style="flex:0 0 auto;white-space:nowrap;background:#1ed760;color:#000;font-weight:bold" onclick="wI=0;wDiv.style.display='block';wShow()">🌊 Wrapped</span><span class="chip" style="flex:0 0 auto;white-space:nowrap" onclick="go('studio')">Studio</span></div>
-<div class="grid" id="grid"></div><div id="sec"></div></div>
-<div id="search" class="page"><h2>Search</h2><input placeholder="Ask Wave or search songs... 🎤" oninput="draw(this.value)"><div id="res"></div></div>
-<div id="lib" class="page"><h2>Your Library</h2><div class="top"><span class="chip on">Playlists</span><span class="chip">Albums</span><span class="chip">Artists</span><span class="chip">My Songs</span></div><div class="song"><div class="mini">❤️</div><b>Liked Songs</b></div></div>
-<div id="studio" class="page"><h2>Studio</h2><div class="keys" id="keys"></div></div>
-<div id="create" class="page"><h2>Create</h2><div class="song" onclick="go('studio')"><div class="mini">🎹</div><b>New song</b></div><div class="song"><div class="mini">➕</div><b>New playlist</b></div></div>
-<div id="orb" onclick="alert('🌊 Wave: Bro, tell me mood, I build playlist')">🌊</div>
-<div id="pl"><div class="mini">🎵</div><div><b id="ttl">Kwepicha</b><br><small id="art">Demo Artist 1</small></div><button id="pb">▶</button></div>
-<nav><span onclick="go('home')">🏠<br>Home</span><span onclick="go('search')">🔍<br>Search</span><span onclick="go('lib')">💿<br>Library</span><span onclick="go('create')">➕<br>Create</span></nav>
-<audio id="au"></audio><script>
-var T=[["Kwepicha","Demo 1"],["Essentials","Demo 2"],["Collection","Demo 3"],["Best of","Demo 4"],["Throwbacks","Wave"],["Slow Jams","Wave"],["Dancehall","Wave"],["Kadongo","Wave"]];
-grid.innerHTML=["Throwbacks","Slow Jams","Dancehall","Kadongo","UG TOP 50","New Artists","Afrobeat","Slow Calm","🌊 Night Drive","🌊 Gym","🌊 Gospel","🌊 Roots"].map(function(q,i){return '<div class="q" onclick="play('+(i%8)+')"><div class="qi">🎵</div>'+q+'</div>'}).join("");
-sec.innerHTML=["Jump back in","Your top mixes","Made for you","Trending Uganda","New releases","Because you listened","Top artists","Charts","Fresh from Studio","Recently played","Wave picks","🎹 Instrumentals"].map(function(s,x){return "<h2>"+s+'</h2><div class="row">'+T.slice(0,4).map(function(t,i){return '<div class="big" onclick="play('+((x+i)%8)+')"><div class="cov">'+t[1]+'</div><b>'+t[0]+'</b></div>'}).join("")+"</div>"}).join("");
-var R=JSON.parse(localStorage.getItem("waveRecent")||"[]");
-function saveRecent(i){R=[i].concat(R.filter(function(x){return x!=i})).slice(0,8);localStorage.setItem("waveRecent",JSON.stringify(R))}
-function row(s,i){return '<div class="song" onclick="saveRecent('+i+');play('+i+')"><div class="mini">🎵</div><b>'+s[0]+" - "+s[1]+"</b></div>"}
-function pickSearch(c){var q=document.querySelector("#search input");q.value=c;draw(c)}
-function clearRecent(){R=[];localStorage.removeItem("waveRecent");draw("")}
-function draw(f){f=(f||"").trim().toLowerCase();res.innerHTML=f?T.map(function(s,i){return (s[0]+s[1]).toLowerCase().includes(f)?row(s,i):""}).join(""):"<h3>Recently searched <span style='float:right;font-size:14px;color:#aaa' onclick='clearRecent()'>Clear</span></h3>"+(R.length?R.map(function(i){return row(T[i],i)}).join(""):"<p>No recent searches yet</p>")+"<h3>Browse all</h3><div class='grid'>"+["Throwbacks","Slow Jams","Dancehall","Kadongo","Wave","Demo"].map(function(c,i){return "<div class='q' style='background:"+["#e13300","#7358ff","#1e3264","#e8115b","#148a08","#bc5900"][i]+";min-height:64px;padding:14px;border-radius:8px;font-size:18px;font-weight:bold' onclick=\"pickSearch('"+c+"')\">"+c+"</div>"}).join("")+"</div>"}draw("");
-function go(id){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("show")});document.getElementById(id).classList.add("show")}
-pic.onchange=function(e){if(e.target.files[0])av.innerHTML='<img src="'+URL.createObjectURL(e.target.files[0])+'">'};
-keys.innerHTML=[261,293,329,349,392,440,493].map(function(n){return '<div class="key" onclick="note('+n+')"></div>'}).join("");
-function note(f){var c=new AudioContext(),o=c.createOscillator();o.frequency.value=f;o.connect(c.destination);o.start();o.stop(c.currentTime+.8)}
-  var ap=document.createElement("div");ap.id="artist";ap.className="page";
-ap.innerHTML=`
-<div style="background:linear-gradient(#7358ff,#000);padding:22px;border-radius:16px">
-<div style="font-size:54px">👤</div><h1 style="margin:6px 0">Demo Artist 1</h1>
-<p>12,480 monthly listeners • Kampala, UG</p></div>
-<div class="top" style="margin:14px 0;overflow:auto">
-<span class="chip achip on" onclick="aTab('ahome',this)">Home</span>
-<span class="chip achip" onclick="aTab('amusic',this)">Music</span>
-<span class="chip achip" onclick="aTab('aaud',this)">Audience</span>
-<span class="chip achip" onclick="aTab('avid',this)">Video</span>
-<span class="chip achip" onclick="aTab('acamp',this)">Campaigns</span>
-<span class="chip achip" onclick="aTab('aprof',this)">Profile</span></div>
+.row{display:flex;gap:12px;overflow:auto}.big{min-width:170px}
+.cov{height:170px;border-radius:8px;background:linear-gradient(135deg,#8a00ff,#220044);display:grid;place-items:center;font-weight:900;color:#fff}
+.page{display:none}.show{display:block}small{color:#999}
+input,textarea,select{width:100%;padding:14px;border-radius:12px;border:0;background:var(--card2);color:var(--text);box-sizing:border-box;margin:6px 0}
+.song{display:flex;gap:10px;background:var(--card);padding:10px;border-radius:10px;margin:8px 0;align-items:center;cursor:pointer}
+.mini{width:50px;height:50px;background:linear-gradient(135deg,red,purple);border-radius:6px;display:grid;place-items:center;flex:none}
+#pl{position:fixed;bottom:64px;left:8px;right:8px;background:var(--card2);border-radius:10px;padding:8px 8px 18px;display:flex;gap:10px;align-items:center;z-index:9}
+nav{position:fixed;bottom:0;left:0;right:0;background:#000;color:#fff;display:flex;justify-content:space-around;padding:10px;font-size:12px;text-align:center;z-index:9}
+#orb{position:fixed;right:14px;bottom:145px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#7df9ff,#0066ff);display:grid;place-items:center;font-size:28px;z-index:9}
+button{background:none;border:0;color:inherit;font-size:20px;cursor:pointer}
+.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.key{height:130px;background:#fff;border:1px solid #ccc}
+#swSearch{position:fixed;inset:0;background:var(--bg);z-index:60;padding:18px 16px 110px;overflow:auto;display:none}
+.swGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.swCard{height:105px;border-radius:10px;padding:14px;font-size:20px;font-weight:800;overflow:hidden;position:relative;color:#fff}
+.swCard span{position:absolute;right:-12px;bottom:-18px;font-size:72px;transform:rotate(25deg);opacity:.85}
+.overlay{position:fixed;inset:0;background:#000;color:#fff;z-index:500;display:flex;align-items:center;justify-content:center;padding:20px}
+.box{display:grid;gap:10px;width:88%;max-width:380px;text-align:center}
+.box button{padding:14px;border-radius:12px;border:1px solid #333;background:#181818;color:#fff;font-size:16px;width:100%}
+#wDiv{display:none;position:fixed;inset:0;background:linear-gradient(160deg,#1ed760,#7358ff,#000);z-index:9999;padding:24px;text-align:center;color:#fff}
+#wDiv button{padding:12px 22px;border-radius:24px;background:#000;color:#fff;font-size:16px;margin:6px}
+#seasonBanner{display:none;background:linear-gradient(90deg,#ffd700,#ff0055,#7358ff);color:#fff;font-weight:bold;text-align:center;padding:12px;border-radius:12px;margin:10px 0}
+.confetti{position:fixed;top:-40px;font-size:28px;z-index:9998;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style></head><body>
 
+<div id="splash" style="position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9997;transition:opacity .6s"><img src="icon-512.png" style="width:220px;height:220px;object-fit:contain"></div>
+<input type="file" id="pic" accept="image/*" hidden>
+<input type="file" id="artistPicInput" accept="image/*" hidden>
+
+<div id="langPick" class="overlay" style="display:none;z-index:600"><div class="box">
+<h1>🌊 Soundwave</h1><p>Choose your language</p><div id="langList"></div></div></div>
+
+<div id="swAuth" class="overlay" style="display:none"><div class="box">
+<div style="font-size:42px;font-weight:900;color:#1db954">♪ Soundwave</div>
+<h2 data-t="signin">Sign in</h2>
+<div style="display:flex;gap:8px"><button id="tabEmail">Email</button><button id="tabPhone" data-t="phone">Phone</button></div>
+<input id="swEmail" type="email" placeholder="Email">
+<input id="swPhone" placeholder="Phone number" style="display:none">
+<input id="swUser" placeholder="Username">
+<input id="swPass" type="password" placeholder="Password">
+<button id="eye">👁 Show password</button>
+<button id="swLogin" style="background:#1db954;color:#000;font-weight:bold" data-t="signin">Sign in</button>
+<button id="swSignup" data-t="createAccount">Create account</button>
+<button onclick="enterApp()" data-t="skip">Skip for now</button>
+<div id="swMsg" style="color:#1db954;font-size:13px"></div>
+</div></div>
+
+<div id="home" class="page show">
+<div class="top">
+<div class="av" id="av">👤</div>
+<span class="chip on" data-t="all" onclick="go('home')">All</span>
+<span class="chip" data-t="music" onclick="go('musicPage')">Music</span>
+<span class="chip" data-t="studio" onclick="go('studio')">Studio</span>
+<span class="chip" style="background:#1ed760;color:#000;font-weight:bold" onclick="openWrapped()">🌊 Wrapped</span>
+</div>
+<div id="seasonBanner"></div>
+<div class="grid" id="grid"></div><div id="sec"></div><div id="waveMix"></div>
+</div>
+
+<div id="musicPage" class="page"><h2 data-t="music">Music</h2><div id="allSongs"></div></div>
+<div id="lib" class="page"><h2 data-t="library">Your Library</h2><div id="likedBox"></div></div>
+<div id="studio" class="page"><h2 data-t="studio">Studio</h2><div class="keys" id="keys"></div></div>
+<div id="create" class="page"><h2 data-t="create">Create</h2>
+<div class="song" onclick="go('studio')"><div class="mini">🎹</div><b data-t="newSong">New song</b></div>
+<div class="song" onclick="go('artist')"><div class="mini">🎤</div><b>Soundwave for Artists</b></div></div>
+
+<div id="artist" class="page">
+<div style="background:linear-gradient(#7358ff,#000);padding:22px;border-radius:16px;color:#fff">
+<div class="bigpic" id="artistPic">👤</div><p><small data-t="tapPic">Tap pic to change</small></p>
+<h1>Demo Artist 1</h1><p>12,480 monthly listeners • Kampala, UG</p></div>
+<div class="top" style="margin:14px 0">
+<span class="chip achip on" onclick="aTab('ahome',this)" data-t="home">Home</span>
+<span class="chip achip" onclick="aTab('amusic',this)" data-t="music">Music</span>
+<span class="chip achip" onclick="aTab('aaud',this)" data-t="audience">Audience</span>
+<span class="chip achip" onclick="aTab('avid',this)">Video</span>
+<span class="chip achip" onclick="aTab('acamp',this)" data-t="campaigns">Campaigns</span>
+<span class="chip achip" onclick="aTab('aprof',this)" data-t="profile">Profile</span></div>
 <div id="ahome" class="atab"><h2>Live stats</h2>
 <div class="song"><b>🔴 342 listening now</b></div>
-<div class="song"><b>28 days: 48,210 streams</b><br><small>+1,240 followers • +860 playlist adds</small></div>
-<div class="song"><b>🏆 Milestone</b><br><small>Kwepicha passed 10,000 streams</small></div></div>
-
-<div id="amusic" class="atab" style="display:none"><h2>Your songs</h2><div id="asongs"></div>
+<div class="song"><b>28 days: 48,210 streams</b></div>
 <div class="song" onclick="alert('Pitch upcoming song to Wave editors')"><b>🎯 Pitch upcoming release</b></div></div>
-
-<div id="aaud" class="atab" style="display:none"><h2>Audience</h2>
+<div id="amusic" class="atab" style="display:none"><h2 data-t="music">Music</h2><div id="asongs"></div></div>
+<div id="aaud" class="atab" style="display:none"><h2 data-t="audience">Audience</h2>
 <p>Super listeners</p><div style="background:#1ed760;height:12px;width:72%;border-radius:8px"></div>
 <p>Moderate listeners</p><div style="background:#7358ff;height:12px;width:48%;border-radius:8px"></div>
 <p>Top cities: Kampala • Nairobi • London</p><p>Age 18-24: 61% • Male 54% / Female 46%</p></div>
-
 <div id="avid" class="atab" style="display:none"><h2>Video & Visuals</h2>
 <div class="song" onclick="alert('Upload Canvas: 3-8 sec loop')"><b>🎬 Upload Canvas</b></div>
 <div class="song" onclick="alert('Upload Clip: up to 30 sec')"><b>📱 Upload Clip</b></div></div>
-
-<div id="acamp" class="atab" style="display:none"><h2>Campaigns</h2>
+<div id="acamp" class="atab" style="display:none"><h2 data-t="campaigns">Campaigns</h2>
 <div class="song" onclick="alert('Marquee campaign coming soon')"><b>📣 Marquee / Showcase</b></div>
 <div class="song" onclick="alert('Discovery Mode ON')"><b>🔍 Discovery Mode</b></div></div>
-
 <div id="aprof" class="atab" style="display:none"><h2>Artist Profile</h2>
 <div class="song"><b>📌 Artist Pick: Kwepicha</b></div>
-<textarea id="abio" style="width:100%;height:90px;border-radius:10px;padding:10px" placeholder="Write artist bio..."></textarea>
-<button onclick="alert('Bio saved 🌊')" style="margin-top:10px;padding:12px 22px;border-radius:24px;border:0;background:#1ed760;font-weight:bold">Save profile</button></div>`;
-document.body.insertBefore(ap,document.getElementById("orb"));
-var ach=document.createElement("span");ach.className="chip";ach.textContent="Artist";ach.onclick=function(){go("artist")};document.querySelector("#home .top").appendChild(ach);
-function aTab(id,el){document.querySelectorAll(".atab").forEach(function(x){x.style.display="none"});document.getElementById(id).style.display="block";document.querySelectorAll(".achip").forEach(function(x){x.classList.remove("on")});el.classList.add("on")}
-asongs.innerHTML=T.slice(0,4).map(function(s,i){return '<div class="song" onclick="play('+i+')"><div class="mini">🎵</div><b>'+s[0]+'</b><br><small>'+(12400-i*2100)+' streams • '+(840-i*120)+' saves</small></div>'}).join("");
-  var pp=document.createElement("div");pp.id="profile";pp.className="page";
-pp.innerHTML=`<h2>Profile</h2>
-<div style="font-size:64px">👤</div><h3>Victor Ricky</h3><p>@ricky_millions77</p>
-<div class="song" onclick="go('artist')"><div class="mini">🎤</div><b>Soundwave for Artists</b><br><small>Demo Artist 1 • Claimed ✅</small></div>
-<div class="song" onclick="pic.click()"><div class="mini">📷</div><b>Change profile photo</b></div>
-<div class="song"><div class="mini">❤️</div><b>Liked Songs</b></div>
-<div class="song"><div class="mini">⚙️</div><b>Settings</b></div>`;
-document.body.insertBefore(pp,document.getElementById("orb"));
-av.onclick=function(){go("profile")};
-  function play(i){ttl.textContent=T[i][0];art.textContent=T[i][1];au.src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-"+(i+1)+".mp3";au.play();pb.textContent="⏸"}
-  pb.onclick=function(){au.paused?(au.play(),pb.textContent="⏸"):(au.pause(),pb.textContent="▶")}
-  au.onplay=function(){if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:ttl.textContent,artist:art.textContent,album:'Soundwave',artwork:[{src:'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f30a.png',sizes:'72x72',type:'image/png'}]});navigator.mediaSession.setActionHandler('pause',function(){au.pause();pb.textContent='▶'});navigator.mediaSession.setActionHandler('play',function(){au.play();pb.textContent='⏸'})}}
-  pl.style.overflow='visible';var bar=document.createElement('div');bar.style.cssText='position:absolute;left:0;bottom:0;height:4px;background:red;width:10%;z-index:99';pl.appendChild(bar);setInterval(function(){if(au.duration)bar.style.width=(au.currentTime/au.duration*100)+'%'},500);
-  var WP=JSON.parse(localStorage.getItem("wavePlays")||"{}"),lastPlay=-1,lastTime=0;
-var oldPlay=play;
-play=function(i){var now=Date.now();if(lastPlay>=0&&lastPlay!=i&&now-lastTime<30000)WP[lastPlay]=(WP[lastPlay]||0)-1;WP[i]=(WP[i]||0)+3;lastPlay=i;lastTime=now;localStorage.setItem("wavePlays",JSON.stringify(WP));oldPlay(i);renderWave()};
-function renderWave(){var ranked=T.map(function(s,i){return i}).sort(function(a,b){return (WP[b]||0)-(WP[a]||0)});waveMix.innerHTML="<h2>🌊 Discover Wave</h2><p>Built from your plays, repeats and skips</p><div class='row'>"+ranked.slice(0,4).map(function(i){return "<div class='big' onclick='play("+i+")'><div class='cov'>🌊</div><b>"+T[i][0]+"</b><br><small>Wave score "+(WP[i]||0)+"</small></div>"}).join("")+"</div>"}
-var wm=document.createElement("div");wm.id="waveMix";home.appendChild(wm);renderWave();
-  var CFU=[[5,4,0,0,3,0,0,2],[5,0,4,3,0,5,0,0],[0,0,0,0,5,4,5,3],[4,5,3,0,0,0,2,5],[0,3,5,4,2,0,0,0],[3,0,0,5,0,4,3,0]];
-function cosine(a,b){var d=0,x=0,y=0;for(var i=0;i<a.length;i++){d+=a[i]*b[i];x+=a[i]*a[i];y+=b[i]*b[i]}return x&&y?d/Math.sqrt(x*y):0}
-function renderWave(){
-var me=T.map(function(s,i){return Math.max(0,WP[i]||0)});
-if(me.reduce(function(a,b){return a+b},0)==0)me[0]=3;
-var nb=CFU.map(function(u){return {u:u,sim:cosine(me,u)}}).sort(function(a,b){return b.sim-a.sim}).slice(0,3);
-var pred=T.map(function(s,i){var top=0,bot=0;nb.forEach(function(n){top+=n.sim*n.u[i];bot+=Math.abs(n.sim)});return bot?top/bot:0});
-var ranked=T.map(function(s,i){return i}).sort(function(a,b){return pred[b]-pred[a]});
-waveMix.innerHTML="<h2>🌊 Discover Wave</h2><p>Listeners like you also love these</p><div class='row'>"+ranked.slice(0,4).map(function(i){return "<div class='big' onclick='play("+i+")'><div class='cov'>🌊</div><b>"+T[i][0]+"</b><br><small>"+Math.round(pred[i]/5*100)+"% match</small></div>"}).join("")+"</div>";
-}
-renderWave();
-  var curI=0,liked=JSON.parse(localStorage.getItem("waveLiked")||"[]"),plist=JSON.parse(localStorage.getItem("wavePlaylist")||"[]");
-pl.insertAdjacentHTML("beforeend",'<button id="plusBtn" style="position:absolute;right:64px;top:14px;width:38px;height:38px;border:2px solid red;border-radius:50%;color:red;background:#222;font-size:22px;z-index:99">+</button>');var plus=document.getElementById("plusBtn");
-plus.onclick=function(e){e.stopPropagation();var i=lastPlay>=0?lastPlay:0;if(!liked.includes(i))liked.push(i);if(!plist.includes(i))plist.push(i);localStorage.setItem("waveLiked",JSON.stringify(liked));localStorage.setItem("wavePlaylist",JSON.stringify(plist));plus.textContent="✓";alert("Added to Liked Songs + My Playlist ❤️")};
-pb.onclick=function(e){e.stopPropagation();au.paused?au.play():au.pause()};
-au.onplay=function(){pb.textContent="⏸";plus.textContent=liked.includes(lastPlay)?"✓":"+"};
-au.onpause=function(){pb.textContent="▶"};
-var seek=document.createElement("div");seek.style.cssText="position:absolute;left:12px;right:12px;bottom:5px;height:14px;cursor:pointer";
-seek.innerHTML='<div style="height:3px;background:#555;border-radius:3px;margin-top:5px"><div id="seekFill" style="height:3px;width:0;background:red;border-radius:3px"></div></div>';
-pl.style.position="fixed";pl.style.paddingBottom="18px";pl.appendChild(seek);
-seek.onclick=function(e){e.stopPropagation();if(au.duration){var r=seek.getBoundingClientRect();au.currentTime=au.duration*(e.clientX-r.left)/r.width}};
-au.ontimeupdate=function(){if(au.duration)document.getElementById("seekFill").style.width=(au.currentTime/au.duration*100)+"%"};
-var likedBox=document.createElement("div");likedBox.innerHTML="<h3>❤️ Liked Songs</h3>"+(liked.length?liked.map(function(i){return '<div class="song" onclick="play('+i+')"><div class="mini">🎵</div><b>'+T[i][0]+" - "+T[i][1]+"</b></div>"}).join(""):"<p>Tap red ⊕ on player</p>");lib.appendChild(likedBox);
-</script>
-<style>
-#swSearch{position:fixed;inset:0;background:#000;z-index:60;padding:18px 16px 110px;overflow:auto;display:none;color:#fff;font-family:Arial}
-#swSearch h2{font-size:28px;margin:8px 0 16px}
-#swInput{width:100%;box-sizing:border-box;padding:14px;border:0;border-radius:8px;background:#242424;color:#fff;font-size:16px;margin-bottom:20px}
-.swGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.swCard{height:105px;border-radius:10px;padding:14px;font-size:20px;font-weight:800;overflow:hidden;position:relative;cursor:pointer}
-.swCard span{position:absolute;right:-12px;bottom:-18px;font-size:72px;transform:rotate(25deg);opacity:.85}
-</style>
-
-<div id="swSearch">
-<h2>Search</h2>
-<input id="swInput" placeholder="What do you want to listen to?">
-<h3>Browse all</h3>
-<div class="swGrid" id="swGrid"></div>
+<textarea id="abio" placeholder="Write artist bio..."></textarea>
+<button onclick="alert('Bio saved 🌊')" style="padding:12px 22px;border-radius:24px;background:#1ed760;color:#000;font-weight:bold" data-t="save">Save</button></div>
 </div>
 
+<div id="profile" class="page"><h2 data-t="profile">Profile</h2>
+<div class="bigpic" id="profilePic">👤</div><p><small data-t="tapPic">Tap pic to change</small></p>
+<h3>Victor Ricky</h3><p>@ricky_millions77</p>
+<div class="song" onclick="go('artist')"><div class="mini">🎤</div><b>Soundwave for Artists</b></div>
+<div class="song" onclick="go('lib')"><div class="mini">❤️</div><b data-t="liked">Liked Songs</b></div>
+<div class="song" onclick="go('notifPage');loadNotifs()"><div class="mini">🔔</div><b>Notifications</b></div>
+<div class="song" onclick="go('settingsPage')"><div class="mini">⚙️</div><b data-t="settings">Settings</b></div></div>
+
+<div id="settingsPage" class="page"><h2 data-t="settings">Settings</h2>
+<h3 data-t="language">Language</h3><select id="langSelect"></select>
+<h3 data-t="theme">Theme</h3>
+<select id="themeSelect"><option value="dark">Dark</option><option value="light">Light</option><option value="green">Wave Green</option><option value="purple">Purple</option><option value="newyear">New Year 🎆</option></select>
+<div class="song" onclick="go('notifPage');loadNotifs()"><div class="mini">🔔</div><b>Notifications</b><span id="notifBadge" style="margin-left:auto;background:red;color:#fff;border-radius:50%;padding:2px 8px"></span></div>
+<label class="song"><b>Notifications on</b><input type="checkbox" id="notifToggle" style="width:auto;margin-left:auto"></label>
+<h3>Audio quality</h3>
+<select id="qualitySelect"><option value="low">Low - data saving</option><option value="normal">Normal</option><option value="high">High</option></select>
+<label class="song"><b>Data saver</b><input type="checkbox" id="dataSaver" style="width:auto;margin-left:auto"></label>
+<label class="song"><b>Autoplay next song</b><input type="checkbox" id="autoplayToggle" style="width:auto;margin-left:auto"></label>
+<div class="song" onclick="pic.click()"><div class="mini">📷</div><b data-t="changePic">Change profile photo</b></div>
+<div class="song" onclick="artistPicInput.click()"><div class="mini">🎤</div><b data-t="changeArtistPic">Change artist photo</b></div>
+<div class="song" onclick="go('aboutPage')"><div class="mini">🌊</div><b>About Soundwave</b></div>
+</div>
+
+<div id="notifPage" class="page"><h2>🔔 Notifications</h2><div id="notifList"><p>Loading...</p></div></div>
+
+<div id="aboutPage" class="page" style="text-align:center">
+<img src="icon-512.png" style="width:140px;height:140px;object-fit:contain">
+<h1>🌊 Soundwave</h1><p>Version 1.0</p><p>Made in Uganda 🇺🇬</p>
+<p><b>Founder:</b> Victor Ricky</p><p>Ugandan artists first. Discover your Wave.</p>
+<div class="song" onclick="location.href='mailto:victorricky7777@gmail.com'"><div class="mini">✉️</div><b>victorricky7777@gmail.com</b></div>
+<div class="song" onclick="window.open('https://instagram.com/ricky_millions77')"><div class="mini">📸</div><b>@ricky_millions77</b></div>
+<div class="song" onclick="alert('Privacy Policy: We store your account, likes and plays to build your Wave. We do not sell your data.')"><div class="mini">🔒</div><b>Privacy Policy</b></div>
+<div class="song" onclick="alert('Terms: Respect artists. No piracy. No abuse. Accounts breaking rules can be removed.')"><div class="mini">📜</div><b>Terms of Use</b></div>
+<div class="song" onclick="navigator.share?navigator.share({title:'Soundwave',text:'🌊 Try Soundwave',url:location.href}):alert(location.href)"><div class="mini">↗️</div><b>Share Soundwave</b></div>
+<p><small>Credits: Soundwave Team • Demo audio: SoundHelix</small></p>
+</div>
+
+<div id="swSearch"><h2 data-t="search">Search</h2>
+<input id="swInput" placeholder="What do you want to listen to?" oninput="draw(this.value)">
+<div id="res"></div><h3 data-t="browse">Browse all</h3><div class="swGrid" id="swGrid"></div></div>
+
+<div id="wDiv"></div><div id="orb" onclick="alert('🌊 Wave')">🌊</div>
+
+<div id="pl"><div class="mini">🎵</div>
+<div><b id="ttl">Kwepicha</b><br><small id="art">Demo 1</small></div>
+<button id="plusBtn" style="margin-left:auto;width:38px;height:38px;border:2px solid red;border-radius:50%;color:red">+</button>
+<button id="pb">▶</button>
+<div id="seek" style="position:absolute;left:12px;right:12px;bottom:5px;height:14px">
+<div style="height:3px;background:#555;margin-top:5px"><div id="seekFill" style="height:3px;width:0;background:red"></div></div></div></div>
+
+<nav>
+<span onclick="go('home');swSearch.style.display='none'">🏠<br><span data-t="home">Home</span></span>
+<span onclick="swSearch.style.display='block'">🔍<br><span data-t="search">Search</span></span>
+<span onclick="go('lib');swSearch.style.display='none'">💿<br><span data-t="library">Library</span></span>
+<span onclick="go('create');swSearch.style.display='none'">➕<br><span data-t="create">Create</span></span>
+<span onclick="go('settingsPage');swSearch.style.display='none'">⚙️<br><span data-t="settings">Settings</span></span>
+</nav>
+<audio id="au"></audio>
+
 <script>
-  const region=(navigator.language.split("-")[1]||"UG");
-const country=new Intl.DisplayNames(["en"],{type:"region"}).of(region);
-const genres=[
-["Afrobeats","#e13300","🌍"],["Amapiano","#7358ff","🎹"],
-["Hip Hop","#bc5900","🎤"],["R&B","#e8115b","💜"],
-["Dancehall","#148a08","🔥"],["Gospel","#777","🙏"],
-["Trending","#dc148c","📈"],["New Releases","#27856a","✨"],
-[country+" Hits","#f59b23","📍"],["Chill","#477d95","🌊"]
-];
-swGrid.innerHTML=genres.map(g=>`<div class="swCard" style="background:${g[1]}" onclick="swPick('${g[0]}')">${g[0]}<span>${g[2]}</span></div>`).join("");
-function swPick(x){swInput.value=x;swInput.focus()}
-document.querySelectorAll("button,div,a").forEach(e=>{
- if(e.textContent.trim().includes("Search")&&e.textContent.length<20)
-  e.onclick=()=>swSearch.style.display="block";
- if(e.textContent.trim().includes("Home")&&e.textContent.length<20)
-  e.addEventListener("click",()=>swSearch.style.display="none");
-});
-</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<div id="swAuth" style="position:fixed;inset:0;z-index:99999;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Arial">
-<div style="width:88%;max-width:380px;display:grid;gap:12px;text-align:center">
-<div id="swLogo" style="font-size:42px;font-weight:900;color:#1db954">♪ Soundwave</div>
-<div id="swForm" style="display:none;gap:10px">
-<h2 style="margin:5px">Sign in</h2>
-<div style="display:flex;gap:8px"><button id="tabEmail" style="flex:1">Email</button><button id="tabPhone" style="flex:1">Phone number</button></div>
-<input id="swEmail" type="email" placeholder="1. Email">
-<input id="swPhone" placeholder="1. Phone number" style="display:none">
-<input id="swUser" placeholder="2. Username">
-<input id="swPass" type="password" placeholder="3. Password">
-<button id="swLogin" style="background:#1db954;color:#000;font-weight:bold">Sign in</button>
-<button id="swSignup">Create account</button>
-<div id="swMsg" style="color:#1db954;font-size:13px"></div>
-</div></div></div>
-<script>
-const supabaseClient=supabase.createClient('https://vryxxljdxexnelzlvmqt.supabase.co','sb_publishable_0-F-N8Xuemfa1wC1mWxydQ_DYa9uLDi');
-let mode='email';
-const $=id=>document.getElementById(id);
-document.querySelectorAll('#swForm input,#swForm button').forEach(e=>e.style.cssText+='padding:13px;border-radius:12px;border:1px solid #333;background:#181818;color:#fff;width:100%');
-setTimeout(()=>{$('swForm').style.display='grid'},1800);
-$('tabEmail').onclick=()=>{mode='email';$('swEmail').style.display='block';$('swPhone').style.display='none'};
-$('tabPhone').onclick=()=>{mode='phone';$('swEmail').style.display='none';$('swPhone').style.display='block'};
-function loginEmail(){return mode=='email'?$('swEmail').value:$('swPhone').value.replace(/\D/g,'')+'@phone.soundwave.app'}
-async function save(u){await supabaseClient.from('profiles').upsert({id:u.id,display_name:$('swUser').value||'Soundwave User',username:$('swUser').value||null,role:'user',account_status:'active'},{onConflict:'id',ignoreDuplicates:true});$('swAuth').style.display='none'}
-$('swSignup').onclick=async()=>{const {data,error}=await supabaseClient.auth.signUp({email:loginEmail(),password:$('swPass').value});if(error)return $('swMsg').textContent=error.message;if(data.session)save(data.user);else $('swMsg').textContent='Check email to confirm, then sign in'};
-$('swLogin').onclick=async()=>{const {data,error}=await supabaseClient.auth.signInWithPassword({email:loginEmail(),password:$('swPass').value});if(error)return $('swMsg').textContent=error.message;save(data.user)};
-supabaseClient.auth.getSession().then(({data})=>{if(data.session)$('swAuth').style.display='none'});
+var LANGS=[["en","English"],["sw","Kiswahili"],["lg","Luganda"],["es","Español"],["fr","Français"],["de","Deutsch"],["zh","中文"],["it","Italiano"]];
+var I={
+en:{all:"All",music:"Music",studio:"Studio",home:"Home",search:"Search",library:"Library",create:"Create",settings:"Settings",language:"Language",theme:"Theme",profile:"Profile",liked:"Liked Songs",signin:"Sign in",phone:"Phone",createAccount:"Create account",skip:"Skip for now",browse:"Browse all",audience:"Audience",campaigns:"Campaigns",save:"Save",newSong:"New song",tapPic:"Tap pic to change",changePic:"Change profile photo",changeArtistPic:"Change artist photo",discover:"Listeners like you also love these",recent:"Recently searched"},
+sw:{all:"Yote",music:"Muziki",studio:"Studio",home:"Nyumbani",search:"Tafuta",library:"Maktaba",create:"Unda",settings:"Mipangilio",language:"Lugha",theme:"Mandhari",profile:"Wasifu",liked:"Nyimbo Ninazopenda",signin:"Ingia",phone:"Simu",createAccount:"Fungua akaunti",skip:"Ruka kwa sasa",browse:"Vinjari yote",audience:"Watazamaji",campaigns:"Kampeni",save:"Hifadhi",newSong:"Wimbo mpya",tapPic:"Gusa picha kubadili",changePic:"Badili picha ya wasifu",changeArtistPic:"Badili picha ya msanii",discover:"Wasikilizaji kama wewe pia wanapenda hizi",recent:"Zilizotafutwa hivi karibuni"},
+lg:{all:"Byonna",music:"Ennyimba",studio:"Studio",home:"Akaaya",search:"Noonya",library:"Etterekero",create:"Kola",settings:"Enteekateeka",language:"Olulimi",theme:"Endabika",profile:"Ebikukwatako",liked:"Ennyimba ze Njagala",signin:"Yingira",phone:"Essimu",createAccount:"Kola akawunti",skip:"Buuka kaakano",browse:"Laba byonna",audience:"Abawuliriza",campaigns:"Kampeni",save:"Tereka",newSong:"Oluyimba olupya",tapPic:"Nyiga ekifaananyi okukikyusa",changePic:"Kyusa ekifaananyi kyo",changeArtistPic:"Kyusa ekifaananyi ky'omuyimbi",discover:"Abawuliriza nga ggwe nabo baagala zino",recent:"Bye wanoonyezza"},
+es:{all:"Todo",music:"Música",studio:"Estudio",home:"Inicio",search:"Buscar",library:"Biblioteca",create:"Crear",settings:"Ajustes",language:"Idioma",theme:"Tema",profile:"Perfil",liked:"Canciones favoritas",signin:"Iniciar sesión",phone:"Teléfono",createAccount:"Crear cuenta",skip:"Omitir por ahora",browse:"Explorar todo",audience:"Audiencia",campaigns:"Campañas",save:"Guardar",newSong:"Nueva canción",tapPic:"Toca la foto para cambiar",changePic:"Cambiar foto de perfil",changeArtistPic:"Cambiar foto del artista",discover:"A oyentes como tú también les encantan",recent:"Buscadas recientemente"},
+fr:{all:"Tout",music:"Musique",studio:"Studio",home:"Accueil",search:"Rechercher",library:"Bibliothèque",create:"Créer",settings:"Paramètres",language:"Langue",theme:"Thème",profile:"Profil",liked:"Titres aimés",signin:"Se connecter",phone:"Téléphone",createAccount:"Créer un compte",skip:"Passer pour le moment",browse:"Tout parcourir",audience:"Audience",campaigns:"Campagnes",save:"Enregistrer",newSong:"Nouvelle chanson",tapPic:"Touche la photo pour changer",changePic:"Changer la photo de profil",changeArtistPic:"Changer la photo de l'artiste",discover:"Les auditeurs comme toi aiment aussi",recent:"Recherches récentes"},
+de:{all:"Alle",music:"Musik",studio:"Studio",home:"Start",search:"Suchen",library:"Bibliothek",create:"Erstellen",settings:"Einstellungen",language:"Sprache",theme:"Design",profile:"Profil",liked:"Lieblingssongs",signin:"Anmelden",phone:"Telefon",createAccount:"Konto erstellen",skip:"Vorerst überspringen",browse:"Alles durchsuchen",audience:"Publikum",campaigns:"Kampagnen",save:"Speichern",newSong:"Neuer Song",tapPic:"Tippe auf das Bild zum Ändern",changePic:"Profilfoto ändern",changeArtistPic:"Künstlerfoto ändern",discover:"Hörer wie du lieben auch diese",recent:"Zuletzt gesucht"},
+zh:{all:"全部",music:"音乐",studio:"工作室",home:"首页",search:"搜索",library:"音乐库",create:"创建",settings:"设置",language:"语言",theme:"主题",profile:"个人资料",liked:"喜欢的歌曲",signin:"登录",phone:"电话",createAccount:"创建账户",skip:"暂时跳过",browse:"浏览全部",audience:"听众",campaigns:"推广",save:"保存",newSong:"新歌曲",tapPic:"点击图片更换",changePic:"更换头像",changeArtistPic:"更换艺人照片",discover:"像你这样的听众也喜欢这些",recent:"最近搜索"},
+it:{all:"Tutto",music:"Musica",studio:"Studio",home:"Home",search:"Cerca",library:"Libreria",create:"Crea",settings:"Impostazioni",language:"Lingua",theme:"Tema",profile:"Profilo",liked:"Brani preferiti",signin:"Accedi",phone:"Telefono",createAccount:"Crea account",skip:"Salta per ora",browse:"Sfoglia tutto",audience:"Pubblico",campaigns:"Campagne",save:"Salva",newSong:"Nuova canzone",tapPic:"Tocca la foto per cambiarla",changePic:"Cambia foto profilo",changeArtistPic:"Cambia foto artista",discover:"Agli ascoltatori come te piacciono anche",recent:"Cercate di recente"}
+};
+var lang=localStorage.getItem("waveLang")||"";
+function t(k){return (I[lang]&&I[lang][k])||I.en[k]||k}
+function applyLang(code){lang=code;localStorage.setItem("waveLang",code);
+document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t(e.dataset.t)});
+langSelect.value=code;renderWave();renderLiked();draw(swInput.value||"")}
+langList.innerHTML=LANGS.map(function(l){return '<button onclick="pickLang(\''+l[0]+'\')">'+l[1]+'</button>'}).join("");
+langSelect.innerHTML=LANGS.map(function(l){return '<option value="'+l[0]+'">'+l[1]+'</option>'}).join("");
+langSelect.onchange=function(){applyLang(this.value)};
+function pickLang(c){applyLang(c);langPick.style.display="none";swAuth.style.display="flex";checkSession()}
+themeSelect.value=localStorage.getItem("waveTheme")||"dark";
+document.body.dataset.theme=themeSelect.value;
+themeSelect.onchange=function(){document.body.dataset.theme=this.value;localStorage.setItem("waveTheme",this.value)};
+var T=[["Kwepicha","Demo 1"],["Essentials","Demo 2"],["Collection","Demo 3"],["Best of","Demo 4"],["Throwbacks","Wave"],["Slow Jams","Wave"],["Dancehall","Wave"],["Kadongo","Wave"]];
+var WP=JSON.parse(localStorage.getItem("wavePlays")||"{}");
+var liked=JSON.parse(localStorage.getItem("waveLiked")||"[]");
+var R=JSON.parse(localStorage.getItem("waveRecent")||"[]");
+var lastPlay=-1,lastTime=0;
+grid.innerHTML=["Throwbacks","Slow Jams","Dancehall","Kadongo","UG TOP 50","New Artists","Afrobeat","Slow Calm","🌊 Night Drive","🌊 Gym","🌊 Gospel","🌊 Roots"].map(function(q,i){return '<div class="q" onclick="play('+(i%8)+')"><div class="qi">🎵</div>'+q+'</div>'}).join("");
+sec.innerHTML=["Jump back in","Your top mixes","Made for you","Trending Uganda","New releases","Top artists","Charts","Wave picks"].map(function(s,x){return "<h2>"+s+'</h2><div class="row">'+T.slice(0,4).map(function(tt,i){return '<div class="big" onclick="play('+((x+i)%8)+')"><div class="cov">'+tt[1]+'</div><b>'+tt[0]+'</b></div>'}).join("")+"</div>"}).join("");
+asongs.innerHTML=T.slice(0,4).map(function(s,i){return '<div class="song" onclick="play('+i+')"><div class="mini">🎵</div><b>'+s[0]+'</b><small>'+(12400-i*2100)+' streams</small></div>'}).join("");
+keys.innerHTML=[261,293,329,349,392,440,493].map(function(n){return '<div class="key" onclick="note('+n+')"></div>'}).join("");
+function go(id){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("show")});document.getElementById(id).classList.add("show");window.scrollTo(0,0)}
+function aTab(id,el){document.querySelectorAll(".atab").forEach(function(x){x.style.display="none"});document.getElementById(id).style.display="block";document.querySelectorAll(".achip").forEach(function(x){x.classList.remove("on")});el.classList.add("on")}
+function note(f){var c=new AudioContext(),o=c.createOscillator();o.frequency.value=f;o.connect(c.destination);o.start();o.stop(c.currentTime+.8)}
+av.onclick=function(){go("profile")};profilePic.onclick=function(){pic.click()};
+artistPic.onclick=function(){artistPicInput.click()};
+function savePic(input,key,els){input.onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){localStorage.setItem(key,r.result);els.forEach(function(el){el.innerHTML='<img src="'+r.result+'">'})};r.readAsDataURL(f)}}
+savePic(pic,"waveProfilePic",[av,profilePic]);
+savePic(artistPicInput,"waveArtistPic",[artistPic]);
+if(localStorage.getItem("waveProfilePic")){av.innerHTML=profilePic.innerHTML='<img src="'+localStorage.getItem("waveProfilePic")+'">'}
+if(localStorage.getItem("waveArtistPic"))artistPic.innerHTML='<img src="'+localStorage.getItem("waveArtistPic")+'">';
+function row(s,i){return '<div class="song" onclick="saveRecent('+i+');play('+i+')"><div class="mini">🎵</div><b>'+s[0]+" - "+s[1]+"</b></div>"}
+allSongs.innerHTML=T.map(row).join("");
+function saveRecent(i){R=[i].concat(R.filter(function(x){return x!=i})).slice(0,8);localStorage.setItem("waveRecent",JSON.stringify(R))}
+function draw(f){f=(f||"").trim().toLowerCase();res.innerHTML=f?T.map(function(s,i){return (s[0]+s[1]).toLowerCase().includes(f)?row(s,i):""}).join(""):"<h3>"+t("recent")+"</h3>"+(R.length?R.map(function(i){return row(T[i],i)}).join(""):"<p>-</p>")}
+var CFU=[[5,4,0,0,3,0,0,2],[5,0,4,3,0,5,0,0],[0,0,0,0,5,4,5,3],[4,5,3,0,0,0,2,5],[0,3,5,4,2,0,0,0],[3,0,0,5,0,4,3,0]];
+function cosine(a,b){var d=0,x=0,y=0;for(var i=0;i<a.length;i++){d+=a[i]*b[i];x+=a[i]*a[i];y+=b[i]*b[i]}return x&&y?d/Math.sqrt(x*y):0}
+function renderWave(){
+var me=T.map(function(s,i){return WP[i]||0});
+if(me.reduce(function(a,b){return a+b},0)==0)me[0]=3;
+var nb=CFU.map(function(u){return{u:u,sim:cosine(me,u)}}).sort(function(a,b){return b.sim-a.sim}).slice(0,3);
+var pred=T.map(function(s,i){var top=0,bot=0;nb.forEach(function(n){top+=n.sim*n.u[i];bot+=Math.abs(n.sim)});return bot?top/bot:0});
+var ranked=T.map(function(s,i){return i}).sort(function(a,b){return pred[b]-pred[a]});
+waveMix.innerHTML="<h2>🌊 Discover Wave</h2><p>"+t("discover")+"</p><div class='row'>"+ranked.slice(0,4).map(function(i){return "<div class='big' onclick='play("+i+")'><div class='cov'>🌊</div><b>"+T[i][0]+"</b><br><small>"+Math.round(pred[i]/5*100)+"% match</small></div>"}).join("")+"</div>"}
+function renderLiked(){likedBox.innerHTML="<h3>❤️ "+t("liked")+"</h3>"+(liked.length?liked.map(function(i){return row(T[i],i)}).join(""):"<p>Tap +</p>")}
+  function play(i){var now=Date.now();
+if(lastPlay>=0&&lastPlay!=i&&now-lastTime<30000)WP[lastPlay]=(WP[lastPlay]||0)-1;
+WP[i]=(WP[i]||0)+3;lastPlay=i;lastTime=now;localStorage.setItem("wavePlays",JSON.stringify(WP));
+ttl.textContent=T[i][0];art.textContent=T[i][1];
+au.src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-"+(i+1)+".mp3";au.play();renderWave();autoWrapped()}
+pb.onclick=function(e){e.stopPropagation();au.paused?au.play():au.pause()};
+au.onplay=function(){pb.textContent="⏸";plusBtn.textContent=liked.includes(lastPlay)?"✓":"+"};
+au.onpause=function(){pb.textContent="▶"};
+au.ontimeupdate=function(){if(au.duration)seekFill.style.width=(au.currentTime/au.duration*100)+"%"};
+seek.onclick=function(e){e.stopPropagation();if(au.duration){var r=seek.getBoundingClientRect();au.currentTime=au.duration*(e.clientX-r.left)/r.width}};
+plusBtn.onclick=function(e){e.stopPropagation();var i=lastPlay>=0?lastPlay:0;if(!liked.includes(i))liked.push(i);localStorage.setItem("waveLiked",JSON.stringify(liked));plusBtn.textContent="✓";renderLiked()};
+var genres=[["Afrobeats","#e13300","🌍"],["Amapiano","#7358ff","🎹"],["Hip Hop","#bc5900","🎤"],["R&B","#e8115b","💜"],["Dancehall","#148a08","🔥"],["Gospel","#777","🙏"],["Trending","#dc148c","📈"],["New Releases","#27856a","✨"],["UG Hits","#f59b23","📍"],["Chill","#477d95","🌊"]];
+swGrid.innerHTML=genres.map(function(g){return '<div class="swCard" style="background:'+g[1]+'" onclick="swInput.value=\''+g[0]+'\';draw(\'\')">'+g[0]+'<span>'+g[2]+'</span></div>'}).join("");
+var wI=0;
+function openWrapped(){wI=0;wDiv.style.display="block";wShow()}
+function wShow(){
+var ranked=T.map(function(s,i){return i}).sort(function(a,b){return (WP[b]||0)-(WP[a]||0)});
+var top=ranked[0],total=Object.values(WP).reduce(function(a,b){return a+Math.max(0,b)},0);
+var slides=["🌊<h1>Your Wave Wrapped</h1><p>"+total+" Wave points</p>","🏆<h1>"+T[top][0]+"</h1><p>#1 • "+T[top][1]+"</p>","🔥<h1>Top Songs</h1>"+ranked.slice(0,5).map(function(i,n){return "<p>"+(n+1)+". "+T[i][0]+" - "+T[i][1]+"</p>"}).join(""),"❤️<h1>"+liked.length+"</h1><p>"+t("liked")+"</p>"];
+wDiv.innerHTML="<button style='float:right' onclick='wDiv.style.display=\"none\"'>✕</button><div style='font-size:26px;margin-top:18vh'>"+slides[wI]+"</div><br><button onclick='wI=Math.max(0,wI-1);wShow()'>←</button><button onclick='if(wI<3){wI++;wShow()}else{wDiv.style.display=\"none\"}'>Next →</button><p>"+(wI+1)+" / 4</p>"}
+function autoWrapped(){
+var total=Object.values(WP).reduce(function(a,b){return a+Math.max(0,b)},0);
+var milestone=Math.floor(total/30),seen=+localStorage.getItem("waveWrappedMilestone")||0;
+var december=new Date().getMonth()==11;
+if((milestone>seen&&milestone>0)||(december&&localStorage.getItem("waveWrappedYear")!=String(new Date().getFullYear()))){
+  localStorage.setItem("waveWrappedMilestone",milestone);localStorage.setItem("waveWrappedYear",new Date().getFullYear());setTimeout(openWrapped,1200)}}
+notifToggle.checked=localStorage.getItem("waveNotif")!="off";
+notifToggle.onchange=function(){localStorage.setItem("waveNotif",this.checked?"on":"off")};
+qualitySelect.value=localStorage.getItem("waveQuality")||"normal";
+qualitySelect.onchange=function(){localStorage.setItem("waveQuality",this.value)};
+dataSaver.checked=localStorage.getItem("waveDataSaver")=="on";
+dataSaver.onchange=function(){localStorage.setItem("waveDataSaver",this.checked?"on":"off");if(this.checked){qualitySelect.value="low";localStorage.setItem("waveQuality","low")}};
+autoplayToggle.checked=localStorage.getItem("waveAutoplay")!="off";
+autoplayToggle.onchange=function(){localStorage.setItem("waveAutoplay",this.checked?"on":"off")};
+au.onended=function(){if(autoplayToggle.checked)play(((lastPlay<0?0:lastPlay)+1)%T.length)};
+async function loadNotifs(){
+if(!notifToggle.checked){notifList.innerHTML="<p>Notifications off in Settings</p>";notifBadge.textContent="";return}
+var r=await supabaseClient.from('notifications').select('*').order('created_at',{ascending:false}).limit(30);
+if(r.error){notifList.innerHTML="<p>"+r.error.message+"</p>";return}
+notifBadge.textContent=r.data.length||"";
+notifList.innerHTML=r.data.length?r.data.map(function(n){return '<div class="song"><div class="mini">🔔</div><div><b>'+n.title+'</b><br><small>'+n.body+'<br>'+new Date(n.created_at).toLocaleString()+'</small></div></div>'}).join(""):"<p>No notifications yet</p>"}
+function enterApp(){swAuth.style.display="none";loadSeason();loadNotifs();autoWrapped()}
+setTimeout(function(){splash.style.opacity="0";setTimeout(function(){splash.remove();
+if(!lang)langPick.style.display="flex";else{applyLang(lang);swAuth.style.display="flex";checkSession()}},600)},1800);
+renderWave();renderLiked();draw("");
 </script>
 <script>
-const eye=document.createElement('button');
-eye.textContent='👁 Show password';
-eye.style.cssText='padding:8px;border-radius:10px;border:1px solid #333;background:#181818;color:#fff;width:100%';
-document.getElementById('swPass').after(eye);
-eye.onclick=()=>{
- const p=document.getElementById('swPass');
- p.type=p.type=='password'?'text':'password';
- eye.textContent=p.type=='password'?'👁 Show password':'🙈 Hide password';
-};
-supabaseClient.auth.onAuthStateChange((event,session)=>{
- if(event!=='PASSWORD_RECOVERY')return;
- const $=id=>document.getElementById(id);
- $('swAuth').style.display='flex';$('swForm').style.display='grid';
- ['swEmail','swPhone','swUser','swSignup','tabEmail','tabPhone'].forEach(id=>$(id).style.display='none');
- eye.style.display='block';
- $('swMsg').textContent='Set your new password';
- $('swLogin').textContent='Save new password';
- $('swLogin').onclick=async()=>{
-  const {error}=await supabaseClient.auth.updateUser({password:$('swPass').value});
-  if(error)return $('swMsg').textContent=error.message;
-  $('swAuth').style.display='none';alert('Password saved ✅');
- };
-});
-  window.wI=0;window.wDiv=document.createElement("div");
-wDiv.style.cssText="display:none;position:fixed;inset:0;background:#111;z-index:999;padding:24px;text-align:center;overflow:auto";
-document.body.appendChild(wDiv);
-window.wShow=function(){
-try{
-var ranked=T.map(function(s,i){return i}).sort(function(a,b){return ((typeof WP!="undefined"?WP[b]:0)||0)-((typeof WP!="undefined"?WP[a]:0)||0)});
-var top=ranked[0];
-var slides=["🌊<h1>Your Wave Wrapped</h1><p>Tap Next →</p>","🏆<h1>"+T[top][0]+"</h1><p>Your #1 song • "+T[top][1]+"</p>","🔥<h1>Top Songs</h1>"+ranked.slice(0,5).map(function(i,n){return "<p>"+(n+1)+". "+T[i][0]+" — "+T[i][1]+"</p>"}).join(""),"❤️<h1>"+(typeof liked!="undefined"?liked.length:0)+"</h1><p>Liked songs</p>"];
-wDiv.style.color="#fff";
-wDiv.innerHTML="<button style='float:right;font-size:22px' onclick='wDiv.style.display=\"none\"'>✕</button><div style='font-size:26px;margin-top:18vh'>"+slides[wI]+"</div><br><button onclick='wI=Math.max(0,wI-1);wShow()'>← Back</button> <button onclick='if(wI<3){wI++;wShow()}else{wDiv.style.display=\"none\"}'>Next →</button><p>"+(wI+1)+" / 4</p>";
-}catch(e){wDiv.innerHTML="<button onclick='wDiv.style.display=\"none\"'>✕ Close</button><p style='color:#fff'>Error: "+e.message+"</p>"}
-            }
-  }
- </script><script>
-window.wI=0;window.wDiv=document.createElement("div");
-wDiv.style.cssText="display:none;position:fixed;inset:0;background:#111;color:#fff;z-index:9999;padding:24px;text-align:center";
-document.body.appendChild(wDiv);wDiv.innerHTML="<h1 style='color:#fff'>TEST 🌊</h1>";
-window.wShow=function(){
-var slides=["🌊<h1>Your Wave Wrapped</h1><p>Tap Next →</p>","🏆<h1>"+T[0][0]+"</h1><p>Your #1 song</p>","🔥<h1>Top Songs</h1>"+T.slice(0,5).map(function(s,n){return "<p>"+(n+1)+". "+s[0]+"</p>"}).join(""),"❤️<h1>Wrapped done</h1><p>🌊</p>"];
-wDiv.innerHTML="<button style='float:right;font-size:22px' onclick='wDiv.style.display=\"none\"'>✕</button><div style='margin-top:18vh;font-size:26px'>"+slides[wI]+"</div><br><button onclick='wI=Math.max(0,wI-1);wShow()'>← Back</button> <button onclick='if(wI<3){wI++;wShow()}else{wDiv.style.display=\"none\"}'>Next →</button><p>"+(wI+1)+" / 4</p>";
-};
- </script></body></html>
-
+var supabaseClient=supabase.createClient('https://vryxxljdxexnelzlvmqt.supabase.co','sb_publishable_0-F-N8Xuemfa1wC1mWxydQ_DYa9uLDi');
+var mode='email';
+tabEmail.onclick=function(){mode='email';swEmail.style.display='block';swPhone.style.display='none'};
+tabPhone.onclick=function(){mode='phone';swEmail.style.display='none';swPhone.style.display='block'};
+eye.onclick=function(){swPass.type=swPass.type=='password'?'text':'password'};
+function loginEmail(){return mode=='email'?swEmail.value:swPhone.value.replace(/\D/g,'')+'@phone.soundwave.app'}
+async function save(u){await supabaseClient.from('profiles').upsert({id:u.id,display_name:swUser.value||'Soundwave User',username:swUser.value||null,role:'user',account_status:'active'},{onConflict:'id',ignoreDuplicates:true});enterApp()}
+swSignup.onclick=async function(){var r=await supabaseClient.auth.signUp({email:loginEmail(),password:swPass.value});if(r.error)return swMsg.textContent=r.error.message;if(r.data.session)save(r.data.user);else swMsg.textContent='Check email to confirm'};
+swLogin.onclick=async function(){var r=await supabaseClient.auth.signInWithPassword({email:loginEmail(),password:swPass.value});if(r.error)return swMsg.textContent=r.error.message;save(r.data.user)};
+function checkSession(){supabaseClient.auth.getSession().then(function(r){if(r.data.session)enterApp()})}
+async function loadSeason(){
+var r=await supabaseClient.from('app_settings').select('*').eq('id',1).single();
+if(!r.data)return;
+var s=r.data.season,icons={newyear:'🎆 Happy New Year from Soundwave 🎇',christmas:'🎄 Merry Christmas 🎅',easter:'🐣 Happy Easter',independence:'🇺🇬 Happy Independence Day',valentine:'❤️ Happy Valentine'};
+if(r.data.maintenance){seasonBanner.style.display='block';seasonBanner.textContent='🛠 Maintenance mode';return}
+if(icons[s]){seasonBanner.style.display='block';seasonBanner.textContent=icons[s];
+if(s=='newyear'&&!localStorage.getItem('waveTheme'))document.body.dataset.theme='newyear';
+for(var i=0;i<30;i++){var c=document.createElement('div');c.className='confetti';c.textContent=['🎆','🎉','✨','🌊'][i%4];c.style.left=Math.random()*100+'vw';c.style.animationDelay=(Math.random()*1.5)+'s';document.body.appendChild(c);setTimeout(function(x){x.remove()},5000,c)}}}
+</script>
+</body></html>
