@@ -435,4 +435,82 @@ return '<div class="song" onclick="swOpenPlaylist('+i+')"><div class="mini">🎧
 window.swRenderPlaylists=render;render();
 })();
   </script>
+  <script>
+(function(){
+var playlists=JSON.parse(localStorage.getItem("wavePlaylists")||"[]");
+function save(){localStorage.setItem("wavePlaylists",JSON.stringify(playlists))}
+var selected=[],transition="crossfade";
+/* rename Blend row to Mix whenever it appears */
+new MutationObserver(function(){
+document.querySelectorAll(".song").forEach(function(el){
+if(el.textContent.includes("Blend")&&el.textContent.includes("Mix with a friend")){
+el.innerHTML='<div class="mini">🎚️</div><div><b>Mix Playlist</b><br><small>DJ transitions, non-stop</small></div>'}});
+}).observe(document.body,{childList:true,subtree:true});
+/* Mix creator */
+window.swBlend=function(){
+selected=[];transition="crossfade";
+var box=[...document.querySelectorAll("div")].find(function(d){return d.style.zIndex=="9999"});
+if(!box)return;box.style.display="block";
+function draw(){
+box.innerHTML='<button onclick="swRenderPlaylists()" style="background:none;border:none;color:#fff;font-size:18px">← Back</button>'+
+"<h2>🎚️ Mix Playlist</h2><p>Pick songs, choose how they transition.</p>"+
+"<h3>Transition style</h3>"+
+[["crossfade","🔀 Crossfade","Next song fades in over this one, 6s"],
+["smooth","🌊 Smooth fade","Fade out, then fade in"],
+["dj","🎧 DJ drop","Quick fade + next song hits hard"],
+["cut","✂️ Hard cut","Instant switch, no fade"]].map(function(t){
+return '<div class="song" onclick="swSetTransition(\''+t[0]+'\')" style="outline:'+(transition==t[0]?"2px solid #1db954":"none")+'"><div class="mini">'+t[1].split(" ")[0]+'</div><div style="flex:1"><b>'+t[1].slice(2)+"</b><br><small>"+t[2]+"</small></div>"+(transition==t[0]?"✓":"")+"</div>"}).join("")+
+"<h3>Songs ("+selected.length+" selected)</h3>"+
+T.map(function(s,n){var on=selected.includes(n);
+return '<div class="song" onclick="swToggleMixSong('+n+')"><div class="mini">'+(on?"✅":"🎵")+'</div><div style="flex:1"><b>'+s[0]+"</b><br><small>"+s[1]+"</small></div>"+(on?"<b>#"+(selected.indexOf(n)+1)+"</b>":"")+"</div>"}).join("")+
+'<button onclick="swSaveMix()" style="position:sticky;bottom:20px;width:100%;background:#1db954;border:none;padding:16px;border-radius:28px;font-weight:bold;font-size:16px">Create Mix ('+selected.length+" songs)</button>"}
+window.swSetTransition=function(t){transition=t;draw()};
+window.swToggleMixSong=function(n){
+selected=selected.includes(n)?selected.filter(function(x){return x!=n}):selected.concat(n);draw()};
+window.swSaveMix=function(){
+if(selected.length<2)return alert("Pick at least 2 songs");
+var name=prompt("Mix name","My Mix");if(!name)return;
+playlists=JSON.parse(localStorage.getItem("wavePlaylists")||"[]");
+playlists.unshift({name:name,emoji:"🎚️",color:"#e13300",cover:"",songs:selected.slice(),mix:true,transition:transition});
+save();location.reload()};
+draw()};
+/* transition engine */
+var queue=[],pos=0,style="crossfade",busy=false;
+function fade(audio,from,to,ms,done){
+var start=Date.now();audio.volume=from;
+var iv=setInterval(function(){var p=(Date.now()-start)/ms;
+if(p>=1){audio.volume=to;clearInterval(iv);if(done)done()}
+else audio.volume=from+(to-from)*p},50)}
+window.swPlayMix=function(songs,trans){
+queue=songs.slice();pos=0;style=trans||"crossfade";busy=false;
+play(queue[0]);var a=document.querySelector("audio");if(a)a.volume=1;
+if(a&&!a.dataset.swMix){a.dataset.swMix=1;
+a.addEventListener("timeupdate",function(){
+if(!queue.length||busy||!a.duration)return;
+var left=a.duration-a.currentTime;
+var dur=style=="crossfade"?6:style=="smooth"?4:style=="dj"?1.5:0;
+if(left<=dur&&left>0){busy=true;nextSong(a)}});
+a.addEventListener("ended",function(){if(queue.length&&!busy)nextSong(a)})}};
+function nextSong(a){
+pos=(pos+1)%queue.length;var nxt=queue[pos];
+if(style=="cut"){play(nxt);a.volume=1;busy=false;return}
+if(style=="dj"){fade(a,1,0,700,function(){play(nxt);a.volume=1;busy=false});return}
+if(style=="smooth"){fade(a,1,0,2000,function(){play(nxt);a.volume=0;fade(a,0,1,2000,function(){busy=false})});return}
+/* crossfade: true overlap if song file is in T, else volume blend */
+var src=T[nxt]&&T[nxt][2];
+if(src&&typeof src=="string"){
+var b=new Audio(src);b.volume=0;b.play();
+fade(a,1,0,6000);fade(b,0,1,6000,function(){
+play(nxt);var cur=document.querySelector("audio");
+cur.currentTime=b.currentTime;cur.volume=1;b.pause();busy=false})}
+else{fade(a,1,0,3000,function(){play(nxt);a.volume=0;fade(a,0,1,3000,function(){busy=false})})}}
+/* make Play all on a Mix use transitions */
+var oldPlayQueue=window.swPlayQueue;
+window.swPlayQueue=function(songs){
+var p=JSON.parse(localStorage.getItem("wavePlaylists")||"[]")
+.find(function(x){return JSON.stringify(x.songs)==JSON.stringify(songs)});
+if(p&&p.mix)swPlayMix(songs,p.transition);
+else if(oldPlayQueue)oldPlayQueue(songs)};
+})();
+</script>
 </body></html>
