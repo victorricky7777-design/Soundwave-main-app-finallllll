@@ -357,13 +357,19 @@ window.addEventListener("online",function(){loadNotifs()});
 (function(){
 var input=document.getElementById("swInput");
 if(!input)return;
-var page=input.closest("section,div.page,div")||input.parentElement;
+var page=input.closest(".page,section,[id^='page'],[id^='p-']")||input.parentElement;
 var btn=document.createElement("button");
 btn.textContent="← Back";
 btn.style.cssText="background:none;border:none;color:#fff;font-size:18px;padding:10px 0;cursor:pointer";
 btn.onclick=function(){
-var home=document.querySelector('[onclick*="home"],[onclick*="Home"]');
-if(home)home.click();else window.scrollTo(0,0)};
+var cands=[...document.querySelectorAll("button,a,div,span")].filter(function(e){
+return /home/i.test(e.textContent)&&e.textContent.trim().length<20&&e!==btn});
+if(cands.length){cands[cands.length-1].click();return}
+var homePage=document.querySelector("[id*='home' i],[id*='Home']");
+if(page)page.style.display="none";
+if(homePage)homePage.style.display="block";
+window.scrollTo(0,0)};
 page.insertBefore(btn,page.firstChild);
 })();
-</script></body></html>
+</script>
+</body></html>
